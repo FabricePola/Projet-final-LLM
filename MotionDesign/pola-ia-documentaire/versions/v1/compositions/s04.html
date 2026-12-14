@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; --accent: #f2b36b; }
+    #s04-roles { position: absolute; left: 112px; top: 104px; display: flex; flex-direction: column; gap: 14px; }
+    #s04-roles .role { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.6); display: flex; align-items: center; gap: 18px; }
+    #s04-roles .role i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080" data-duration="15.95">
+    <div id="s04-x" class="fx">
+      <div class="shotwrap" id="s04a-w"><video id="s04a" class="clip" src="assets/shots/s04a.mp4" muted playsinline data-start="0" data-duration="7.6" data-playback-rate="0.96" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s04b-w"><video id="s04b" class="clip" src="assets/shots/s04b.mp4" muted playsinline data-start="7.4" data-duration="8.55" data-playback-rate="0.85" data-track-index="2"></video></div>
+
+      <div id="s04-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="11.0" data-track-index="3"></div>
+      <div id="s04-act" class="act clip" data-start="0.8" data-duration="3.9" data-track-index="4">
+        <div class="act-num">Acte II</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Créer une valeur concrète</div>
+      </div>
+      <div id="s04-roles" class="clip" data-start="5.7" data-duration="5.6" data-track-index="4">
+        <div class="role" id="s04-r1"><i></i>Développeur</div>
+        <div class="role" id="s04-r2"><i></i>Administrateur de bases de données</div>
+        <div class="role" id="s04-r3"><i></i>Intégrateur</div>
+      </div>
+
+      <div id="s04-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="3.5" data-duration="12.45" data-track-index="3"></div>
+      <div id="s04-co" class="info clip" data-start="3.7" data-duration="4.5" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Expert3Dev SARL</div>
+        <div class="info-line reveal">Yaoundé, Cameroun · 2015–2019</div>
+      </div>
+      <div id="s04-mx" class="info clip" data-start="10.7" data-duration="5.25" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">MATRIIX</div>
+        <div class="info-line reveal">Logiciel de gestion pour les PME</div>
+        <div class="info-tech reveal">C# • SQL Server • WinForms • ERP</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s04-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s04a", 0, 7.6, { fadeIn: 0.5, scale: [1.0, 1.06], x: [0, 1.5] });
+      DOC.shot(tl, R, "s04b", 7.4, 8.55, { fadeIn: 0.5, scale: [1.02, 1.08] });
+      tl.fromTo("#s04-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s04-scrimt", { opacity: 0, duration: 0.5 }, 11.0);
+      DOC.act(tl, R, "#s04-act", 0.8, 3.3);
+      [["#s04-r1", 5.9], ["#s04-r2", 6.7], ["#s04-r3", 8.3]].forEach(([s, t]) => DOC.show(tl, R, s, t, { y: 16 }));
+      tl.to("#s04-roles", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.8);
+      tl.fromTo("#s04-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.5);
+      DOC.info(tl, R, "#s04-co", 3.8, 4.0);
+      DOC.info(tl, R, "#s04-mx", 10.9, 0);
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

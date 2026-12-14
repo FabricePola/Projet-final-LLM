@@ -1,0 +1,70 @@
+<!--
+  MODÈLE 1 — « PLANS GÉNÉRÉS » (la scène la plus fréquente : 2 plans par scène en moyenne)
+  Deux plans générés en fondu enchaîné (0,5 s), chacun avec une poussée lente 1,00 → 1,06–1,09,
+  titre d'acte en haut à gauche, bloc « lieu / dates » puis bloc « technologies » en bas à gauche,
+  liste de rôles en haut à gauche. Les voiles (scrims) assombrissent seulement le coin du texte.
+  À adapter : les src des vidéos, les textes, --accent (couleur de l'acte), les temps (secondes
+  locales à la scène ; la scène démarre 0,5 s avant sa voix à cause du fondu enchaîné).
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; --accent: #e8a951; }
+    #s01-roles { position: absolute; left: 112px; top: 104px; display: flex; flex-direction: column; gap: 14px; }
+    #s01-roles .role { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.6); display: flex; align-items: center; gap: 18px; }
+    #s01-roles .role i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080" data-duration="12">
+    <div id="s01-x" class="fx">
+      <div class="shotwrap" id="s01a-w"><video id="s01a" class="clip" src="assets/exemple/plan-bureau.mp4" muted playsinline data-start="0" data-duration="6.8" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s01b-w"><video id="s01b" class="clip" src="assets/exemple/plan-portrait.mp4" muted playsinline data-start="6.6" data-duration="5.4" data-playback-rate="0.92" data-track-index="2"></video></div>
+
+      <div id="s01-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="11.0" data-track-index="3"></div>
+      <div id="s01-act" class="act clip" data-start="0.8" data-duration="3.9" data-track-index="4">
+        <div class="act-num">Acte I</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Les origines</div>
+      </div>
+      <div id="s01-roles" class="clip" data-start="7.0" data-duration="4.6" data-track-index="4">
+        <div class="role" id="s01-r1"><i></i>Développeur</div>
+        <div class="role" id="s01-r2"><i></i>Administrateur de bases de données</div>
+        <div class="role" id="s01-r3"><i></i>Intégrateur</div>
+      </div>
+
+      <div id="s01-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="3.5" data-duration="8.1" data-track-index="3"></div>
+      <div id="s01-co" class="info clip" data-start="3.7" data-duration="3.2" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Nom de l'entreprise</div>
+        <div class="info-line reveal">Ville, Pays · 2015–2019</div>
+      </div>
+      <div id="s01-tech" class="info clip" data-start="7.4" data-duration="4.2" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Nom du produit</div>
+        <div class="info-line reveal">Ce qu'il fait, en une ligne</div>
+        <div class="info-tech reveal">C# • SQL Server • Azure</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s01-x");
+      const tl = gsap.timeline({ paused: true });
+      // plans : fondu d'entrée 0,5 s, poussée lente (scale) + léger glissement (x en %)
+      DOC.shot(tl, R, "s01a", 0, 6.8, { fadeIn: 0.5, scale: [1.0, 1.06], x: [0, 1.5] });
+      DOC.shot(tl, R, "s01b", 6.6, 5.4, { fadeIn: 0.5, scale: [1.02, 1.08] });
+      // voile haut-gauche sous le titre d'acte et les rôles
+      tl.fromTo("#s01-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s01-scrimt", { opacity: 0, duration: 0.5 }, 11.1);
+      // titre d'acte : posé 0,8 s après l'entrée, tenu 3,3 s, puis sortie 0,5 s
+      DOC.act(tl, R, "#s01-act", 0.8, 3.3);
+      // rôles : un par un, quand la voix les nomme
+      [["#s01-r1", 7.2], ["#s01-r2", 7.8], ["#s01-r3", 8.4]].forEach(([s, t]) => DOC.show(tl, R, s, t, { y: 16 }));
+      tl.to("#s01-roles", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.1);
+      // voile bas-gauche, puis les blocs d'information (barre qui pousse + lignes décalées de 0,12 s)
+      tl.fromTo("#s01-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.5);
+      tl.to("#s01-scrim", { opacity: 0, duration: 0.4 }, 11.2);
+      DOC.info(tl, R, "#s01-co", 3.8, 2.6); // tenu 2,6 s puis sortie
+      DOC.info(tl, R, "#s01-tech", 7.5, 3.6); // sort à 11,1 s : tout texte quitte l'écran AVANT le fondu vers la scène suivante (fin − 0,5 s)
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,36 @@
+<!-- V6 — the cousin, a developer: two shots, the question, then the answer. No demonstration program. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #e8a951; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="15.6">
+    <div id="s02-x" class="fx">
+      <div class="shotwrap" id="s02a-w"><video id="s02a" class="clip" src="assets/shots/s02a.mp4" muted playsinline data-start="0" data-duration="8.0" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s02b-w"><video id="s02b" class="clip" src="assets/shots/s02b.mp4" muted playsinline data-start="8.0" data-duration="7.6" data-playback-rate="0.87" data-track-index="2"></video></div>
+
+      <div id="s02-who" class="v5-cap top right clip" data-start="0.6" data-duration="3.8" data-track-index="4">
+        <b>Son cousin</b>
+        <span>devenu développeur informatique</span>
+      </div>
+      <div id="s02-q" class="v5-cap top right clip" data-start="4.8" data-duration="3.2" data-track-index="4">
+        <b>Peut-on créer quelque chose de concret en informatique ?</b>
+      </div>
+      <div id="s02-a" class="v5-cap top right clip" data-start="11.4" data-duration="4.2" data-track-index="4">
+        <b>Oui, du concret</b><span>même si on ne peut pas le toucher</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s02-x");
+      const tl = gsap.timeline({ paused: true });
+      // voice (from 0.5): 4.5 « Peut-on réellement créer… », 9.0 « La réponse lui ouvre… », 11.6 « des choses concrètes… »
+      DOC.shot(tl, R, "s02a", 0, 8.0, { fadeIn: 0, scale: [1.0, 1.06], x: [0, 1] });
+      DOC.shot(tl, R, "s02b", 8.0, 7.6, { fadeIn: 0, scale: [1.0, 1.07] });
+      DOC.show(tl, R, "#s02-who", 0.6, { y: 14, out: 4.0 });
+      DOC.show(tl, R, "#s02-q", 4.8, { y: 14, out: 7.6 });
+      DOC.show(tl, R, "#s02-a", 11.4, { y: 14 });
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

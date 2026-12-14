@@ -1,0 +1,57 @@
+<!-- V5 — one performance comparison only (10 s → 2 s, −80 %), then the 10 % bug-rate reduction on its own card
+     with its period (the MAMH mandate, CV). Its numeric base is not documented and is not invented. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #5b8fd9; }
+    #s13-a, #s13-b { position: absolute; inset: 0; }
+    #s13-a .hd, #s13-b .hd { position: absolute; left: 112px; top: 80px; }
+    .s13-trk { position: absolute; left: 160px; width: 1600px; display: flex; align-items: center; gap: 30px; }
+    .s13-trk .lb { width: 220px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 56px; color: #fff; }
+    .s13-trk .rail { flex: 1; height: 70px; background: rgba(255,255,255,0.08); border-radius: 35px; overflow: hidden; }
+    .s13-trk .fill { height: 100%; border-radius: 35px; transform-origin: 0 50%; }
+    .s13-trk .tm { width: 220px; text-align: right; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 84px; color: #fff; }
+    #s13-res { position: absolute; left: 160px; top: 690px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 120px; color: #fff; letter-spacing: -0.02em; }
+    #s13-res span { color: #ffd166; }
+    #s13-b .num { position: absolute; left: 160px; top: 290px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 280px; line-height: 1; color: #fff; letter-spacing: -0.03em; }
+    #s13-b .t1 { position: absolute; left: 170px; top: 610px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 76px; color: #8fb8ff; }
+    #s13-b .t2 { position: absolute; left: 170px; top: 720px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 50px; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1920" data-height="1080" data-duration="16.0">
+    <div id="s13-x" class="fx">
+      <div id="s13-a" class="clip" data-start="0" data-duration="7.6" data-track-index="1">
+        <div class="v5-bg"></div>
+        <div class="hd"><div class="v5-kick">Suivi financier · MAMH</div><div class="v5-title">Temps d'exécution d'une opération</div></div>
+        <div class="s13-trk" style="top:340px"><div class="lb">Avant</div><div class="rail"><div class="fill" id="s13-f1" style="width:100%;background:#9aa6b6"></div></div><div class="tm">10 s</div></div>
+        <div class="s13-trk" style="top:500px"><div class="lb">Après</div><div class="rail"><div class="fill" id="s13-f2" style="width:20%;background:#4c8df6"></div></div><div class="tm">2 s</div></div>
+        <div id="s13-res">de 10 s à 2 s, soit <span>−80 %</span></div>
+      </div>
+      <div id="s13-b" data-hold class="clip" data-start="7.6" data-duration="3.6" data-track-index="2">
+        <div class="v5-bg"></div>
+        <div class="hd"><div class="v5-kick">Qualité en production</div></div>
+        <div class="num">−10 %</div>
+        <div class="t1">de taux de bugs en production</div>
+        <div class="t2">sur la durée du mandat, d'octobre 2024 à janvier 2026</div>
+      </div>
+      <div class="shotwrap" id="s13a-w"><video id="s13a" class="clip" src="assets/shots/s13a.mp4" muted playsinline data-start="11.2" data-duration="4.8" data-track-index="1"></video></div>
+      <div id="s13-c" class="v5-cap clip" data-start="11.5" data-duration="4.1" data-track-index="4">
+        <b>Cap sur l'entrepreneuriat</b>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s13-x");
+      const tl = gsap.timeline({ paused: true });
+      // voice: 2.1 « dix secondes », 4.2 « deux », 4.8 « quatre-vingts pour cent », 8.3 « taux de bugs », 9.6 « dix pour cent »
+      tl.fromTo("#s13-a .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#s13-a .s13-trk", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.2 }, 0.6);
+      tl.fromTo("#s13-f1", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.out" }, 1.9);
+      tl.fromTo("#s13-f2", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 4.0);
+      tl.fromTo("#s13-res", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 4.7);
+      tl.fromTo(["#s13-b .hd", "#s13-b .num", "#s13-b .t1", "#s13-b .t2"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.65);
+      DOC.shot(tl, R, "s13a", 11.2, 4.8, { fadeIn: 0, scale: [1.0, 1.05] });
+      DOC.show(tl, R, "#s13-c", 11.5, { y: 14, out: 15.2 });
+      window.__timelines["s13"] = tl;
+    })();
+  </script>
+</template>

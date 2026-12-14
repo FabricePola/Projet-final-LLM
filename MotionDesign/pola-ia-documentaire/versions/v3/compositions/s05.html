@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; --accent: #f2b36b; }
+    #s05-app { position: absolute; right: 112px; top: 132px; width: 700px; height: 470px; background: #f7f8fa; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.45); overflow: hidden; font-family: "Inter", sans-serif; color: #1d2633; }
+    #s05-app .hd { height: 64px; background: #1f2d3d; display: flex; align-items: center; padding: 0 24px; gap: 26px; }
+    #s05-app .logo { font-family: "Montserrat", sans-serif; font-weight: 700; color: #fff; font-size: 24px; letter-spacing: .04em; margin-right: 18px; }
+    #s05-app .tab { color: rgba(255,255,255,.6); font-size: 21px; font-weight: 700; padding: 8px 0; border-bottom: 3px solid transparent; }
+    #s05-app .pane { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; padding: 26px 28px; }
+    #s05-app h4 { font-family: "Montserrat", sans-serif; font-size: 26px; margin-bottom: 16px; }
+    #s05-app table { width: 100%; border-collapse: collapse; font-size: 21px; }
+    #s05-app td, #s05-app th { padding: 10px 6px; border-bottom: 1px solid #e1e5ea; text-align: left; }
+    #s05-app th { color: #6a7685; font-weight: 700; font-size: 18px; }
+    #s05-app td.n { text-align: right; font-weight: 700; }
+    .s05-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #3fae6a; }
+    .s05-dot.low { background: #e0563b; }
+    .s05-row { display: flex; align-items: center; gap: 14px; margin: 14px 0; font-size: 20px; }
+    .s05-row b { width: 170px; font-weight: 700; }
+    .s05-stack { flex: 1; height: 30px; display: flex; border-radius: 6px; overflow: hidden; }
+    .s05-stack span { display: block; height: 100%; transform-origin: 0 50%; }
+    .s05-leg { display: flex; gap: 20px; font-size: 17px; color: #4a5565; margin-top: 18px; }
+    .s05-leg i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+    .s05-rep { display: flex; gap: 30px; }
+    .s05-lines div { height: 14px; border-radius: 7px; background: #dfe4ea; margin: 13px 0; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080" data-duration="14.35">
+    <div id="s05-x" class="fx">
+      <div class="shotwrap" id="s05a-w"><video id="s05a" class="clip" src="assets/shots/s05a.mp4" muted playsinline data-start="0" data-duration="7.6" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s05b-w"><video id="s05b" class="clip" src="assets/shots/s05b.mp4" muted playsinline data-start="7.4" data-duration="6.95" data-playback-rate="0.94" data-track-index="2"></video></div>
+
+      <div id="s05-app" class="clip" data-layout-ignore data-start="1.1" data-duration="6.3" data-track-index="3">
+        <div class="hd"><span class="logo">MATRIIX</span><span class="tab" id="s05-t1">Stocks</span><span class="tab" id="s05-t2">Coûts</span><span class="tab" id="s05-t3">Rapports</span></div>
+        <div class="pane" id="s05-p1">
+          <h4>État des stocks</h4>
+          <table>
+            <tr><th>Article</th><th style="text-align:right">Quantité</th><th style="text-align:right">Seuil</th><th></th></tr>
+            <tr><td>Matière première A</td><td class="n">1 240</td><td class="n">400</td><td><i class="s05-dot"></i></td></tr>
+            <tr><td>Matière première B</td><td class="n">310</td><td class="n">350</td><td><i class="s05-dot low"></i></td></tr>
+            <tr><td>Emballage carton</td><td class="n">2 860</td><td class="n">900</td><td><i class="s05-dot"></i></td></tr>
+            <tr><td>Produit fini X</td><td class="n">645</td><td class="n">200</td><td><i class="s05-dot"></i></td></tr>
+            <tr><td>Produit fini Y</td><td class="n">128</td><td class="n">150</td><td><i class="s05-dot low"></i></td></tr>
+          </table>
+        </div>
+        <div class="pane" id="s05-p2">
+          <h4>Coûts de fabrication</h4>
+          <div class="s05-row"><b>Produit fini X</b><div class="s05-stack"><span style="width:46%;background:#2f6fd6"></span><span style="width:24%;background:#f2b36b"></span><span style="width:12%;background:#3fae6a"></span><span style="width:10%;background:#9aa6b6"></span></div></div>
+          <div class="s05-row"><b>Produit fini Y</b><div class="s05-stack"><span style="width:38%;background:#2f6fd6"></span><span style="width:30%;background:#f2b36b"></span><span style="width:9%;background:#3fae6a"></span><span style="width:13%;background:#9aa6b6"></span></div></div>
+          <div class="s05-row"><b>Produit fini Z</b><div class="s05-stack"><span style="width:52%;background:#2f6fd6"></span><span style="width:18%;background:#f2b36b"></span><span style="width:14%;background:#3fae6a"></span><span style="width:8%;background:#9aa6b6"></span></div></div>
+          <div class="s05-leg"><span><i style="background:#2f6fd6"></i>Matières</span><span><i style="background:#f2b36b"></i>Main-d'œuvre</span><span><i style="background:#3fae6a"></i>Énergie</span><span><i style="background:#9aa6b6"></i>Frais généraux</span></div>
+        </div>
+        <div class="pane" id="s05-p3">
+          <h4>Rapport personnalisé</h4>
+          <div class="s05-rep">
+            <svg width="220" height="220" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#e1e5ea" stroke-width="34" />
+              <circle id="s05-donut" cx="110" cy="110" r="80" fill="none" stroke="#2f6fd6" stroke-width="34" pathLength="100" stroke-dasharray="64 100" stroke-dashoffset="64" transform="rotate(-90 110 110)" />
+              <text x="110" y="122" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="38" fill="#1d2633">64 %</text>
+            </svg>
+            <div class="s05-lines" style="flex:1"><div style="width:90%"></div><div style="width:70%"></div><div style="width:82%"></div><div style="width:55%"></div><div style="width:76%"></div><div style="width:64%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s05-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s05a", 0, 7.6, { fadeIn: 0.5, scale: [1.0, 1.05], x: [0, -1.5] });
+      DOC.shot(tl, R, "s05b", 7.4, 6.95, { fadeIn: 0.5, scale: [1.02, 1.08] });
+      tl.fromTo("#s05-app", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.1);
+      const tabs = ["#s05-t1", "#s05-t2", "#s05-t3"], panes = ["#s05-p1", "#s05-p2", "#s05-p3"], at = [1.1, 2.5, 3.7];
+      panes.forEach((p, i) => {
+        tl.fromTo(p, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, at[i] + 0.05);
+        tl.fromTo(tabs[i], { color: "rgba(255,255,255,0.6)", borderBottomColor: "rgba(0,0,0,0)" }, { color: "#ffffff", borderBottomColor: "#f2b36b", duration: 0.25 }, at[i]);
+        if (i < 2) {
+          tl.to(p, { opacity: 0, x: -30, duration: 0.3, ease: "power2.in" }, at[i + 1] - 0.25);
+          tl.to(tabs[i], { color: "rgba(255,255,255,0.6)", borderBottomColor: "rgba(0,0,0,0)", duration: 0.25 }, at[i + 1]);
+        }
+      });
+      tl.fromTo("#s05-p2 .s05-stack span", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out", stagger: 0.05 }, 2.6);
+      tl.fromTo("#s05-donut", { strokeDashoffset: 64 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 3.9);
+      tl.to("#s05-app", { opacity: 0, y: -20, duration: 0.45, ease: "power2.in" }, 6.9);
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

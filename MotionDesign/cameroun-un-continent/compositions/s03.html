@@ -1,0 +1,80 @@
+<!--
+  S03 — Parc national de Waza · 18–28 s (hôte à 17.7 s, durée 10.3 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="10.3">
+    <div id="s03-x" class="fx">
+      <!-- P07 · Survol de la savane · 17.7–21.4 s -->
+      <div id="p07" class="shot clip" data-start="0" data-duration="3.7" data-track-index="1">
+        <div class="vis" id="p07-v">
+          <div class="rot" id="p07-r">
+            <div class="cam" id="p07-c">
+              <img class="bg" src="assets/images/layers/12-waza-marche-guide-bg.jpg" alt="Survol de la savane" />
+              <canvas class="atmo" id="p07-b" width="2" height="2"></canvas>
+            <div class="par" id="p07-p" data-box="53,204,2316,1956" data-anchor="1211,2159"><img class="fg" src="assets/images/layers/12-waza-marche-guide-fg.png" alt="" style="left:26.5px;top:102px;width:1158px;height:978px" /></div>
+            </div>
+            <canvas class="atmo" id="p07-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P08 · Safari avec les guides et les visiteurs · 21.2–24.6 s -->
+      <div id="p08" class="shot clip" data-start="3.5" data-duration="3.4" data-track-index="2">
+        <div class="vis" id="p08-v">
+          <div class="rot" id="p08-r">
+            <div class="cam" id="p08-c">
+              <img class="bg" src="assets/images/plates/11-waza-safari-jeep.jpg" alt="Safari avec les guides et les visiteurs" />
+              <canvas class="atmo" id="p08-b" width="2" height="2"></canvas>
+            </div>
+            <canvas class="atmo" id="p08-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P09 · Éléphants, girafes et oiseaux · 24.4–27 s -->
+      <div id="p09" class="shot clip" data-start="6.7" data-duration="2.6" data-track-index="1">
+        <div class="vis" id="p09-v">
+          <div class="rot" id="p09-r">
+            <div class="cam" id="p09-c">
+              <img class="bg" src="assets/images/plates/11-waza-safari-jeep.jpg" alt="Éléphants, girafes et oiseaux" />
+              <canvas class="atmo" id="p09-b" width="2" height="2"></canvas>
+            </div>
+            <canvas class="atmo" id="p09-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <div id="s03-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.7" data-duration="4.8" data-track-index="3"></div>
+      <div id="s03-t" class="info clip" data-start="1" data-duration="4.05" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Parc national de Waza</div>
+        <div class="info-line reveal"><span class="dot"></span>Région de l'Extrême-Nord</div>
+      </div>
+      <!-- carte animée : waza → foumban · 26.75–28 s -->
+      <div id="s03-m" class="carte clip" data-start="9.05" data-duration="1.25" data-track-index="5" data-layout-allow-overflow>
+        <div class="in" id="s03-m-i">
+          <div class="tilt"><canvas id="s03-m-cv" width="2" height="2"></canvas></div>
+          <div class="halo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s03-x");
+      const tl = gsap.timeline({ paused: true });
+      CINE.shot(tl, "p07", 0, 3.7, {"cam":[[0,1.78,0.84,0.4],[1,1.48,0.74,0.44]],"ease":"sine","iris":0.3,"par":0.12,"parZ":0.12,"atmo":[{"type":"rays","x":0.727,"y":0.36,"r":0.2,"a":0.42,"color":[255,200,120],"n":10,"spread":6.28},{"type":"birds","from":[1.04,0.12],"to":[0.62,0.05],"t0":0,"t1":4.4,"n":6,"size":0.006,"a":0.82},{"type":"dust","layer":"front","n":40,"a":0.32,"color":[255,222,160]}]});
+      CINE.shot(tl, "p08", 3.5, 3.4, {"cam":[[0,1.08,0.5,0.5],[1,1.2,0.44,0.5]],"ease":"sine","fadeIn":0.35,"atmo":[{"type":"rays","x":0.72,"y":0.32,"r":0.16,"a":0.32,"color":[255,200,120],"n":8,"spread":6.28},{"type":"dust","layer":"front","n":44,"a":0.32,"color":[255,222,160]}]});
+      CINE.shot(tl, "p09", 6.7, 2.6, {"cam":[[0,1.72,0.76,0.5],[1,1.84,0.8,0.46]],"ease":"sine","fadeIn":0.35,"atmo":[{"type":"rays","x":0.72,"y":0.32,"r":0.14,"a":0.3,"color":[255,200,120],"n":8,"spread":6.28},{"type":"birds","from":[1.02,0.2],"to":[0.58,0.12],"t0":0,"t1":3.2,"n":7,"size":0.005,"a":0.85},{"type":"dust","layer":"front","n":30,"a":0.28,"color":[255,222,160]}]});
+      tl.fromTo("#s03-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.7);
+      tl.to("#s03-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.4);
+      DOC.info(tl, R, "#s03-t", 1, 3.3);
+      CINE.carte(tl, "s03-m", 9.05, 1.25, {"from":"waza","to":"foumban","visited":["rhumsiki"],"label":"Foumban","region":"Ouest"});
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

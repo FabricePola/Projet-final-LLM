@@ -1,0 +1,228 @@
+<!--
+  m6c — « De l'idée à la vidéo » · V3 : hôte à 51,0417 s, rien de visible avant 0,5 s local (coupe à 51,5417 s) ;
+  fondu de 0,33 s vers m7 à 5,06 s local (56,1 s).
+  V3 : l'extrait m6b se termine sur le logo net ; le titre se révèle ensuite par les particules, synchronisé sur
+  « la révélation du titre par particules » : tourbillon lent après la coupe, convergence de 2,0 à 3,6 s local,
+  titre net à 3,45 s, « Making-of » à 3,85 s, une seule courte tenue (≈ 1,4 s) avant m7.
+  Raccord avec la révélation « POLA IA » du documentaire (compositions/s18.html du projet d'origine) :
+  - même fond marine, même caméra, mêmes particules (FX.particleLayout recopié, graine 42) ;
+  - particules d'ambiance exactement celles du film (même tirage aléatoire) ; seules les particules du nom visent le
+    nouveau titre ; leur horloge est remappée en V3 (voir le script) ;
+  - même point d'ancrage (centre x = 960 px) et même ligne de base (y = 646 px) que « POLA IA » ;
+    même police (Montserrat 800, interlettrage 0,08 em) ; corps réduit pour tenir dans le cadre titre.
+  « Making-of » s'affiche brièvement sous le titre, hors de sa zone.
+  Voix v6c (51,9917 s global) : début de parole 0,97 · « révélation » 2,58 · « particules » 3,77 · fin de parole 4,65
+  (locaux depuis l'hôte, 51,0417 s).
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #e9c46a; }
+    #m6c-navy { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, #0c2350 0%, #06122b 55%, #030916 100%); }
+    #m6c-still { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2; }
+    #m6c-title { position: absolute; left: 0; right: 0; top: 537px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 127px; letter-spacing: 0.08em; color: #ffffff; line-height: 1; white-space: nowrap; }
+    #m6c-title span { color: #e9c46a; }
+    #m6c-rule { position: absolute; left: 860px; width: 200px; top: 708px; height: 3px; background: #e9c46a; transform-origin: 50% 50%; }
+    #m6c-mk { position: absolute; left: 0; right: 0; top: 738px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 52px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,.92); }
+  </style>
+  <div id="root" data-composition-id="m6c" data-width="1920" data-height="1080" data-duration="5.5">
+    <div id="m6c-x" class="fx">
+      <div id="m6c-navy" class="clip" data-start="0.5" data-duration="5.0" data-track-index="1"></div>
+      <img id="m6c-still" class="clip" src="assets/clips/doc-reveal-v3-last.png" alt="" data-start="0.5" data-duration="2.0" data-track-index="6">
+      <canvas id="m6c-cv" class="clip fx" width="1920" height="1080" data-start="0.5" data-duration="5.0" data-track-index="2"></canvas>
+      <div id="m6c-title" class="clip" data-start="0.5" data-duration="5.0" data-track-index="3">De l'idée à la <span>vidéo</span></div>
+      <div id="m6c-rule" class="clip" data-start="0.5" data-duration="5.0" data-track-index="4"></div>
+      <div id="m6c-mk" class="clip" data-start="0.5" data-duration="5.0" data-track-index="5">Making-of</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const L0 = 0.5; // 58,000 s global
+      const LOGO = "assets/brand/pola-ia-logo.png";
+      const SRC_FONT = "800 170px Montserrat";
+      const titleEl = document.getElementById("m6c-title");
+      const TFONT = () => getComputedStyle(titleEl).fontWeight + " " + getComputedStyle(titleEl).fontSize + " Montserrat";
+      FX.preload(LOGO);
+      if (document.fonts) {
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["font:m6c"] = Promise.all([document.fonts.load(SRC_FONT), document.fonts.load("800 127px Montserrat")]).catch(() => {});
+      }
+
+      // texte posé sur la ligne de base 646, centré sur x = 960 (même calcul que s18)
+      function paintText(g, font, spacing, parts) {
+        g.font = font;
+        g.letterSpacing = spacing;
+        g.textBaseline = "alphabetic";
+        g.textAlign = "left";
+        const full = parts.map((p) => p[0]).join("");
+        let x = 960 - g.measureText(full).width / 2;
+        for (const [txt, col] of parts) {
+          g.fillStyle = col;
+          g.fillText(txt, x, 646);
+          x += g.measureText(txt).width;
+        }
+      }
+
+      function build() {
+        if (!FX.ready(LOGO) || (document.fonts && !document.fonts.check(SRC_FONT))) return null;
+        const W = FX.W, H = FX.H, zEnd = 9, zStart = 9.8, step = 4;
+        const opt = { t0: 2.4, t1: 6.6, fade: [6.9, 8.2], size: 0.045 };
+        const { scene, camera } = FX.stage(35);
+        const c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        const upp = (2 * zEnd * Math.tan((35 * Math.PI) / 360)) / H;
+
+        // 1. disposition d'origine (logo + « POLA IA ») : seulement pour retrouver le tirage aléatoire du film
+        g.drawImage(FX.preload(LOGO).im, 800, 150, 320, 320);
+        paintText(g, SRC_FONT, "13.6px", [["POLA ", "#ffffff"], ["IA", "#e9c46a"]]);
+        let d = g.getImageData(0, 0, W, H).data;
+        let nSrc = 0;
+        const srcPts = [], srcCol = [];
+        for (let y = 0; y < H; y += step)
+          for (let x = 0; x < W; x += step) {
+            const o = (y * W + x) * 4;
+            if (d[o + 3] > 128 && (y > 480 || Math.min(d[o], d[o + 1], d[o + 2]) < 215)) {
+              nSrc++;
+              srcPts.push([(x - W / 2) * upp, (H / 2 - y) * upp, 0]);
+              srcCol.push([d[o] / 255, d[o + 1] / 255, d[o + 2] / 255]);
+            }
+          }
+
+        // 2. le nouveau titre, à la même place que le nom
+        g.clearRect(0, 0, W, H);
+        const cs = getComputedStyle(titleEl);
+        paintText(g, TFONT(), cs.letterSpacing, [["De l'idée à la ", "#ffffff"], ["vidéo", "#e9c46a"]]);
+        d = g.getImageData(0, 0, W, H).data;
+        const targets = [], tcol = [];
+        for (let y = 0; y < H; y += step)
+          for (let x = 0; x < W; x += step) {
+            const o = (y * W + x) * 4;
+            if (d[o + 3] > 128) {
+              targets.push([(x - W / 2) * upp, (H / 2 - y) * upp, 0]);
+              tcol.push([d[o] / 255, d[o + 1] / 255, d[o + 2] / 255]);
+            }
+          }
+
+        // 3. particules d'ambiance : exactement celles du film (même suite rng(42), mêmes tirages)
+        const white = new THREE.Color("#ffffff"), cA = new THREE.Color("#7fb2ff"), cB = new THREE.Color("#e9c46a");
+        const r = FX.rng(42);
+        const amb = [];
+        for (let i = 0; i < nSrc + 3200; i++) {
+          const th = r() * Math.PI * 2, ph = Math.acos(2 * r() - 1), rad = 6 + r() * 9;
+          const s = [rad * Math.sin(ph) * Math.cos(th) * 1.6, rad * Math.sin(ph) * Math.sin(th) * 0.9, rad * Math.cos(ph) - 4];
+          const dl = r() * 0.35, sw = r() * Math.PI * 2;
+          if (i < nSrc) { r(); continue; }
+          const a = r() * Math.PI * 2, rr2 = 3.2 + r() * 7;
+          const e = [Math.cos(a) * rr2 * 1.5, Math.sin(a) * rr2 * 0.75, -2 - r() * 6];
+          const cc = cA.clone().lerp(cB, r() * 0.25).multiplyScalar(0.55);
+          amb.push({ s, e, dl, sw, cc });
+        }
+        // 4. particules du titre : V3, elles partent du logo et du nom « POLA IA » (dernière image de m6b),
+        //    à leur place exacte (caméra à zEnd), puis rejoignent les lettres du titre
+        const r2 = FX.rng(43);
+        const nT = targets.length, N = nT + amb.length;
+        const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+        const start = [], end = [], delay = [], swirl = [], c0 = [], c1 = [];
+        for (let i = 0; i < nT; i++) {
+          const j = Math.floor((i * nSrc) / nT) % nSrc;
+          const sp = srcPts[j];
+          start.push([sp[0] + (r2() - 0.5) * upp * 3, sp[1] + (r2() - 0.5) * upp * 3, 0]);
+          delay.push(r2() * 0.35); swirl.push(r2() * Math.PI * 2); end.push(targets[i]);
+          const cc = new THREE.Color().setRGB(tcol[i][0], tcol[i][1], tcol[i][2], THREE.SRGBColorSpace).lerp(white, r2() * 0.25);
+          const cs0 = new THREE.Color().setRGB(srcCol[j][0], srcCol[j][1], srcCol[j][2], THREE.SRGBColorSpace);
+          c0.push([cs0.r, cs0.g, cs0.b]); c1.push([cc.r, cc.g, cc.b]);
+        }
+        amb.forEach((p, j) => {
+          start.push(p.s); end.push(p.e); delay.push(p.dl); swirl.push(p.sw);
+          col.set([p.cc.r, p.cc.g, p.cc.b], (nT + j) * 3);
+        });
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+        const mat = new THREE.PointsMaterial({ size: opt.size, map: FX.dotTex(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false });
+        scene.add(new THREE.Points(geo, mat));
+        const { clamp, lerp, seg, ease } = FX;
+        return {
+          scene, camera,
+          // même mouvement que FX.particleLayout (fx3d.js) : convergence, tourbillon, respiration
+          // lt : temps local de m6c ; t : horloge s18 remappée (particules d'ambiance, fondu final)
+          update(lt) {
+            const t = clock(0.2 + lt);
+            const span = opt.t1 - opt.t0;
+            // particules du nom : apparition sur le logo (0,8 → 1,6 s) pendant que l'image nette s'efface,
+            // léger relâchement (1,2 → 2,0 s), convergence vers le titre de 2,0 à 3,6 s
+            const aT = seg(lt, 0.8, 1.6);
+            const loose = ease.sine(seg(lt, 1.2, 2.0));
+            for (let i = 0; i < N; i++) {
+              const s = start[i], e = end[i];
+              if (i < nT) {
+                const k = ease.io(clamp((lt - 2.0 - delay[i] * 0.6) / 1.4));
+                const a = swirl[i] + lt * 0.6;
+                const sw = 0.18 * loose * (1 - k) + 0.9 * Math.sin(Math.PI * k);
+                const breathe = Math.sin(lt * 1.3 + swirl[i]) * 0.004 * k;
+                pos[i * 3] = lerp(s[0], e[0], k) + Math.cos(a) * sw;
+                pos[i * 3 + 1] = lerp(s[1], e[1], k) + Math.sin(a) * sw + breathe;
+                pos[i * 3 + 2] = Math.sin(Math.PI * k) * 0.8 * Math.sin(swirl[i]);
+                const a0 = c0[i], a1 = c1[i];
+                col[i * 3] = lerp(a0[0], a1[0], k) * aT;
+                col[i * 3 + 1] = lerp(a0[1], a1[1], k) * aT;
+                col[i * 3 + 2] = lerp(a0[2], a1[2], k) * aT;
+              } else {
+                const k = ease.io(clamp((t - opt.t0 - delay[i] * span) / (span * 0.65)));
+                const sw = (1 - k) * 1.2;
+                const a = swirl[i] + t * 0.25;
+                const breathe = Math.sin(t * 0.4 + swirl[i]) * 0.15;
+                pos[i * 3] = lerp(s[0], e[0], k) + Math.cos(a) * sw + breathe;
+                pos[i * 3 + 1] = lerp(s[1], e[1], k) + Math.sin(a) * sw + breathe;
+                pos[i * 3 + 2] = lerp(s[2], e[2], k);
+              }
+            }
+            geo.attributes.position.needsUpdate = true;
+            geo.attributes.color.needsUpdate = true;
+            mat.opacity = 1 - seg(t, opt.fade[0], opt.fade[1]);
+            // caméra fixe à zEnd : les particules du nom tombent exactement sur l'image nette
+            camera.position.set(0, 0, zEnd);
+            camera.lookAt(0, 0, 0);
+          },
+        };
+      }
+
+      const pv = FX.view(document.getElementById("m6c-cv"), build);
+      // V3 : horloge des particules remappée (spline de Hermite, temps local → horloge s18) pour que la convergence tombe
+      // sur « la révélation (2,58) du titre par particules (3,77) » : lente après la coupe, rapide de 2,0 à 3,6 s.
+      const K = [[0.2, 2.24, 0.2], [0.5, 2.3, 0.2], [2.0, 3.0, 1.5], [2.8, 4.7, 2.8], [3.6, 6.6, 1.8], [5.5, 9.2, 1.0]];
+      const clock = (l) => {
+        if (l <= K[0][0]) return K[0][1];
+        for (let i = 0; i < K.length - 1; i++) {
+          const [x0, y0, m0] = K[i], [x1, y1, m1] = K[i + 1];
+          if (l <= x1) {
+            const h = x1 - x0, u = (l - x0) / h, u2 = u * u, u3 = u2 * u;
+            return (2 * u3 - 3 * u2 + 1) * y0 + (u3 - 2 * u2 + u) * h * m0 + (-2 * u3 + 3 * u2) * y1 + (u3 - u2) * h * m1;
+          }
+        }
+        return K[K.length - 1][1] + (l - K[K.length - 1][0]);
+      };
+      // la vue se construit pendant le pré-roulement invisible (0,2 s → 0,5 s), elle est prête à la coupe
+      const view = { draw: (t) => pv.draw(t), drawIfBuilt: (t) => pv.drawIfBuilt(t) };
+      DOC.drive(tl, view, L0 - 0.3, 5.3);
+
+      // dernière image de m6b tenue à la coupe (raccord invisible), puis fondue dans les particules du nom
+      tl.fromTo("#m6c-still", { opacity: 1 }, { opacity: 0, duration: 0.9, ease: "sine.inOut", immediateRender: false }, 1.0);
+      // le titre net prend le relais des particules (power3.out, échelle 1,06 → 1)
+      const p = { k: 0 };
+      const apply = () => {
+        const e = 1 - Math.pow(1 - p.k, 3);
+        titleEl.style.opacity = e.toFixed(4);
+        gsap.set(titleEl, { scale: 1.06 - 0.06 * e });
+      };
+      tl.set(titleEl, { opacity: 0, scale: 1.06 }, 0);
+      tl.fromTo(p, { k: 0 }, { k: 1, duration: 0.6, ease: "none", onUpdate: apply, immediateRender: false }, 3.45);
+      // « Making-of » sous le titre, hors de sa zone ; tenue courte puis fondu vers m7 (5,06 s)
+      tl.fromTo("#m6c-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 3.75);
+      tl.fromTo("#m6c-mk", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.85);
+      window.__timelines["m6c"] = tl;
+    })();
+  </script>
+</template>

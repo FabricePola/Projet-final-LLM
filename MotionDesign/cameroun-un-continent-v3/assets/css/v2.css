@@ -1,0 +1,12 @@
+/* v2.css — compléments de la V2 : plans vidéo, titre final placé dans le ciel pour ne pas couvrir l'avatar. */
+.shotwrap video { object-fit: cover; }
+.noir { position: absolute; inset: 0; background: #000; }
+.final { justify-content: flex-start; padding-top: 84px; }
+.final-name { font-size: 176px; }
+.final-rule { margin: 22px 0 22px; }
+.final-tag { font-size: 58px; }
+.final-cta { margin-top: 22px; font-size: 48px; }
+.voile { background: linear-gradient(180deg, rgba(4, 8, 20, 0.72) 0%, rgba(4, 8, 20, 0.5) 38%, rgba(4, 8, 20, 0) 66%); }
+/* nom du pays : une couleur par groupe de lettres entières */
+.final-name { background: none; color: #fff; }
+.final-name .v { color: var(--cm-vert-clair); } .final-name .r { color: #e8343f; } .final-name .j { color: var(--cm-jaune); }

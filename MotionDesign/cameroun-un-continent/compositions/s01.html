@@ -1,0 +1,64 @@
+<!--
+  S01 — Introduction — Rhumsiki · 0–8 s (hôte à 0 s, durée 8 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080" data-duration="8">
+    <div id="s01-x" class="fx">
+      <!-- P01 · Survol aérien au lever du soleil · 0–3 s -->
+      <div id="p01" class="shot clip" data-start="0" data-duration="3" data-track-index="1">
+        <div class="vis" id="p01-v">
+          <div class="rot" id="p01-r">
+            <div class="cam" id="p01-c">
+              <img class="bg" src="assets/images/layers/08-rhumsiki-rocher-coucher-bg.jpg" alt="Survol aérien au lever du soleil" />
+              <canvas class="atmo" id="p01-b" width="2" height="2"></canvas>
+            <div class="par" id="p01-p" data-box="306,180,530,1844" data-anchor="571,2023"><img class="fg" src="assets/images/layers/08-rhumsiki-rocher-coucher-fg.png" alt="" style="left:153px;top:90px;width:265px;height:922px" /></div>
+            </div>
+            <canvas class="atmo" id="p01-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P02 · La caméra rejoint le personnage qui contemple · 2.8–5.6 s -->
+      <div id="p02" class="shot clip" data-start="2.8" data-duration="2.8" data-track-index="2">
+        <div class="vis" id="p02-v">
+          <div class="rot" id="p02-r">
+            <div class="cam" id="p02-c">
+              <img class="bg" src="assets/images/layers/09-rhumsiki-contemplation-bg.jpg" alt="La caméra rejoint le personnage qui contemple" />
+              <canvas class="atmo" id="p02-b" width="2" height="2"></canvas>
+            <div class="par" id="p02-p" data-box="195,60,1652,2100" data-anchor="1021,2159"><img class="fg" src="assets/images/layers/09-rhumsiki-contemplation-fg.png" alt="" style="left:97.5px;top:30px;width:826px;height:1050px" /></div>
+            </div>
+            <canvas class="atmo" id="p02-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P03 · Il se tourne vers la caméra et invite · 5.4–8 s -->
+      <div id="p03" class="shot clip" data-start="5.4" data-duration="2.6" data-track-index="1">
+        <div class="vis" id="p03-v">
+          <div class="rot" id="p03-r">
+            <div class="cam" id="p03-c">
+              <img class="bg" src="assets/images/layers/08-rhumsiki-rocher-coucher-bg.jpg" alt="Il se tourne vers la caméra et invite" />
+              <canvas class="atmo" id="p03-b" width="2" height="2"></canvas>
+            <div class="par" id="p03-p" data-box="306,180,530,1844" data-anchor="571,2023"><img class="fg" src="assets/images/layers/08-rhumsiki-rocher-coucher-fg.png" alt="" style="left:153px;top:90px;width:265px;height:922px" /></div>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s01-x");
+      const tl = gsap.timeline({ paused: true });
+      CINE.shot(tl, "p01", 0, 3, {"cam":[[0,1.78,0.64,0.8],[1,1.5,0.57,0.6]],"ease":"sine","atmo":[{"type":"tint","layer":"front","color":[10,6,22],"a0":0.62,"a1":0},{"type":"rays","x":0.41,"y":0.64,"r":0.2,"a":0.45,"color":[255,190,120],"n":10,"spread":6.28},{"type":"mist","y0":0.68,"y1":0.92,"n":7,"a":0.24,"v":0.014,"color":[255,230,212]},{"type":"birds","from":[0.98,0.42],"to":[0.62,0.32],"t0":0,"t1":3.6,"n":5,"size":0.0065,"a":0.85}]});
+      CINE.shot(tl, "p02", 2.8, 2.8, {"cam":[[0,1.5,0.82,0.34],[1,1.12,0.34,0.46]],"ease":"inout","fadeIn":0.45,"par":0.16,"parZ":0.2,"atmo":[{"type":"rays","x":0.88,"y":0.32,"r":0.2,"a":0.4,"color":[255,196,120],"n":9,"spread":6.28},{"type":"mist","y0":0.42,"y1":0.66,"n":6,"a":0.2,"v":0.012,"color":[255,232,214]},{"type":"dust","layer":"front","n":40,"a":0.35,"color":[255,226,170]}]});
+      CINE.shot(tl, "p03", 5.4, 2.6, {"cam":[[0,1.72,0.13,0.46],[1,1.06,0.4,0.5]],"ease":"sine","fadeIn":0.45,"par":0.14,"parZ":0.18,"atmo":[{"type":"rays","x":0.41,"y":0.64,"r":0.22,"a":0.45,"color":[255,190,120],"n":10,"spread":6.28},{"type":"mist","y0":0.68,"y1":0.9,"n":6,"a":0.18,"v":0.012,"color":[255,230,212]},{"type":"birds","from":[0.95,0.22],"to":[0.5,0.14],"t0":0,"t1":4.5,"n":4,"size":0.006,"a":0.8}]});
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,54 @@
+<!-- V6 (sans exemples) — land registry (SIRF): Québec seen from above while the voice names the registry (the
+     synthetic 3D parcel map and its fictitious property card were removed), then the verified values, each with its
+     documented effect (« améliorant la maintenabilité », « sans régression »), then the architects' meeting. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a121e; --accent: #5b8fd9; }
+    #s11-st { position: absolute; inset: 0; }
+    .s11-k { position: absolute; left: 160px; }
+    .s11-k .pre { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 48px; color: #8fb8ff; }
+    .s11-k .num { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 190px; line-height: 0.95; letter-spacing: -0.03em; color: #fff; }
+    .s11-k .lab { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 62px; color: #fff; }
+    .s11-k .eff { margin-top: 10px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px; color: #ffd166; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080" data-duration="17.0">
+    <div id="s11-x" class="fx">
+      <!-- the rest of the Québec City aerial shot (s10 shows its first 2.4 s), slowed -->
+      <div class="shotwrap" id="s11q-w"><video id="s11q" class="clip" src="assets/shots/s10a.mp4" muted playsinline data-media-start="2.4" data-start="0" data-duration="4.6" data-playback-rate="0.6" data-track-index="1"></video></div>
+      <div id="s11-st" class="clip" data-start="4.6" data-duration="7.4" data-track-index="2">
+        <div class="v5-bg"></div>
+        <div class="s11-k" id="s11-a" style="top:90px"><div class="pre">près de</div><div class="num">25 000</div><div class="lab">lignes de code refactorisées</div><div class="eff" id="s11-ae">→ un code plus facile à maintenir</div></div>
+        <div class="s11-k" id="s11-b" style="top:600px"><div class="num">20</div><div class="lab">anomalies corrigées</div><div class="eff" id="s11-be">→ sans régression</div></div>
+      </div>
+      <div class="shotwrap" id="s11a-w"><video id="s11a" class="clip" src="assets/shots/s11a.mp4" muted playsinline data-start="12.0" data-duration="5.0" data-track-index="1"></video></div>
+
+      <div id="s11-t" class="v5-cap clip" data-start="0.5" data-duration="3.9" data-track-index="4" style="max-width:1500px">
+        <b>SIRF · Registre foncier du Québec</b>
+        <span>Système d'information · Fujitsu · 2024–2025</span>
+      </div>
+      <div id="s11-c" class="v5-cap clip" data-start="12.3" data-duration="4.3" data-track-index="4">
+        <b>Conseil aux architectes</b>
+        <span>propositions de solutions · preuves de concept</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s11-x");
+      const tl = gsap.timeline({ paused: true });
+
+      DOC.shot(tl, R, "s11q", 0, 4.6, { fadeIn: 0, scale: [1.08, 1.14], x: [-1.5, -2.5] });
+      DOC.show(tl, R, "#s11-t", 0.5, { y: 14, out: 4.0 });
+      // values shown directly (voice: 4.8 « Près de 25 000 », 7.5 « plus facile à maintenir », 9.5 « Vingt anomalies », 11.0 « sans régression »)
+      tl.fromTo("#s11-a", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 4.7);
+      tl.set("#s11-ae", { opacity: 0 }, 4.6);
+      tl.fromTo("#s11-ae", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, 7.5);
+      tl.fromTo("#s11-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.4);
+      tl.set("#s11-be", { opacity: 0 }, 4.6);
+      tl.fromTo("#s11-be", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, 10.9);
+      DOC.shot(tl, R, "s11a", 12.0, 5.0, { fadeIn: 0, scale: [1.0, 1.05] });
+      DOC.show(tl, R, "#s11-c", 12.3, { y: 14, out: 16.2 });
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

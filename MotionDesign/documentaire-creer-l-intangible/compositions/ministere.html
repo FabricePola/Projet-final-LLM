@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .mi-ec { position: absolute; left: 0; top: 0; width: 1000px; height: 580px; transform-origin: 0 0; background: #0f1a2b; color: #fff; font-family: Inter, sans-serif; overflow: hidden; }
+    .mi-ec .titre { position: absolute; left: 50px; top: 36px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 36px; }
+    .mi-ec .lig { position: absolute; left: 50px; width: 900px; } .mi-ec .lig .nom { font-size: 32px; color: #c6d3e4; } .mi-ec .lig .temps { position: absolute; right: 0; top: -10px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 46px; font-variant-numeric: tabular-nums; }
+    .mi-ec .piste { margin-top: 16px; height: 34px; background: #223149; overflow: hidden; } .mi-ec .jauge { height: 100%; transform-origin: 0 50%; }
+    .mi-ec .res { position: absolute; top: 400px; } .mi-ec .res b { display: block; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 92px; line-height: 1; } .mi-ec .res span { font-size: 28px; color: #c6d3e4; display: block; margin-top: 8px; }
+  </style>
+  <div id="root" data-composition-id="ministere" data-width="1920" data-height="1080">
+<div class="cam" id="ministere-cam" data-layout-allow-overflow><img id="ministere-plaque" src="assets/plates/ministere.png" alt="" />
+      <div class="mi-ec" style="transform:matrix3d(1.00203371,0.00266724287,0,0.00000345721694,0.00665553279,1.00622953,0,0.00000695717338,0,0,1,0,459,191,0,1)">
+        <div class="titre">Suivi financier : une opération</div>
+        <div class="lig" style="top:122px"><span class="nom">Avant</span><span class="temps" id="mi-t1">0,0 s</span><div class="piste"><div class="jauge" id="mi-j1" style="background:#9aa9bd"></div></div></div>
+        <div class="lig" id="mi-l2" style="top:254px"><span class="nom">Après son intervention</span><span class="temps" id="mi-t2">0,0 s</span><div class="piste" style="width:20%"><div class="jauge" id="mi-j2" style="background:#5B8FD9"></div></div></div>
+        <div class="res" id="mi-r1" style="left:50px"><b>−80 %</b><span>de temps d'exécution</span></div>
+        <div class="res" id="mi-r2" style="left:520px"><b>−10 %</b><span>de bugs en production</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const fmt = (v) => v.toFixed(1).replace(".", ",") + " s";
+      const c1 = { v: 0 }, c2 = { v: 0 };
+      tl.fromTo("#mi-j1", { scaleX: 0 }, { scaleX: 1, duration: 10, ease: "none" }, 0.6);
+      tl.fromTo(c1, { v: 0 }, { v: 10, duration: 10, ease: "none", onUpdate: () => { document.querySelector("#mi-t1").textContent = fmt(c1.v); } }, 0.6);
+      tl.fromTo("#mi-l2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 11.0583);
+      tl.fromTo("#mi-j2", { scaleX: 0 }, { scaleX: 1, duration: 2, ease: "none" }, 11.3083);
+      tl.fromTo(c2, { v: 0 }, { v: 2, duration: 2, ease: "none", onUpdate: () => { document.querySelector("#mi-t2").textContent = fmt(c2.v); } }, 11.3083);
+      tl.fromTo("#mi-r1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.6583);
+      tl.fromTo("#mi-r2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 14.2583);
+      tl.fromTo("#ministere-cam", { x: -36.32, y: -42.4, scale: 1.04 }, { ...{ x: -285.4, y: -110, scale: 1.3 }, duration: 16.625, ease: "sine.inOut" }, 0);
+      window.__timelines["ministere"] = tl;
+    })();
+  </script>
+</template>

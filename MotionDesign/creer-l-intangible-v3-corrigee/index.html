@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Créer l'intangible — V3 corrigée</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; }
+      #root > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="311.666667" data-width="1920" data-height="1080">
+      <video id="v3-a" class="clip" data-start="0" data-duration="4.5" data-track-index="0" src="assets/v3/v3.mp4" muted playsinline style="z-index:1"></video>
+      <video id="v3-b" class="clip" data-start="30.25" data-duration="30.625" data-media-start="30.25" data-track-index="0" src="assets/v3/v3.mp4" muted playsinline style="z-index:1"></video>
+      <video id="v3-c" class="clip" data-start="75.125" data-duration="196.541667" data-media-start="75.125" data-track-index="0" src="assets/v3/v3.mp4" muted playsinline style="z-index:1"></video>
+      <video id="v3-d" class="clip" data-start="276.833333" data-duration="34.833333" data-media-start="276.833333" data-track-index="0" src="assets/v3/v3.mp4" muted playsinline style="z-index:1"></video>
+      <video id="raccord-village" class="clip" data-start="4.5" data-duration="0.416667" data-track-index="1" src="assets/raccords/village.mp4" muted playsinline style="z-index:2"></video>
+      <video id="raccord-universite" class="clip" data-start="29.833333" data-duration="0.416667" data-track-index="1" src="assets/raccords/universite.mp4" muted playsinline style="z-index:2"></video>
+      <video id="raccord-bureau" class="clip" data-start="60.875" data-duration="0.416667" data-track-index="1" src="assets/raccords/bureau.mp4" muted playsinline style="z-index:2"></video>
+      <div id="terrasse" data-composition-id="terrasse" data-composition-src="compositions/terrasse.html" data-start="4.5" data-duration="5.333333" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="terrasse-cu" data-composition-id="terrasse-cu" data-composition-src="compositions/terrasse-cu.html" data-start="9.833333" data-duration="3.458333" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:11"></div>
+      <div id="cousin" data-composition-id="cousin" data-composition-src="compositions/cousin.html" data-start="12.875" data-duration="5.458333" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:12"></div>
+      <div id="ecran" data-composition-id="ecran" data-composition-src="compositions/ecran.html" data-start="18.333333" data-duration="8.833333" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:13"></div>
+      <div id="cousin-cu" data-composition-id="cousin-cu" data-composition-src="compositions/cousin-cu.html" data-start="27.166667" data-duration="3.083333" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:14"></div>
+      <div id="laptop" data-composition-id="laptop" data-composition-src="compositions/laptop.html" data-start="60.875" data-duration="6.333333" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:15"></div>
+      <div id="cliente-dos" data-composition-id="cliente-dos" data-composition-src="compositions/cliente-dos.html" data-start="67.208333" data-duration="3.208333" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:16"></div>
+      <div id="cliente-face" data-composition-id="cliente-face" data-composition-src="compositions/cliente-face.html" data-start="70.416667" data-duration="4.708333" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:17"></div>
+      <div id="r-terrasse" data-composition-id="r-terrasse" data-composition-src="compositions/r-terrasse.html" data-start="271.666667" data-duration="1.583333" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:18"></div>
+      <div id="r-cousin" data-composition-id="r-cousin" data-composition-src="compositions/r-cousin.html" data-start="272.875" data-duration="1.541667" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:19"></div>
+      <div id="r-labo" data-composition-id="r-labo" data-composition-src="compositions/r-labo.html" data-start="274.083333" data-duration="1.541667" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:20"></div>
+      <div id="r-cliente" data-composition-id="r-cliente" data-composition-src="compositions/r-cliente.html" data-start="275.291667" data-duration="1.541667" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:21"></div>
+      <div id="r-reunion" data-composition-id="r-reunion" data-composition-src="compositions/r-reunion.html" data-start="276.5" data-duration="0.333333" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:22"></div>
+      <audio id="son-v3" data-start="0" data-duration="311.666667" data-track-index="5" data-volume="1" src="assets/v3/son-v3.m4a"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

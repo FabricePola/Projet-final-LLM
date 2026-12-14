@@ -1,0 +1,180 @@
+<!--
+  m2 — Création de l'avatar (00:04–00:18) · référence 2 · hôte à 3,6 s (temps locaux = global − 3,6)
+  V3 : les quatre photos restent plein cadre et fixes jusqu'à 0,94 s local (4,54 s), puis coupe franche vers le
+  présentateur sur « Je pars d'une photo de moi » (le panneau est déjà en place, sans aller-retour de zoom).
+  Le personnage explique face caméra (assets/presenter/m2.mp4, lèvres synchronisées sur v2) : main sur
+  la poitrine (« une photo de moi »), compte sur ses doigts, montre les écrans.
+  Portrait de départ → 4 vues (ChatGPT) → images + prompt vers Higgsfield → avatar animé (Kling 3.0 Turbo).
+  Voix v2 (4,30 s global) : « photo » 1,25 · « ChatGPT » 3,00 · « Higgsfield » 6,03 · « prompt » 6,97 ·
+  « Kling » 7,70 · « Turbo » 8,76 · fin 10,44 (locaux).
+  Médias réels : Photo_initial-1…4, Prompt_higgsfield.md, avartar.mp4 (sortie Kling), logos officiels.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #e8a951; }
+    .m2-head { position: absolute; left: 90px; top: 70px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 46px; letter-spacing: 0.18em; text-transform: uppercase; color: #e8a951; }
+    .m2-fph { position: absolute; top: 190px; width: 300px; height: 450px; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .m2-fph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m2-fcap { position: absolute; top: 676px; width: 300px; text-align: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 34px; color: rgba(255,255,255,.9); }
+
+    #m2-panel { position: absolute; left: 990px; top: 270px; transform: scale(0.82); transform-origin: 0 0; width: 1050px; height: 690px; border-radius: 22px; background: rgba(9, 15, 27, 0.93); border: 1.5px solid rgba(255,255,255,.12); box-shadow: 0 28px 70px rgba(0,0,0,.55); overflow: hidden; }
+    #m2-pk { position: absolute; left: 32px; top: 24px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.24em; text-transform: uppercase; color: #e8a951; }
+    .m2-ph { position: absolute; border-radius: 14px; overflow: hidden; background: #cfcde0; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+    .m2-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #m2-port { left: 32px; top: 76px; width: 250px; height: 312px; }
+    .m2-v { top: 76px; width: 160px; height: 240px; }
+    .m2-cap { position: absolute; font-family: "Inter", sans-serif; font-weight: 700; font-size: 24px; color: #fff; }
+    .m2-cap small { font-weight: 400; color: rgba(255,255,255,.7); }
+    #m2-pcap { left: 32px; top: 398px; width: 250px; text-align: center; }
+    #m2-vcap { left: 350px; top: 330px; width: 670px; text-align: center; }
+    #m2-prompt { position: absolute; left: 32px; top: 448px; width: 610px; height: 210px; border-radius: 16px; background: #0f1a2e; border: 1.5px solid rgba(255,255,255,.12); padding: 18px 22px; }
+    #m2-prompt .k { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.2em; text-transform: uppercase; color: #e8a951; }
+    #m2-prompt .t { font-family: "JetBrains Mono", monospace; font-size: 20px; line-height: 1.42; color: rgba(255,255,255,.88); margin-top: 10px; }
+    #m2-hnode { position: absolute; left: 706px; top: 448px; width: 312px; height: 210px; border-radius: 16px; background: #111a10; border: 1.5px solid rgba(209,254,23,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    #m2-hnode img { width: 84px; height: 84px; border-radius: 18px; }
+    #m2-hnode .n { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; color: #fff; }
+    #m2-hnode .s { font-family: "Inter", sans-serif; font-size: 20px; color: rgba(255,255,255,.72); }
+    #m2-arrows { position: absolute; left: 0; top: 0; width: 1050px; height: 690px; overflow: visible; }
+    #m2-arrows path { fill: none; stroke: #e8a951; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    #m2-stage { position: absolute; left: 32px; top: 70px; width: 986px; height: 600px; }
+    #m2-avw { position: absolute; left: 0; top: 0; width: 986px; height: 555px; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+    #m2-av { position: absolute; left: 0; top: 0; width: 986px; height: 555px; object-fit: cover; }
+    #m2-avcap { position: absolute; left: 0; top: 566px; width: 986px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 24px; color: #fff; }
+    #m2-avcap span { color: rgba(255,255,255,.7); font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="m2" data-width="1920" data-height="1080" data-duration="12.6">
+    <div id="m2-x" class="fx">
+      <video id="m2-v" class="clip plate" src="assets/presenter/m2-v5.mp4" muted playsinline data-start="0" data-duration="12.6" data-track-index="1"></video>
+      <div class="scrim-tl clip" id="m2-scrim" data-start="0" data-duration="12.6" data-track-index="2"></div>
+
+      <!-- panneau flottant : le flux de création de l'avatar -->
+      <div id="m2-panel">
+        <div id="m2-pk">Création de l'avatar</div>
+        <div id="m2-steps">
+          <div class="m2-ph" id="m2-port"><img src="assets/src/portrait.jpg" alt="Portrait de départ" /></div>
+          <div class="m2-cap" id="m2-pcap">Portrait de départ</div>
+          <div class="m2-ph m2-v" id="m2-v1" style="left:350px"><img src="assets/src/photo-1.jpg" alt="Vue 1" /></div>
+          <div class="m2-ph m2-v" id="m2-v2" style="left:520px"><img src="assets/src/photo-2.jpg" alt="Vue 2" /></div>
+          <div class="m2-ph m2-v" id="m2-v3" style="left:690px"><img src="assets/src/photo-3.jpg" alt="Vue 3" /></div>
+          <div class="m2-ph m2-v" id="m2-v4" style="left:860px"><img src="assets/src/photo-4.jpg" alt="Vue 4" /></div>
+          <div class="m2-cap" id="m2-vcap">4 vues générées <small>· ChatGPT · Photo_initial-1 à 4</small></div>
+          <div id="m2-prompt">
+            <div class="k">Prompt · Prompt_higgsfield.md</div>
+            <div class="t">Create a high-end 3D animated feature-film character based strictly on the uploaded reference photos…<br />OUTFIT: light blue short-sleeve oxford shirt; dark indigo slim jeans; clean white leather sneakers.</div>
+          </div>
+          <div id="m2-hnode"><img src="assets/brand/higgsfield.png" alt="Higgsfield" /><div class="n">Higgsfield</div><div class="s">4 vues + prompt</div></div>
+          <svg id="m2-arrows" viewBox="0 0 1050 690">
+            <path id="m2-a1" d="M292 232 L338 232 M326 222 L338 232 L326 242" />
+            <path id="m2-a2" d="M685 316 C 700 380, 820 380, 862 440 M850 432 L862 440 L866 426" />
+            <path id="m2-a3" d="M648 553 L698 553 M686 543 L698 553 L686 563" />
+          </svg>
+        </div>
+        <div id="m2-stage">
+          <div id="m2-avw"><video id="m2-av" class="clip" src="assets/src/avartar.mp4" muted playsinline data-start="7.5" data-duration="5.04" data-track-index="4"></video></div>
+          <div id="m2-avcap">Avatar animé <span>· avartar.mp4 · Higgsfield, modèle Kling 3.0 Turbo</span></div>
+        </div>
+      </div>
+
+      <!-- interface plein cadre héritée de l'écran (m1), qui se replie dans le panneau -->
+      <div id="m2-flat" class="scr clip" data-start="0" data-duration="1.0" data-track-index="5">
+        <div class="scr-ui"></div>
+        <div class="m2-head">Photos de départ</div>
+        <div class="m2-fph" style="left:90px"><img src="assets/src/photo-1.jpg" alt="" /></div>
+        <div class="m2-fph" style="left:450px"><img src="assets/src/photo-2.jpg" alt="" /></div>
+        <div class="m2-fph" style="left:810px"><img src="assets/src/photo-3.jpg" alt="" /></div>
+        <div class="m2-fph" style="left:1170px"><img src="assets/src/photo-4.jpg" alt="" /></div>
+        <div class="m2-fcap" style="left:90px">Photo_initial-1</div>
+        <div class="m2-fcap" style="left:450px">Photo_initial-2</div>
+        <div class="m2-fcap" style="left:810px">Photo_initial-3</div>
+        <div class="m2-fcap" style="left:1170px">Photo_initial-4</div>
+      </div>
+
+      <!-- outils : logos authentiques, autour de l'avatar quand ils interviennent -->
+      <div class="chip clip" id="m2-gpt" style="left:990px; top:52px; --brand:#10a37f" data-start="0" data-duration="12.6" data-track-index="6">
+        <div class="chip-in"><div class="chip-logo" style="background:#10a37f"><img src="assets/brand/openai.svg" alt="" style="width:40px;height:40px" /></div><div class="chip-name">ChatGPT</div></div>
+      </div>
+      <div class="chip clip" id="m2-hig" style="left:1300px; top:52px; --brand:#d1fe17" data-start="0" data-duration="12.6" data-track-index="7">
+        <div class="chip-in"><div class="chip-logo"><img src="assets/brand/higgsfield.png" alt="" style="border-radius:14px" /></div><div class="chip-name">Higgsfield</div></div>
+      </div>
+      <div class="chip clip" id="m2-kli" style="left:1440px; top:162px; --brand:#0bb3f0" data-start="0" data-duration="12.6" data-track-index="8">
+        <div class="chip-in"><div class="chip-logo" style="background:#fff"><img src="assets/brand/kling.svg" alt="" style="width:46px;height:46px" /></div><div class="chip-name">Kling 3.0 Turbo</div></div>
+      </div>
+
+      <div class="act clip" id="m2-act" data-start="0" data-duration="12.6" data-track-index="9">
+        <div class="act-num">Étape 1</div>
+        <div class="act-rule"></div>
+        <div class="act-title">L'avatar</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("m2-x");
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => R.querySelector(s);
+
+      // entrée en fondu sur la fin de m1 (dans l'écran), puis sortie de l'écran
+      // continuité exacte avec m1 : l'interface part de la pose de l'écran zoomé (perspective comprise),
+      // se redresse plein cadre (0 → 0,4 s) puis se replie dans le panneau (0,4 → 1,5 s)
+      const flat = document.getElementById("m2-flat");
+      const S = MO.screenBox("m1p", 0);
+      const zEnd = 1920 / S.w; // = m1
+      const grow = (q, m) => { const cx = q.reduce((a, p) => a + p[0], 0) / 4, cy = q.reduce((a, p) => a + p[1], 0) / 4; return q.map(([x, y]) => { const dx = x - cx, dy = y - cy, L = Math.hypot(dx, dy); return [x + (dx / L) * m, y + (dy / L) * m]; }); };
+      const Q0 = grow(MO.SCREENS.m1p[0], 3).map(([x, y]) => [x * zEnd + 960 - zEnd * S.cx, y * zEnd + 540 - zEnd * S.cy]);
+      const PX = 990, PY = 270, PS = 0.82; // panneau réduit, à droite : les gestes du personnage restent visibles
+      const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+      const Q1 = rect(0, -60, 1920, 1200), Q2 = rect(PX, PY, 1050 * PS, 656 * PS);
+      const mix = (A, B, k) => A.map((p, i) => [p[0] + (B[i][0] - p[0]) * k, p[1] + (B[i][1] - p[1]) * k]);
+      const pose = { k: 0 };
+      const put = () => {
+        const q = pose.k <= 1 ? mix(Q0, Q1, pose.k) : mix(Q1, Q2, pose.k - 1);
+        flat.style.transform = MO.quadMatrix(1600, 1000, q);
+      };
+      flat.style.transformOrigin = "0 0";
+      put();
+      // l'interface se redresse plein cadre (0 → 0,3 s) puis reste fixe : lecture des quatre photos
+      tl.fromTo(pose, { k: 0 }, { k: 1, duration: 0.3, ease: "sine.out", onUpdate: put, immediateRender: false }, 0);
+      const CUT = 0.9417; // 4,5417 s global, juste avant « Je pars d'une photo de moi » (4,62 s)
+      tl.set("#m2-flat", { opacity: 0 }, CUT);
+      tl.set("#m2-panel", { opacity: 0 }, 0);
+      tl.set("#m2-panel", { opacity: 1 }, CUT);
+      // le bureau reste caché tant que l'interface plein cadre est à l'image (pas d'image fantôme)
+      tl.set("#m2-v", { opacity: 0 }, 0);
+      tl.set("#m2-v", { opacity: 1 }, CUT);
+      tl.set("#m2-scrim", { opacity: 0 }, 0);
+      tl.set("#m2-scrim", { opacity: 1 }, CUT);
+
+      DOC.act(tl, R, "#m2-act", 1.2, 3.3);
+
+      // « Je pars d'une photo de moi » : le portrait de départ
+      tl.set(["#m2-v1", "#m2-v2", "#m2-v3", "#m2-v4", "#m2-vcap", "#m2-prompt", "#m2-hnode", "#m2-pcap"], { opacity: 0 }, 0);
+      tl.set("#m2-arrows path", { strokeDasharray: 400, strokeDashoffset: 400 }, 0);
+      tl.fromTo("#m2-port", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.96);
+      tl.to("#m2-pcap", { opacity: 1, duration: 0.5 }, 1.15);
+
+      // « Avec ChatGPT, je génère quatre vues »
+      MO.chip(tl, $("#m2-gpt"), 2.85, { out: 13 });
+      tl.to("#m2-a1", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 3.2);
+      ["#m2-v1", "#m2-v2", "#m2-v3", "#m2-v4"].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 3.5 + i * 0.12));
+      tl.fromTo("#m2-vcap", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.1);
+
+      // « puis je les transmets à Higgsfield avec un prompt »
+      MO.chip(tl, $("#m2-hig"), 5.85, { out: 13 });
+      tl.fromTo("#m2-prompt", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 6.0);
+      tl.to("#m2-a2", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 6.2);
+      tl.to("#m2-a3", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 6.8);
+      tl.fromTo("#m2-hnode", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 6.6);
+
+      // « Kling 3.0 Turbo anime le personnage » : l'avatar animé remplace le flux
+      MO.chip(tl, $("#m2-kli"), 7.4, { out: 13 });
+      // V3 : l'animation joue à vitesse 1,0 dès 7,5 s : tour complet du personnage puis gros plan du visage,
+      // jusqu'à la coupe vers m3.
+      // V5 : la scène tient jusqu'à 16,1667 s (12,567 s local) : le personnage reste au repos, face caméra, pendant l'animation.
+      tl.to("#m2-steps", { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.25);
+      tl.fromTo("#m2-stage", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 7.45);
+      tl.fromTo("#m2-avcap", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.1);
+      window.__timelines["m2"] = tl;
+    })();
+  </script>
+</template>

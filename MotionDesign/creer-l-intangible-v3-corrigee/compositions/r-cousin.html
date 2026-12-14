@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .vue { position: absolute; inset: 0; background: #000; }
+    .rc { position: absolute; left: 0; top: 0; width: 856px; height: 620px; transform-origin: 0 0; background: #0a1480; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 30px; line-height: 45px; color: #ffe95c; white-space: pre; overflow: hidden; }
+    .rc .menu { position: absolute; left: 0; top: 0; width: 100%; height: 38px; background: #c4c4c4; color: #101010; padding-left: 16px; font-size: 23px; line-height: 38px; }
+    .rc .menu em { font-style: normal; color: #b01616; } .rc .menu span { display: inline-block; padding: 0 9px; height: 38px; }
+    .rc .nom { position: absolute; left: 0; top: 41px; width: 100%; text-align: center; color: #fff; font-size: 23px; line-height: 32px; }
+    .rc .code { position: absolute; left: 0; right: 0; top: 80px; } .rc .l { position: relative; height: 45px; padding-left: 22px; }
+    .rc .code b { color: #fff; font-weight: 700; } .rc .code u { color: #7fe3ff; text-decoration: none; }
+    .rc .etat { position: absolute; left: 0; bottom: 0; width: 100%; height: 36px; background: #c4c4c4; color: #101010; padding-left: 16px; font-size: 22px; line-height: 36px; } .rc .etat em { font-style: normal; color: #b01616; }
+    .rc .sortie { position: absolute; inset: 0; background: #060606; color: #cfcfcf; padding: 92px 60px; font-size: 48px; line-height: 108px; }
+    .rc .verre { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,240,210,.09), rgba(255,240,210,0) 34%), radial-gradient(ellipse at center, rgba(0,0,0,0) 64%, rgba(0,0,0,.3)); }
+  </style>
+  <div id="root" data-composition-id="r-cousin" data-width="1920" data-height="1080">
+    <div id="r-cousin-vue" class="vue">
+      <div class="cam" id="r-cousin-cam" data-layout-allow-overflow><video id="r-cousin-video" class="clip" data-start="0" data-duration="1.541667" data-track-index="0" src="assets/film/r-cousin.mp4" muted playsinline></video>
+        <div class="rc" data-layout-ignore style="transform:matrix3d(-0.106887414,-0.0850447065,0,-0.000196616354,-0.0355752849,0.451829195,0,0.0000123670971,0,0,1,0,1486.5,368.3,0,1)"><div class="sortie"><div>Cartons en stock : 40</div><div>Cartons sortis   : 15</div><div>Il en reste : 25</div></div><div class="verre"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#r-cousin-cam", { x: -76.8, y: -21.6, scale: 1.04 }, { x: -120.7, y: -32.45, scale: 1.07, duration: 1.541667, ease: "none" }, 0);
+      tl.fromTo("#r-cousin-vue", { opacity: 0 }, { opacity: 1, duration: 0.375, ease: "none" }, 0);
+      window.__timelines["r-cousin"] = tl;
+    })();
+  </script>
+</template>

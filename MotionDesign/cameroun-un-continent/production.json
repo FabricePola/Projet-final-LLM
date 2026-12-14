@@ -1,0 +1,251 @@
+{
+  "titre": "Cameroun : un continent dans un pays",
+  "fichier": "Cameroun_Un_Continent_Dans_Un_Pays",
+  "duree": 90,
+  "fps": 30,
+  "largeur": 1920,
+  "hauteur": 1080,
+  "_conventions": "Temps en secondes GLOBALES. cam : [u, échelle, foyerX, foyerY, rotation°] (u = 0..1 sur la durée du plan ; foyer = fraction de l'image placée au centre de l'écran, borné pour toujours couvrir le cadre). atmo : effets dessinés (couche back = derrière le personnage, front = devant). entree : fondu | iris | coupe. Les scènes S3 à S7 démarrent 0,4 s avant leur temps nominal : leur premier plan s'ouvre en iris sur la carte de la scène précédente.",
+  "scenes": [
+    {
+      "id": "s01", "nom": "Introduction — Rhumsiki", "debut": 0, "fin": 8, "hote": 0,
+      "plans": [
+        { "id": "p01", "nom": "Survol aérien au lever du soleil", "img": "08", "debut": 0, "fin": 3.0, "entree": { "coupe": true },
+          "cam": [[0, 1.78, 0.64, 0.8], [1, 1.5, 0.57, 0.6]], "ease": "sine",
+          "atmo": [
+            { "type": "tint", "layer": "front", "color": [10, 6, 22], "a0": 0.62, "a1": 0.0 },
+            { "type": "rays", "x": 0.41, "y": 0.64, "r": 0.2, "a": 0.45, "color": [255, 190, 120], "n": 10, "spread": 6.28 },
+            { "type": "mist", "y0": 0.68, "y1": 0.92, "n": 7, "a": 0.24, "v": 0.014, "color": [255, 230, 212] },
+            { "type": "birds", "from": [0.98, 0.42], "to": [0.62, 0.32], "t0": 0, "t1": 3.6, "n": 5, "size": 0.0065, "a": 0.85 }
+          ] },
+        { "id": "p02", "nom": "La caméra rejoint le personnage qui contemple", "img": "09", "debut": 2.8, "fin": 5.6, "entree": { "fondu": 0.45 },
+          "cam": [[0, 1.5, 0.82, 0.34], [1, 1.12, 0.34, 0.46]], "ease": "inout", "par": 0.16, "parZ": 0.2,
+          "atmo": [
+            { "type": "rays", "x": 0.88, "y": 0.32, "r": 0.2, "a": 0.4, "color": [255, 196, 120], "n": 9, "spread": 6.28 },
+            { "type": "mist", "y0": 0.42, "y1": 0.66, "n": 6, "a": 0.2, "v": 0.012, "color": [255, 232, 214] },
+            { "type": "dust", "layer": "front", "n": 40, "a": 0.35, "color": [255, 226, 170] }
+          ] },
+        { "id": "p03", "nom": "Il se tourne vers la caméra et invite", "img": "08", "debut": 5.4, "fin": 8.0, "entree": { "fondu": 0.45 },
+          "cam": [[0, 1.72, 0.13, 0.46], [1, 1.06, 0.4, 0.5]], "ease": "sine", "par": 0.14, "parZ": 0.18,
+          "atmo": [
+            { "type": "rays", "x": 0.41, "y": 0.64, "r": 0.22, "a": 0.45, "color": [255, 190, 120], "n": 10, "spread": 6.28 },
+            { "type": "mist", "y0": 0.68, "y1": 0.9, "n": 6, "a": 0.18, "v": 0.012, "color": [255, 230, 212] },
+            { "type": "birds", "from": [0.95, 0.22], "to": [0.5, 0.14], "t0": 0, "t1": 4.5, "n": 4, "size": 0.006, "a": 0.8 }
+          ] }
+      ]
+    },
+    {
+      "id": "s02", "nom": "Rhumsiki", "debut": 8, "fin": 18, "hote": 7.6,
+      "titre": { "nom": "Rhumsiki", "ligne": "Région de l'Extrême-Nord", "debut": 8.8, "tenue": 3.4 },
+      "carte": { "de": "rhumsiki", "vers": "waza", "vus": [], "label": "Waza", "region": "Extrême-Nord" },
+      "plans": [
+        { "id": "p04", "nom": "Les rochers de Rhumsiki", "img": "09", "debut": 7.6, "fin": 11.6, "entree": { "fondu": 0.4 },
+          "cam": [[0, 1.86, 0.76, 0.34], [1, 1.98, 0.71, 0.3]], "ease": "sine",
+          "atmo": [
+            { "type": "mist", "y0": 0.3, "y1": 0.62, "n": 8, "a": 0.26, "v": 0.01, "color": [255, 232, 214] },
+            { "type": "rays", "x": 0.88, "y": 0.32, "r": 0.18, "a": 0.36, "color": [255, 196, 120], "n": 9, "spread": 6.28 },
+            { "type": "birds", "from": [0.98, 0.16], "to": [0.6, 0.1], "t0": 0.5, "t1": 4.5, "n": 3, "size": 0.005, "a": 0.8 }
+          ] },
+        { "id": "p05", "nom": "Rencontre avec les villageois", "img": "02", "debut": 11.4, "fin": 14.6, "entree": { "fondu": 0.4 },
+          "cam": [[0, 1.26, 0.53, 0.42], [1, 1.12, 0.5, 0.46]], "ease": "sine",
+          "atmo": [
+            { "type": "smoke", "x": 0.47, "y": 0.6, "rise": 0.14, "r1": 0.04, "n": 10, "a": 0.18, "life": 2.6, "color": [255, 250, 240] },
+            { "type": "dust", "layer": "front", "n": 36, "a": 0.3, "color": [255, 230, 180] }
+          ] },
+        { "id": "p06", "nom": "Travelling du village vers les montagnes", "img": "02", "debut": 14.4, "fin": 17.0, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.66, 0.2, 0.36], [1, 1.66, 0.76, 0.2]], "ease": "inout",
+          "atmo": [
+            { "type": "mist", "y0": 0.18, "y1": 0.36, "n": 5, "a": 0.16, "v": 0.01, "color": [245, 248, 255] },
+            { "type": "birds", "from": [0.88, 0.1], "to": [0.6, 0.04], "t0": 0.6, "t1": 3.6, "n": 3, "size": 0.005, "a": 0.8 }
+          ] }
+      ]
+    },
+    {
+      "id": "s03", "nom": "Parc national de Waza", "debut": 18, "fin": 28, "hote": 17.7,
+      "titre": { "nom": "Parc national de Waza", "ligne": "Région de l'Extrême-Nord", "debut": 18.7, "tenue": 3.3 },
+      "carte": { "de": "waza", "vers": "foumban", "vus": ["rhumsiki"], "label": "Foumban", "region": "Ouest" },
+      "plans": [
+        { "id": "p07", "nom": "Survol de la savane", "img": "12", "debut": 17.7, "fin": 21.4, "entree": { "iris": 0.3 },
+          "cam": [[0, 1.78, 0.84, 0.4], [1, 1.48, 0.74, 0.44]], "ease": "sine", "par": 0.12, "parZ": 0.12,
+          "atmo": [
+            { "type": "rays", "x": 0.727, "y": 0.36, "r": 0.2, "a": 0.42, "color": [255, 200, 120], "n": 10, "spread": 6.28 },
+            { "type": "birds", "from": [1.04, 0.12], "to": [0.62, 0.05], "t0": 0, "t1": 4.4, "n": 6, "size": 0.006, "a": 0.82 },
+            { "type": "dust", "layer": "front", "n": 40, "a": 0.32, "color": [255, 222, 160] }
+          ] },
+        { "id": "p08", "nom": "Safari avec les guides et les visiteurs", "img": "11", "debut": 21.2, "fin": 24.6, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.08, 0.5, 0.5], [1, 1.2, 0.44, 0.5]], "ease": "sine",
+          "atmo": [
+            { "type": "rays", "x": 0.72, "y": 0.32, "r": 0.16, "a": 0.32, "color": [255, 200, 120], "n": 8, "spread": 6.28 },
+            { "type": "dust", "layer": "front", "n": 44, "a": 0.32, "color": [255, 222, 160] }
+          ] },
+        { "id": "p09", "nom": "Éléphants, girafes et oiseaux", "img": "11", "debut": 24.4, "fin": 27.0, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.72, 0.76, 0.5], [1, 1.84, 0.8, 0.46]], "ease": "sine",
+          "atmo": [
+            { "type": "rays", "x": 0.72, "y": 0.32, "r": 0.14, "a": 0.3, "color": [255, 200, 120], "n": 8, "spread": 6.28 },
+            { "type": "birds", "from": [1.02, 0.2], "to": [0.58, 0.12], "t0": 0, "t1": 3.2, "n": 7, "size": 0.005, "a": 0.85 },
+            { "type": "dust", "layer": "front", "n": 30, "a": 0.28, "color": [255, 222, 160] }
+          ] }
+      ]
+    },
+    {
+      "id": "s04", "nom": "Foumban", "debut": 28, "fin": 40, "hote": 27.7,
+      "titre": { "nom": "Foumban", "ligne": "Région de l'Ouest", "debut": 28.7, "tenue": 3.3 },
+      "carte": { "de": "foumban", "vers": "ekom", "vus": ["rhumsiki", "waza"], "label": "Chutes d'Ekom-Nkam", "region": "Littoral" },
+      "plans": [
+        { "id": "p10", "nom": "Révélation du palais", "img": "15", "debut": 27.7, "fin": 32.0, "entree": { "iris": 0.3 },
+          "cam": [[0, 1.75, 0.7, 0.42], [1, 1.02, 0.5, 0.5]], "ease": "sine", "par": 0.06, "parZ": 0.05,
+          "atmo": [
+            { "type": "rays", "x": 0.02, "y": 0.02, "r": 0.24, "a": 0.26, "color": [255, 214, 150], "n": 8, "dir": 0.6, "spread": 1.0 },
+            { "type": "dust", "layer": "front", "n": 40, "a": 0.3, "color": [255, 226, 170] }
+          ] },
+        { "id": "p11", "nom": "Les artisans", "img": "14", "debut": 31.8, "fin": 35.6, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.7, 0.83, 0.68], [1, 1.55, 0.46, 0.62]], "ease": "inout",
+          "atmo": [
+            { "type": "dust", "layer": "front", "n": 50, "a": 0.34, "color": [255, 220, 160] }
+          ] },
+        { "id": "p12", "nom": "Le patrimoine bamoun", "img": "13", "debut": 35.4, "fin": 39.0, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.12, 0.5, 0.46], [1, 1.28, 0.42, 0.42]], "ease": "sine", "par": 0.14, "parZ": 0.2,
+          "atmo": [
+            { "type": "dust", "layer": "front", "n": 40, "a": 0.3, "color": [255, 226, 170] }
+          ] }
+      ]
+    },
+    {
+      "id": "s05", "nom": "Chutes d'Ekom-Nkam", "debut": 40, "fin": 50, "hote": 39.7,
+      "titre": { "nom": "Chutes d'Ekom-Nkam", "ligne": "Région du Littoral", "debut": 40.7, "tenue": 2.9 },
+      "carte": { "de": "ekom", "vers": "fako", "vus": ["rhumsiki", "waza", "foumban"], "label": "Mont Cameroun", "region": "Sud-Ouest" },
+      "plans": [
+        { "id": "p13", "nom": "La forêt", "img": "16", "debut": 39.7, "fin": 42.6, "entree": { "iris": 0.3 },
+          "cam": [[0, 1.36, 0.44, 0.5], [1, 1.2, 0.56, 0.45]], "ease": "sine",
+          "atmo": [
+            { "type": "falls", "x0": 0.88, "x1": 0.945, "y0": 0.31, "y1": 0.62, "n": 26, "a": 0.4 },
+            { "type": "mist", "y0": 0.45, "y1": 0.7, "n": 5, "a": 0.2, "v": 0.006, "color": [240, 246, 250] },
+            { "type": "dust", "layer": "front", "n": 40, "a": 0.3, "color": [240, 250, 210] }
+          ] },
+        { "id": "p14", "nom": "Révélation des chutes", "img": "18", "debut": 42.4, "fin": 45.8, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.6, 0.34, 0.42], [1, 1.42, 0.78, 0.42]], "ease": "inout", "par": 0.18, "parZ": 0.2,
+          "atmo": [
+            { "type": "falls", "x0": 0.715, "x1": 0.9, "y0": 0.12, "y1": 0.84, "n": 70, "a": 0.42 },
+            { "type": "spray", "x": 0.8, "y": 0.86, "w": 0.2, "r1": 0.09, "n": 12, "a": 0.4, "color": [245, 248, 252] },
+            { "type": "rays", "x": 0.12, "y": 0.0, "r": 0.2, "a": 0.3, "color": [255, 240, 190], "n": 8, "dir": 1.0, "spread": 0.9 },
+            { "type": "dust", "layer": "front", "n": 40, "a": 0.3, "color": [240, 250, 210] }
+          ] },
+        { "id": "p15", "nom": "Le personnage présente les chutes", "img": "17", "debut": 45.6, "fin": 49.0, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.1, 0.46, 0.46], [1, 1.22, 0.42, 0.43]], "ease": "sine", "par": 0.14, "parZ": 0.2,
+          "atmo": [
+            { "type": "falls", "x0": 0.6, "x1": 0.86, "y0": 0.14, "y1": 0.72, "n": 80, "a": 0.4 },
+            { "type": "spray", "x": 0.74, "y": 0.8, "w": 0.3, "r1": 0.1, "n": 14, "a": 0.42, "color": [245, 248, 252] },
+            { "type": "rays", "x": 0.08, "y": 0.0, "r": 0.2, "a": 0.26, "color": [255, 240, 190], "n": 8, "dir": 0.9, "spread": 0.8 }
+          ] }
+      ]
+    },
+    {
+      "id": "s06", "nom": "Mont Cameroun", "debut": 50, "fin": 60, "hote": 49.7,
+      "titre": { "nom": "Mont Cameroun", "ligne": "Région du Sud-Ouest", "debut": 50.7, "tenue": 3.3 },
+      "carte": { "de": "fako", "vers": "kribi", "vus": ["rhumsiki", "waza", "foumban", "ekom"], "label": "Kribi", "region": "Sud" },
+      "plans": [
+        { "id": "p16", "nom": "Ascension avec des randonneurs", "img": "19", "debut": 49.7, "fin": 53.4, "entree": { "iris": 0.3 },
+          "cam": [[0, 1.26, 0.44, 0.62], [1, 1.12, 0.5, 0.55]], "ease": "sine",
+          "atmo": [
+            { "type": "clouds", "y0": 0.42, "y1": 0.66, "n": 7, "a": 0.26, "v": 0.012, "color": [248, 244, 240] },
+            { "type": "dust", "layer": "front", "n": 36, "a": 0.28, "color": [255, 230, 190] }
+          ] },
+        { "id": "p17", "nom": "Travelling ascendant vers le sommet", "img": "19", "debut": 53.2, "fin": 56.4, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.7, 0.56, 0.78], [1, 1.62, 0.8, 0.2]], "ease": "inout",
+          "atmo": [
+            { "type": "clouds", "y0": 0.3, "y1": 0.5, "n": 6, "a": 0.22, "v": 0.016, "color": [248, 244, 240] },
+            { "type": "mist", "layer": "front", "y0": 0.2, "y1": 0.9, "n": 4, "a": 0.12, "v": 0.03, "color": [250, 248, 245] }
+          ] },
+        { "id": "p18", "nom": "Au-dessus des nuages", "img": "20", "debut": 56.2, "fin": 59.0, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.24, 0.42, 0.48, -1.6], [1, 1.1, 0.52, 0.5, 1.4]], "ease": "sine", "orbit": true, "par": 0.22, "parZ": 0.24,
+          "atmo": [
+            { "type": "clouds", "y0": 0.42, "y1": 0.78, "n": 9, "a": 0.32, "v": 0.014, "color": [255, 246, 236] },
+            { "type": "rays", "x": 0.96, "y": 0.33, "r": 0.22, "a": 0.42, "color": [255, 196, 120], "n": 10, "spread": 6.28 }
+          ] }
+      ]
+    },
+    {
+      "id": "s07", "nom": "Kribi et les chutes de la Lobé", "debut": 60, "fin": 72, "hote": 59.7,
+      "titre": { "nom": "Kribi et les chutes de la Lobé", "ligne": "Région du Sud", "debut": 60.7, "tenue": 3.6 },
+      "plans": [
+        { "id": "p19", "nom": "Survol du littoral", "img": "01", "debut": 59.7, "fin": 63.6, "entree": { "iris": 0.3 },
+          "cam": [[0, 1.72, 0.8, 0.46], [0.35, 1.62, 0.76, 0.47], [1, 1.02, 0.5, 0.5]], "ease": "sine", "par": 0.08, "parZ": 0.08,
+          "atmo": [
+            { "type": "glints", "x0": 0.55, "x1": 1.0, "y0": 0.42, "y1": 0.62, "n": 50, "a": 0.8, "color": [255, 250, 230] },
+            { "type": "birds", "from": [1.04, 0.16], "to": [0.62, 0.1], "t0": 0, "t1": 4.4, "n": 4, "size": 0.006, "a": 0.9, "color": [240, 240, 236] }
+          ] },
+        { "id": "p20", "nom": "La Lobé se jette dans l'Atlantique", "img": "05", "debut": 63.4, "fin": 67.4, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.46, 0.52, 0.46], [1, 1.18, 0.5, 0.5]], "ease": "sine", "par": 0.14, "parZ": 0.16,
+          "atmo": [
+            { "type": "falls", "x0": 0.34, "x1": 0.57, "y0": 0.22, "y1": 0.64, "n": 80, "a": 0.4 },
+            { "type": "spray", "x": 0.46, "y": 0.68, "w": 0.22, "r1": 0.1, "n": 14, "a": 0.4, "color": [250, 240, 232] },
+            { "type": "glints", "x0": 0.62, "x1": 1.0, "y0": 0.42, "y1": 0.7, "n": 46, "a": 0.85, "color": [255, 226, 170] },
+            { "type": "rays", "x": 0.945, "y": 0.355, "r": 0.2, "a": 0.4, "color": [255, 190, 120], "n": 10, "spread": 6.28 }
+          ] },
+        { "id": "p21", "nom": "Marche au bord de l'océan", "img": "03", "debut": 67.2, "fin": 72.0, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.26, 0.5, 0.42], [1, 1.12, 0.5, 0.46]], "ease": "sine", "par": 0.12, "parZ": 0.12, "drift": [0, 0, 0.03],
+          "atmo": [
+            { "type": "falls", "x0": 0.64, "x1": 0.97, "y0": 0.08, "y1": 0.5, "n": 70, "a": 0.38 },
+            { "type": "spray", "x": 0.8, "y": 0.56, "w": 0.26, "r1": 0.1, "n": 14, "a": 0.36, "color": [250, 250, 250] },
+            { "type": "glints", "x0": 0.66, "x1": 1.0, "y0": 0.72, "y1": 0.88, "n": 24, "a": 0.7, "color": [255, 250, 230] }
+          ] }
+      ]
+    },
+    {
+      "id": "s08", "nom": "Gastronomie", "debut": 72, "fin": 82, "hote": 71.6,
+      "titre": { "nom": "Les saveurs du Cameroun", "ligne": "Ndolé · Poulet DG · Poisson braisé · Plantains", "debut": 72.7, "tenue": 3.5 },
+      "plans": [
+        { "id": "p22", "nom": "Les plats et la fumée du grill", "img": "06", "debut": 71.6, "fin": 75.4, "entree": { "fondu": 0.4 },
+          "cam": [[0, 1.72, 0.28, 0.78], [1, 1.66, 0.74, 0.74]], "ease": "inout",
+          "atmo": [
+            { "type": "smoke", "x": 0.87, "y": 0.45, "rise": 0.3, "r1": 0.07, "n": 16, "a": 0.32, "life": 3.4, "drift": 0.03, "color": [236, 232, 228] },
+            { "type": "smoke", "x": 0.21, "y": 0.75, "rise": 0.12, "r1": 0.035, "n": 8, "a": 0.16, "life": 2.4, "color": [255, 250, 244] },
+            { "type": "smoke", "x": 0.48, "y": 0.76, "rise": 0.12, "r1": 0.035, "n": 8, "a": 0.16, "life": 2.4, "color": [255, 250, 244] }
+          ] },
+        { "id": "p23", "nom": "Dégustation", "img": "07", "debut": 75.2, "fin": 78.6, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.3, 0.5, 0.46], [1, 1.14, 0.5, 0.5]], "ease": "sine",
+          "atmo": [
+            { "type": "smoke", "x": 0.45, "y": 0.73, "rise": 0.12, "r1": 0.035, "n": 8, "a": 0.16, "life": 2.4, "color": [255, 250, 244] },
+            { "type": "dust", "layer": "front", "n": 30, "a": 0.26, "color": [255, 226, 170] }
+          ] },
+        { "id": "p24", "nom": "Repas convivial", "img": "06", "debut": 78.4, "fin": 82.0, "entree": { "fondu": 0.35 },
+          "cam": [[0, 1.2, 0.5, 0.44], [1, 1.04, 0.5, 0.5]], "ease": "sine",
+          "atmo": [
+            { "type": "smoke", "x": 0.87, "y": 0.44, "rise": 0.3, "r1": 0.07, "n": 16, "a": 0.3, "life": 3.4, "drift": 0.03, "color": [236, 232, 228] },
+            { "type": "dust", "layer": "front", "n": 30, "a": 0.26, "color": [255, 226, 170] }
+          ] }
+      ]
+    },
+    {
+      "id": "s09", "nom": "Conclusion", "debut": 82, "fin": 90, "hote": 82,
+      "final": { "nom": "CAMEROUN", "slogan": "UN CONTINENT DANS UN PAYS", "appel": "À VOUS DE LE DÉCOUVRIR.", "voile": 85.7, "nomA": 85.82, "filet": 86.35, "sloganA": 86.5, "p27": 87.6, "appelA": 87.85 },
+      "plans": [
+        { "id": "p25a", "plan": "P25", "nom": "Montage — Rhumsiki", "img": "08", "plaque": true, "debut": 82.0, "fin": 82.5, "entree": { "coupe": true }, "cam": [[0, 1.12, 0.45, 0.5], [1, 1.2, 0.45, 0.48]], "ease": "out" },
+        { "id": "p25b", "plan": "P25", "nom": "Montage — Waza", "img": "12", "plaque": true, "debut": 82.5, "fin": 83.0, "entree": { "coupe": true }, "cam": [[0, 1.1, 0.55, 0.5], [1, 1.18, 0.58, 0.48]], "ease": "out" },
+        { "id": "p25c", "plan": "P25", "nom": "Montage — Foumban", "img": "15", "plaque": true, "debut": 83.0, "fin": 83.5, "entree": { "coupe": true }, "cam": [[0, 1.1, 0.6, 0.45], [1, 1.18, 0.62, 0.44]], "ease": "out" },
+        { "id": "p25d", "plan": "P25", "nom": "Montage — Ekom-Nkam", "img": "17", "plaque": true, "debut": 83.5, "fin": 84.0, "entree": { "coupe": true }, "cam": [[0, 1.1, 0.55, 0.45], [1, 1.18, 0.58, 0.44]], "ease": "out" },
+        { "id": "p25e", "plan": "P25", "nom": "Montage — Mont Cameroun", "img": "20", "plaque": true, "debut": 84.0, "fin": 84.5, "entree": { "coupe": true }, "cam": [[0, 1.1, 0.5, 0.5], [1, 1.18, 0.52, 0.48]], "ease": "out" },
+        { "id": "p25f", "plan": "P25", "nom": "Montage — Kribi", "img": "04", "plaque": true, "debut": 84.5, "fin": 85.0, "entree": { "coupe": true }, "cam": [[0, 1.1, 0.55, 0.45], [1, 1.18, 0.57, 0.44]], "ease": "out" },
+        { "id": "p25g", "plan": "P25", "nom": "Montage — Gastronomie", "img": "06", "plaque": true, "debut": 85.0, "fin": 85.5, "entree": { "coupe": true }, "cam": [[0, 1.1, 0.5, 0.55], [1, 1.18, 0.5, 0.56]], "ease": "out" },
+        { "id": "p26", "plan": "P26", "nom": "Coucher de soleil sur l'océan, la caméra s'éloigne", "img": "10", "plaque": true, "_note": "plate entière : le détourage automatique de l'image 10 exclut les doigts de la main qui salue", "debut": 85.5, "fin": 90.0, "entree": { "coupe": true },
+          "cam": [[0, 1.42, 0.5, 0.42], [1, 1.04, 0.5, 0.5]], "ease": "out",
+          "atmo": [
+            { "type": "glints", "x0": 0.5, "x1": 1.0, "y0": 0.5, "y1": 0.74, "n": 40, "a": 0.7, "color": [255, 214, 190] },
+            { "type": "mist", "y0": 0.4, "y1": 0.6, "n": 5, "a": 0.12, "v": 0.01, "color": [255, 220, 230] }
+          ] }
+      ]
+    }
+  ],
+  "narration": [
+    { "id": "n01", "debut": 2.6 },
+    { "id": "n02", "debut": 9.0 },
+    { "id": "n03", "debut": 19.0 },
+    { "id": "n04", "debut": 29.0 },
+    { "id": "n05", "debut": 43.6 },
+    { "id": "n06", "debut": 51.0 },
+    { "id": "n07", "debut": 61.0 },
+    { "id": "n08", "debut": 74.0 },
+    { "id": "n09", "debut": 83.0 }
+  ],
+  "carte": { "duree": 1.25, "_note": "la carte occupe les 1,15 dernières secondes de la scène ; la scène suivante s'ouvre en iris 0,4 s avant la fin" }
+}

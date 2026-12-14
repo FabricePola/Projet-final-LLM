@@ -1,0 +1,124 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; --accent: #4c8df6; }
+    #s09-cov { position: absolute; inset: 0; background: linear-gradient(160deg, #0f2140 0%, #0a1527 60%, #070e1b 100%); }
+    #s09-ring { position: absolute; left: 250px; top: 190px; }
+    #s09-covtxt { position: absolute; left: 1010px; top: 330px; }
+    #s09-covtxt .stat-num { font-size: 220px; }
+    #s09-covtxt .stat-label { font-size: 44px; color: #8fb8ff; }
+    #s09-covtxt .sub { font-family: "Inter", sans-serif; font-size: 30px; color: rgba(255,255,255,.75); margin-top: 18px; }
+    #s09-gates { position: absolute; left: 0; right: 0; bottom: 150px; display: flex; justify-content: center; gap: 70px; }
+    #s09-gates .g { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; color: #fff; display: flex; align-items: center; gap: 14px; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+    #s09-gates .g i { width: 34px; height: 34px; border-radius: 50%; background: #3fae6a; display: inline-flex; align-items: center; justify-content: center; }
+    #s09-gates .g i::after { content: ""; width: 14px; height: 8px; border-left: 4px solid #fff; border-bottom: 4px solid #fff; transform: rotate(-45deg) translate(1px, -2px); }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080" data-duration="23.46">
+    <div id="s09-x" class="fx">
+      <div class="shotwrap" id="s09a-w"><video id="s09a" class="clip" src="assets/shots/s09a.mp4" muted playsinline data-start="0" data-duration="6.6" data-track-index="1"></video></div>
+      <canvas id="s09-cv" class="clip fx" width="1920" height="1080" data-start="6.4" data-duration="8.4" data-track-index="2"></canvas>
+      <div id="s09-gates" class="clip" data-start="7.4" data-duration="7.2" data-track-index="5">
+        <div class="g" id="s09-g1"><i></i>Compilation</div>
+        <div class="g" id="s09-g2"><i></i>Tests automatisés</div>
+        <div class="g" id="s09-g3"><i></i>Validation du déploiement</div>
+      </div>
+      <div class="shotwrap" id="s09b-w"><video id="s09b" class="clip" src="assets/shots/s09b.mp4" muted playsinline data-start="14.6" data-duration="5.8" data-track-index="1"></video></div>
+      <div id="s09-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="14.4" data-duration="6.0" data-track-index="3"></div>
+      <div id="s09-tech" class="info clip" data-start="14.5" data-duration="5.9" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-tech reveal" data-at="14.6">.NET • Azure • Azure DevOps</div>
+        <div class="info-tech reveal" data-at="16.2">Agile • TDD • BDD • Jira</div>
+      </div>
+
+      <div id="s09-cov" class="clip" data-start="20.2" data-duration="3.26" data-track-index="2">
+        <svg id="s09-ring" width="660" height="660" viewBox="0 0 660 660">
+          <circle cx="330" cy="330" r="270" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="46" />
+          <circle id="s09-arc" cx="330" cy="330" r="270" fill="none" stroke="#4c8df6" stroke-width="46" stroke-linecap="round" pathLength="100" stroke-dasharray="90 120" stroke-dashoffset="100" transform="rotate(-90 330 330)" />
+        </svg>
+        <div id="s09-covtxt" class="stat">
+          <div class="stat-num"><span id="s09-num">0</span> %</div>
+          <div class="stat-label">Couverture de tests</div>
+          <div class="sub">des modules qu'il développe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s09-x");
+      const tl = gsap.timeline({ paused: true });
+
+      const BG = "assets/shots/s09a.png";
+      FX.preload(BG);
+      function build() {
+        if (!FX.ready(BG)) return null;
+        const { scene, camera } = FX.stage(40);
+        FX.backdrop(scene, BG, { z: -10, h: 16, dim: "rgba(5,12,26,0.82)" });
+        FX.lights(scene);
+        const center = FX.makeNode(scene, { box: [1.1, 0.7, 0.7], color: "#2f6fd6", ei: 0.45, label: "Règlement des prestations", lh: 0.2, pos: [0, 0, 0] });
+        const named = [["Salesforce", -2.3, 1.1], ["Gestion des identités", 2.4, 1.15], ["API", -2.5, -1.15], ["Systèmes internes", 2.3, -1.2]];
+        const r = FX.rng(91);
+        const nodes = named.map(([l, x, y], i) => FX.makeNode(scene, { r: 0.2, color: "#6fa8dc", label: l, lh: 0.2, pos: [x, y, -0.3 + i * 0.1] }));
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2 + 0.2;
+          nodes.push(FX.makeNode(scene, { r: 0.1, color: "#4a6f9e", haloScale: 3.5, pos: [Math.cos(a) * 3.7, Math.sin(a) * 1.9, -1.2 - r() * 0.8] }));
+        }
+        const edges = [];
+        nodes.forEach((n, i) => {
+          const p = n.g.position.toArray();
+          if (i < 4) edges.push({ e: FX.makeEdge(scene, [0, 0, 0], p, "#8fb8ff", 0.55, 0.2), to: n, d: 0 });
+          else {
+            const near = nodes[(i - 4) % 4];
+            edges.push({ e: FX.makeEdge(scene, near.g.position.toArray(), p, "#5d7fae", 0.35, 0.1), to: n, d: 1 });
+          }
+        });
+        const pulses = edges.map(() => FX.pulse(scene, "#ffe6a8", 0.16));
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.98, 1, 96), new THREE.MeshBasicMaterial({ color: "#ffd28a", transparent: true, side: THREE.DoubleSide, toneMapped: false }));
+        scene.add(ring);
+        const green = new THREE.Color("#3fae6a"), base = new THREE.Color("#6fa8dc"), tmp = new THREE.Color();
+        return {
+          scene, camera,
+          update(t) {
+            const a = FX.lerp(-0.35, 0.25, FX.ease.sine(t / 8.4));
+            const d = FX.lerp(8.4, 7.2, FX.ease.sine(t / 8.4));
+            camera.position.set(Math.sin(a) * d, 1.0, Math.cos(a) * d);
+            camera.lookAt(0, -0.1, 0);
+            FX.setNode(center, FX.seg(t, 0.0, 0.6));
+            nodes.forEach((n, i) => FX.setNode(n, FX.seg(t, 0.2 + i * 0.05, 0.8 + i * 0.05)));
+            edges.forEach((e, i) => FX.setEdge(e.e, FX.ease.out(FX.seg(t, 0.4 + i * 0.04, 1.1 + i * 0.04))));
+            // a change leaves the center, passes the gates, then propagates
+            const rk = FX.seg(t, 0.6, 2.6);
+            const rs = 0.4 + rk * 4.2;
+            ring.scale.set(rs, rs * 0.55, rs);
+            ring.material.opacity = t < 0.6 ? 0 : (1 - rk) * 0.8;
+            edges.forEach((e, i) => {
+              const t0 = 2.6 + e.d * 0.7 + (i % 4) * 0.08;
+              const k = FX.seg(t, t0, t0 + 0.7);
+              pulses[i].position.copy(e.e.curve.getPoint(k));
+              pulses[i].material.opacity = k > 0 && k < 1 ? 1 : 0;
+              const ok = FX.seg(t, t0 + 0.6, t0 + 0.9) * (1 - 0.6 * FX.seg(t, t0 + 1.6, t0 + 2.6));
+              tmp.copy(base).lerp(green, ok);
+              e.to.core.material.color.copy(tmp);
+              e.to.core.material.emissive.copy(tmp);
+            });
+          },
+        };
+      }
+      const v = FX.view(document.getElementById("s09-cv"), build);
+
+      DOC.shot(tl, R, "s09a", 0, 6.6, { fadeIn: 0.5, scale: [1.0, 1.06], x: [0, 1] });
+      tl.fromTo("#s09-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 6.4);
+      DOC.drive(tl, v, 6.4, 8.4);
+      [["#s09-g1", 7.6], ["#s09-g2", 8.2], ["#s09-g3", 8.8]].forEach(([s, t]) => DOC.show(tl, R, s, t, { y: 14 }));
+      tl.to("#s09-gates", { opacity: 0, duration: 0.4 }, 14.1);
+      DOC.shot(tl, R, "s09b", 14.6, 5.8, { fadeIn: 0.5, scale: [1.0, 1.07] });
+      tl.fromTo("#s09-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 14.4);
+      DOC.info(tl, R, "#s09-tech", 14.6, 5.2);
+      tl.fromTo("#s09-cov", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 20.2);
+      tl.fromTo("#s09-arc", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, 20.5);
+      DOC.count(tl, R, "#s09-num", 0, 90, 20.5, 1.0);
+      DOC.show(tl, R, "#s09-covtxt .stat-label", 20.7, { y: 12 });
+      DOC.show(tl, R, "#s09-covtxt .sub", 20.9, { y: 12 });
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

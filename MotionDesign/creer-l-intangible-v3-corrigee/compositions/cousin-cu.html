@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .vue { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="cousin-cu" data-width="1920" data-height="1080">
+    <div id="cousin-cu-vue" class="vue">
+      <div class="cam" id="cousin-cu-cam" data-layout-allow-overflow><video id="cousin-cu-video" class="clip" data-start="0" data-duration="3.083333" data-track-index="0" src="assets/film/cousin-cu.mp4" muted playsinline></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cousin-cu-cam", { x: 0, y: 0, scale: 1 }, { x: 0, y: -0.6, scale: 1.06, duration: 3.083333, ease: "none" }, 0);
+      tl.fromTo("#cousin-cu-vue", { opacity: 1 }, { opacity: 0, duration: 0.416667, ease: "none", immediateRender: false }, 2.666667);
+      window.__timelines["cousin-cu"] = tl;
+    })();
+  </script>
+</template>

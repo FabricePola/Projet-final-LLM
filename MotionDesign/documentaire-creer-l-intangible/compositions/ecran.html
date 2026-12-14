@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .ec-tp { position: absolute; left: 0; top: 0; width: 856px; height: 620px; transform-origin: 0 0; background: #0a1480; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 29px; line-height: 43px; color: #ffe95c; white-space: pre; overflow: hidden; }
+    .ec-tp .menu { position: absolute; left: 0; top: 0; width: 100%; height: 44px; background: #c4c4c4; color: #101010; padding-left: 18px; font-size: 26px; line-height: 44px; }
+    .ec-tp .menu i { font-style: normal; padding: 0 9px; display: inline-block; height: 44px; }
+    .ec-tp .nom { position: absolute; left: 0; top: 48px; width: 100%; text-align: center; color: #fff; font-size: 24px; line-height: 34px; }
+    .ec-tp .code { position: absolute; left: 22px; top: 88px; }
+    .ec-tp b { color: #fff; font-weight: 700; } .ec-tp u { color: #7fe3ff; text-decoration: none; }
+    .ec-tp .sortie { position: absolute; inset: 0; background: #060606; color: #d6d6d6; padding: 56px 46px; font-size: 44px; line-height: 92px; }
+    .ec-tp .reste { color: #fff; font-weight: 700; }
+    .ec-tp .verre { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,240,210,.10), rgba(255,240,210,0) 34%), radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(0,0,0,.34)); }
+    #ec-curseur { color: #fff; } .ec-tp .saisie { color: #ffd34d; } .ec-tp .cur { display: inline-block; width: 24px; height: 8px; background: #fff; vertical-align: -4px; }
+  </style>
+  <div id="root" data-composition-id="ecran" data-width="1920" data-height="1080">
+<div class="cam" id="ecran-cam" data-layout-allow-overflow><img id="ecran-plaque" src="assets/plates/ecran.png" alt="" />
+      <div class="ec-tp" id="ec-ecran" style="transform:matrix3d(0.994626168,0,0,0,-0.0532879931,0.95896124,0,-0.0000561343714,0,0,1,0,533.3,161,0,1)">
+        <div class="menu"> File  Edit <i id="ec-run">Run</i> Compile  Debug</div><div class="nom">INVENTAIRE.PAS</div>
+        <div class="code" id="ec-code"><b>program</b> Inventaire;
+<b>var</b>
+  stock, sortie: integer;
+<b>begin</b>
+  write(<u>'Cartons en stock : '</u>);
+  readln(stock);
+  write(<u>'Cartons sortis   : '</u>);
+  readln(sortie);
+  writeln(<u>'Il en reste : '</u>, <span id="ec-c0" class="frappe">s</span><span id="ec-c1" class="frappe">t</span><span id="ec-c2" class="frappe">o</span><span id="ec-c3" class="frappe">c</span><span id="ec-c4" class="frappe">k</span><span id="ec-c5" class="frappe"> </span><span id="ec-c6" class="frappe">-</span><span id="ec-c7" class="frappe"> </span><span id="ec-c8" class="frappe">s</span><span id="ec-c9" class="frappe">o</span><span id="ec-c10" class="frappe">r</span><span id="ec-c11" class="frappe">t</span><span id="ec-c12" class="frappe">i</span><span id="ec-c13" class="frappe">e</span><span id="ec-c14" class="frappe">)</span><span id="ec-c15" class="frappe">;</span>
+  readln;
+<b>end</b>.</div>
+        <div class="sortie" id="ec-sortie"><div>Cartons en stock : <span class="saisie"><span id="ec-a0">4</span><span id="ec-a1">0</span></span><span class="cur" id="ec-cur1"></span></div><div id="ec-l2">Cartons sortis   : <span class="saisie"><span id="ec-b0">1</span><span id="ec-b1">5</span></span><span class="cur" id="ec-cur2"></span></div><div class="reste" id="ec-l3">Il en reste : <span id="ec-25">25</span></div></div>
+        <div class="verre"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = {"typed":[0.35,0.474,0.598,0.686,0.81,0.934,1.022,1.146,1.27,1.358,1.482,1.606,1.694,1.818,1.942,2.03],"run":3.2,"a":[4,4.25],"aEnter":4.8,"b":[5.5,5.75],"bEnter":6.35,"result":6.45};
+      const show = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.001 }, t);
+      const hide = (s, t) => tl.fromTo(s, { opacity: 1 }, { opacity: 0, duration: 0.001, immediateRender: false }, t);
+      D.typed.forEach((t, i) => show("#ec-c" + i, t));
+      tl.fromTo("#ec-run", { backgroundColor: "rgba(20,140,60,0)" }, { backgroundColor: "rgba(20,140,60,1)", duration: 0.05 }, D.run - 0.35);
+      show("#ec-sortie", D.run); hide("#ec-code", D.run);
+      for (const [c, t] of [["#ec-cur1", D.a], ["#ec-cur2", D.b]]) tl.set(c, { x: "-1.2em" }, 0).set(c, { x: "-0.6em" }, t[0]).set(c, { x: 0 }, t[1]);
+      show("#ec-a0", D.a[0]); show("#ec-a1", D.a[1]); hide("#ec-cur1", D.aEnter);
+      show("#ec-l2", D.aEnter + 0.04); show("#ec-b0", D.b[0]); show("#ec-b1", D.b[1]); hide("#ec-cur2", D.bEnter);
+      show("#ec-l3", D.result);
+      tl.fromTo("#ec-25", { color: "#ffffff" }, { color: "#E8A951", duration: 0.5, ease: "power2.out" }, D.result + 0.5);
+      tl.fromTo("#ecran-cam", { x: -211.2, y: -52.92, scale: 1.22 }, { ...{ x: -345.6, y: -110.08, scale: 1.36 }, duration: 3.2, ease: "sine.inOut" }, 0);
+      tl.fromTo("#ecran-cam", { x: -345.6, y: -110.08, scale: 1.36 }, { ...{ x: -506.1, y: -120.96, scale: 1.62 }, duration: 5.4, ease: "sine.inOut", immediateRender: false }, 3.35);
+      window.__timelines["ecran"] = tl;
+    })();
+  </script>
+</template>

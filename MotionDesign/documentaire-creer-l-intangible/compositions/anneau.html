@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .an-fond { position: absolute; inset: 0; background: linear-gradient(165deg, #0c1d3c 0%, #081428 55%, #050f1c 100%); }
+    #an-svg { position: absolute; left: 280px; top: 220px; width: 600px; height: 600px; }
+    .an-txt { position: absolute; left: 1010px; top: 338px; color: #fff; } #an-n { font-family: Montserrat, sans-serif; font-weight: 900; font-size: 220px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .an-a { font-family: Montserrat, sans-serif; font-weight: 700; font-size: 46px; color: #82aef5; margin-top: 6px; } .an-b { font-family: Inter, sans-serif; font-size: 32px; margin-top: 12px; }
+  </style>
+  <div id="root" data-composition-id="anneau" data-width="1920" data-height="1080">
+<div class="an-fond"></div>
+    <svg id="an-svg" viewBox="0 0 600 600"><circle cx="300" cy="300" r="270" fill="none" stroke="#223149" stroke-width="46"/><circle id="an-arc" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#4C8DF6" stroke-width="46" stroke-linecap="round" stroke-dasharray="90 100" transform="rotate(-90 300 300)"/></svg>
+    <div class="an-txt"><div id="an-n">90 %</div><div class="an-a">Couverture de tests</div><div class="an-b">des modules qu'il développe</div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const c = { v: 0 };
+      tl.fromTo("#an-arc", { strokeDashoffset: 89.5 }, { strokeDashoffset: 0, autoRound: false, duration: 2.3, ease: "power2.inOut" }, 0.1);
+      tl.fromTo(c, { v: 0 }, { v: 90, duration: 2.3, ease: "power2.inOut", onUpdate: () => { document.querySelector("#an-n").textContent = Math.round(c.v) + " %"; } }, 0.1);
+      window.__timelines["anneau"] = tl;
+    })();
+  </script>
+</template>

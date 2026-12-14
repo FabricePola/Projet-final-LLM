@@ -1,0 +1,70 @@
+<!--
+  S08 — Gastronomie · 72–82 s (hôte à 71.6 s, durée 10.4 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080" data-duration="10.4">
+    <div id="s08-x" class="fx">
+      <!-- P22 · Les plats et la fumée du grill · 71.6–75.4 s -->
+      <div id="p22" class="shot clip" data-start="0" data-duration="3.8" data-track-index="1">
+        <div class="vis" id="p22-v">
+          <div class="rot" id="p22-r">
+            <div class="cam" id="p22-c">
+              <img class="bg" src="assets/images/plates/06-gastro-marche-plats.jpg" alt="Les plats et la fumée du grill" />
+              <canvas class="atmo" id="p22-b" width="2" height="2"></canvas>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P23 · Dégustation · 75.2–78.6 s -->
+      <div id="p23" class="shot clip" data-start="3.6" data-duration="3.4" data-track-index="2">
+        <div class="vis" id="p23-v">
+          <div class="rot" id="p23-r">
+            <div class="cam" id="p23-c">
+              <img class="bg" src="assets/images/plates/07-gastro-ndole-degustation.jpg" alt="Dégustation" />
+              <canvas class="atmo" id="p23-b" width="2" height="2"></canvas>
+            </div>
+            <canvas class="atmo" id="p23-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P24 · Repas convivial · 78.4–82 s -->
+      <div id="p24" class="shot clip" data-start="6.8" data-duration="3.6" data-track-index="1">
+        <div class="vis" id="p24-v">
+          <div class="rot" id="p24-r">
+            <div class="cam" id="p24-c">
+              <img class="bg" src="assets/images/plates/06-gastro-marche-plats.jpg" alt="Repas convivial" />
+              <canvas class="atmo" id="p24-b" width="2" height="2"></canvas>
+            </div>
+            <canvas class="atmo" id="p24-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <div id="s08-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.8" data-duration="5" data-track-index="3"></div>
+      <div id="s08-t" class="info clip" data-start="1.1" data-duration="4.25" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Les saveurs du Cameroun</div>
+        <div class="info-line reveal"><span class="dot"></span>Ndolé · Poulet DG · Poisson braisé · Plantains</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s08-x");
+      const tl = gsap.timeline({ paused: true });
+      CINE.shot(tl, "p22", 0, 3.8, {"cam":[[0,1.72,0.28,0.78],[1,1.66,0.74,0.74]],"ease":"inout","fadeIn":0.4,"atmo":[{"type":"smoke","x":0.87,"y":0.45,"rise":0.3,"r1":0.07,"n":16,"a":0.32,"life":3.4,"drift":0.03,"color":[236,232,228]},{"type":"smoke","x":0.21,"y":0.75,"rise":0.12,"r1":0.035,"n":8,"a":0.16,"life":2.4,"color":[255,250,244]},{"type":"smoke","x":0.48,"y":0.76,"rise":0.12,"r1":0.035,"n":8,"a":0.16,"life":2.4,"color":[255,250,244]}]});
+      CINE.shot(tl, "p23", 3.6, 3.4, {"cam":[[0,1.3,0.5,0.46],[1,1.14,0.5,0.5]],"ease":"sine","fadeIn":0.35,"atmo":[{"type":"smoke","x":0.45,"y":0.73,"rise":0.12,"r1":0.035,"n":8,"a":0.16,"life":2.4,"color":[255,250,244]},{"type":"dust","layer":"front","n":30,"a":0.26,"color":[255,226,170]}]});
+      CINE.shot(tl, "p24", 6.8, 3.6, {"cam":[[0,1.2,0.5,0.44],[1,1.04,0.5,0.5]],"ease":"sine","fadeIn":0.35,"atmo":[{"type":"smoke","x":0.87,"y":0.44,"rise":0.3,"r1":0.07,"n":16,"a":0.3,"life":3.4,"drift":0.03,"color":[236,232,228]},{"type":"dust","layer":"front","n":30,"a":0.26,"color":[255,226,170]}]});
+      tl.fromTo("#s08-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.8);
+      tl.to("#s08-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.7);
+      DOC.info(tl, R, "#s08-t", 1.1, 3.5);
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

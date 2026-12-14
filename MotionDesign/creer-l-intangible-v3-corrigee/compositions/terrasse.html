@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .vue { position: absolute; inset: 0; background: #000; }
+    .ombre { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 1560px 860px at 0 100%, rgba(0,0,0,.68), rgba(0,0,0,.44) 48%, rgba(0,0,0,0) 100%); }
+    #te-barre { position: absolute; left: 112px; top: 877px; width: 4px; height: 93px; background: #e8a951; transform-origin: 50% 0; }
+    #te-nom { position: absolute; left: 144px; top: 865px; font: 700 58px/72px Montserrat, sans-serif; color: #fff; white-space: nowrap; }
+    #te-age { position: absolute; left: 142px; top: 938px; font: 400 30px/40px Inter, sans-serif; color: rgba(255,255,255,.92); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="terrasse" data-width="1920" data-height="1080">
+    <div id="terrasse-vue" class="vue">
+      <div class="cam" id="terrasse-cam" data-layout-allow-overflow><video id="terrasse-video" class="clip" data-start="0" data-duration="5.333333" data-track-index="0" src="assets/film/terrasse.mp4" muted playsinline></video>
+      </div>
+    </div>
+    <div class="ombre" id="te-ombre"></div><div id="te-barre"></div><div id="te-nom">Fabrice Tachago Pola</div><div id="te-age">18 ans · Terminale C · Cameroun</div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#terrasse-cam", { x: 0, y: 0, scale: 1 }, { x: -32.25, y: -16.5, scale: 1.05, duration: 5.333333, ease: "none" }, 0);
+      tl.fromTo("#terrasse-vue", { opacity: 0 }, { opacity: 1, duration: 0.416667, ease: "none" }, 0);
+      const e = 2.5, s = 4.916667;
+      tl.fromTo("#te-ombre", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, e - 0.12);
+      tl.fromTo("#te-barre", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out" }, e);
+      tl.fromTo("#te-nom", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, e);
+      tl.fromTo("#te-age", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, e + 0.12);
+      tl.fromTo("#te-ombre, #te-barre, #te-nom, #te-age", { opacity: 1 }, { opacity: 0, duration: 0.34, ease: "power1.in", immediateRender: false }, s);
+      window.__timelines["terrasse"] = tl;
+    })();
+  </script>
+</template>

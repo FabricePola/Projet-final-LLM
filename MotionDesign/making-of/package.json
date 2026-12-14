@@ -1,0 +1,14 @@
+{
+  "name": "making-of-de-l-idee-a-la-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "narration": "bash scripts/build-narration.sh",
+    "keys": "python scripts/key-presenter.py m1:2 m3:2 m5:2 m6a:2 m7:2",
+    "dev": "npx --yes hyperframes@0.10.4 preview",
+    "check": "npx --yes hyperframes@0.10.4 check",
+    "render": "npx --yes hyperframes@0.10.4 render --fps 24 --quality looks",
+    "render:segments": "bash scripts/render-segments.sh renders/making-of-1080p.mp4",
+    "publish": "npx --yes hyperframes@0.10.4 publish"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "style": "Premium semi-realistic stylized 3D animated feature film still, cinematic lighting, realistic materials, soft depth of field, 35mm lens, 16:9 composition, natural anatomy, correct hands with five fingers, no text, no letters, no logos, no watermark.",
+  "hero": "The protagonist is exactly the man from the reference images: same face, same facial structure and proportions, same dark brown skin tone, short black hair with a clean fade, neat black goatee, same 3D character design.",
+  "ageRefs": [
+    {
+      "id": "ref18",
+      "refs": [
+        "assets/char/turn-4.4.png",
+        "assets/char/turn-0.3.png"
+      ],
+      "prompt": "Character design portrait: the same 3D animated character as in the references but as an 18-year-old secondary-school student: no beard, a few soft teenage features, slimmer face, same eyes, nose, skin tone and hair, wearing a simple light blue t-shirt. Neutral light grey studio background, front three-quarter view, head and shoulders."
+    },
+    {
+      "id": "ref22",
+      "refs": [
+        "assets/char/turn-4.4.png",
+        "assets/char/turn-0.3.png"
+      ],
+      "prompt": "Character design portrait: the same 3D animated character as in the references but as a 22-year-old university student: very light beginning of a goatee, same eyes, nose, skin tone and hair, wearing a casual light blue short-sleeve shirt. Neutral light grey studio background, front three-quarter view, head and shoulders."
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01a",
+      "age": "none",
+      "sec": 6,
+      "img": "Wide establishing shot of an authentic residential neighbourhood in Yaounde, Cameroon, in warm late-afternoon golden sunlight: red laterite earth, low houses with corrugated metal roofs, mango and palm trees, a covered veranda in the foreground, gentle haze, warm earthy colours.",
+      "move": "very slow dolly forward toward the veranda, leaves moving softly in a light breeze, warm sunlight flickering"
+    },
+    {
+      "id": "s01b",
+      "age": "ref18",
+      "sec": 8,
+      "img": "Medium-wide shot on a family house veranda in Cameroon, golden afternoon light. The 18-year-old protagonist sits on a wooden bench with school notebooks, listening and questioning. Facing him, his older brother (late twenties, taller, short hair, patterned short-sleeve shirt, a distinct different face) argues confidently with open-hand gestures. Warm earthy palette. The young man has no beard.",
+      "move": "the older brother gestures confidently while talking silently, the young man listens, tilts his head and answers with a small hand gesture, slow camera push in, no lip sync needed"
+    },
+    {
+      "id": "s01c",
+      "age": "ref18",
+      "sec": 6,
+      "img": "Intimate close-up of the 18-year-old protagonist's face on the veranda, thoughtful and reflective expression, eyes looking slightly off camera, warm golden rim light, shallow depth of field. He is a beardless 18-year-old teenager exactly like the first reference image: smooth chin, no goatee, no beard, no moustache, youthful face, light blue t-shirt.",
+      "move": "very slow push in toward his eyes, he blinks and his expression becomes quietly curious, subtle breathing"
+    },
+    {
+      "id": "s02a",
+      "age": "ref18",
+      "sec": 8,
+      "img": "Interior of a modest home office in Cameroon around 2005, warm window light. The cousin (about 30, glasses, polo shirt, a distinct different face) sits at a desktop computer with a CRT-era beige tower and an LCD monitor, demonstrating a working business software application with forms and tables. The 18-year-old protagonist stands behind him leaning in, watching with genuine curiosity. The young man has no beard.",
+      "move": "the cousin clicks the mouse and points at the screen, the young man leans closer with growing curiosity, slow lateral camera move"
+    },
+    {
+      "id": "s02b",
+      "age": "ref18",
+      "sec": 6,
+      "img": "Close-up of the 18-year-old protagonist's face lit by the soft blue-white glow of a computer screen in a warm room, eyes wide with discovery, reflections of an interface in his eyes. He is a beardless 18-year-old teenager exactly like the first reference image: smooth chin, no goatee, no beard, no moustache, youthful face, light blue t-shirt.",
+      "move": "slow push in, his eyes move across the screen and a small smile of understanding appears"
+    },
+    {
+      "id": "s03a",
+      "age": "ref22",
+      "sec": 6,
+      "img": "A Cameroonian public university campus in Yaounde, morning golden light, modernist concrete faculty buildings, tropical trees, students walking with backpacks. The 22-year-old protagonist walks toward camera carrying a notebook and a backpack, casual light blue shirt.",
+      "move": "smooth tracking shot backwards as he walks naturally toward camera, students pass in the background"
+    },
+    {
+      "id": "s03b",
+      "age": "ref22",
+      "sec": 7,
+      "img": "A university computer laboratory in Cameroon in the early 2010s, rows of older desktop computers, warm light through louvered windows. The 22-year-old protagonist types a program in a simple blue Pascal-style code editor, focused and happy; another monitor shows a mathematical curve graph.",
+      "move": "he types on the keyboard and leans back with satisfaction as the program runs, slow dolly in, other students working in soft focus"
+    },
+    {
+      "id": "s03c",
+      "age": "ref22",
+      "sec": 5,
+      "img": "The 22-year-old protagonist in a graduation gown at a Cameroonian university, holding a rolled diploma with a red ribbon, proud gentle smile, warm golden light, family and campus softly blurred behind.",
+      "move": "he raises the diploma slightly and smiles, gentle slow push in, golden light"
+    },
+    {
+      "id": "s04a",
+      "age": "hero",
+      "sec": 7,
+      "img": "A modest software development company office in Yaounde in 2015: a shared developer workspace with wooden desks, a few desktop monitors with code, a whiteboard, warm window light. The protagonist as a young professional (mid twenties, light goatee), relaxed casual shirt and jeans, enters with a backpack and is welcomed by two Cameroonian developer colleagues with distinct faces.",
+      "move": "the young woman in the green top, who is already standing in the open aisle, takes two steps toward him across the empty floor and shakes his hand warmly; the two seated colleagues stay seated behind their desks and wave; nobody moves through desks, chairs or any furniture, every body stays solid; camera tracks slowly with him"
+    },
+    {
+      "id": "s04b",
+      "age": "hero",
+      "sec": 7,
+      "img": "Over-the-shoulder shot of the young professional protagonist at his desk in the Yaounde office, two monitors: one shows a desktop business application form with tables, the other a database diagram with linked tables. Warm professional light, colleagues working nearby.",
+      "move": "he types and points at the database diagram, scrolls through the tables, subtle camera drift to a medium side view of his focused face"
+    },
+    {
+      "id": "s05a",
+      "age": "hero",
+      "sec": 8,
+      "img": "Inside a small Cameroonian manufacturing business warehouse: inventory shelves with labelled boxes, a small production area in the background. The young professional protagonist stands beside a business manager (woman in her forties, colourful printed blouse, distinct face) and demonstrates a management application on a laptop placed on a workbench.",
+      "move": "he points at the laptop screen explaining with calm gestures, she nods and leans in, slow orbiting camera"
+    },
+    {
+      "id": "s05b",
+      "age": "hero",
+      "sec": 6,
+      "img": "Same scene and same people as the last reference image (same business manager woman with the colourful printed blouse and braided hair, same warehouse): the manager now uses the laptop herself and generates a report with charts on screen, smiling with satisfaction; the protagonist stands slightly behind her watching with a proud, modest smile.",
+      "move": "she clicks and a report appears, she smiles and turns to him, he nods with quiet satisfaction, slow push in",
+      "extra": [
+        "assets/shots/s05a.png"
+      ]
+    },
+    {
+      "id": "s06a",
+      "age": "hero",
+      "sec": 7,
+      "img": "A larger, more structured software company office in Douala, Cameroon, around 2019: open-plan workspace, glass partitions, port city skyline and cranes visible through windows, warm-to-cool afternoon light. The protagonist (late twenties, goatee) works on dual monitors showing a web application and an API request/response panel.",
+      "move": "he types confidently and switches between screens, slow lateral tracking shot along the desks"
+    },
+    {
+      "id": "s07a",
+      "age": "hero",
+      "sec": 8,
+      "img": "A meeting corner in the Douala office: the protagonist presents a technical solution on a tablet and a laptop to a business client (man in his fifties, shirt, distinct face) and two developers, explaining with calm hand gestures, warm natural light, plants, wooden table.",
+      "move": "he explains with gestures pointing at a diagram on the tablet, the client nods approvingly, silent conversation, slow push in"
+    },
+    {
+      "id": "s07b",
+      "age": "hero",
+      "sec": 6,
+      "img": "Evening, the protagonist stands alone by a large office window in Douala looking out at the city lights and the sea horizon, contemplative and ambitious, warm interior light mixing with blue dusk.",
+      "move": "very slow push toward him from behind his shoulder, city lights twinkle, he takes a breath"
+    },
+    {
+      "id": "s08a",
+      "age": "none",
+      "sec": 5,
+      "img": "Aerial cinematic view of Mauritius island: turquoise lagoon, coral reef, green mountains with sharp volcanic peaks, sugar cane fields, a modern business district with glass towers near the coast, soft bright morning light.",
+      "move": "slow aerial glide forward over the lagoon toward the coastline and the towers"
+    },
+    {
+      "id": "s08b",
+      "age": "hero",
+      "sec": 7,
+      "img": "The protagonist (early thirties, goatee, relaxed casual shirt) arrives in a bright modern international software company open-plan office in Mauritius: light wood desks, dual monitors, plants, acoustic panels, large windows with tropical light. He carries a laptop bag, looking around with quiet excitement.",
+      "move": "he walks in and looks around, camera tracks smoothly beside him, colleagues working in soft focus",
+      "mood": "assets/ref/Bureau moderne de développement logiciel.png"
+    },
+    {
+      "id": "s09a",
+      "age": "hero",
+      "sec": 8,
+      "img": "Medium shot in a modern international technology open-plan office at dusk with refined blue tones: the protagonist works alongside a multicultural team (an Indian-Mauritian woman, a French man, a Creole Mauritian man, all distinct faces) around a shared desk with monitors showing code and architecture diagrams, friendly collaboration.",
+      "move": "colleagues lean in and point at a screen, smiles, the protagonist explains something and a colleague nods, slow dolly",
+      "mood": "assets/ref/03 — L'international.jpg"
+    },
+    {
+      "id": "s09b",
+      "age": "hero",
+      "sec": 6,
+      "img": "Pair programming: the protagonist and an experienced senior developer (grey-haired man, glasses, distinct face) side by side at one desk, the senior points at a test results panel full of green check marks on the monitor, blue refined light.",
+      "move": "the senior points, the protagonist nods and types, both smile briefly, slow push in"
+    },
+    {
+      "id": "s10a",
+      "age": "none",
+      "sec": 5,
+      "img": "Establishing shot of Quebec City old town in early autumn: the historic castle-like grand hotel with green copper roofs on the cliff above the St. Lawrence river, stone buildings, red and orange maple trees, crisp blue sky.",
+      "move": "slow aerial push in toward the old town, river glittering"
+    },
+    {
+      "id": "s10b",
+      "age": "hero",
+      "sec": 7,
+      "img": "A relaxed professional conversation in a bright Quebec office meeting room: the protagonist (mid thirties, goatee, casual blazer over a t-shirt) talks with two experienced Canadian engineers (a woman with glasses, a bearded man, distinct faces) over coffee, laptops open, smiles, autumn trees through the window.",
+      "move": "silent friendly discussion with natural gestures, one engineer laughs lightly, slow lateral camera move"
+    },
+    {
+      "id": "s11a",
+      "age": "hero",
+      "sec": 8,
+      "img": "The protagonist (same face as the reference: no glasses, short hair, neat goatee, light blue shirt) presents a proof of concept on a large wall screen showing an architecture diagram with boxes and arrows to three software architects around a table in a Quebec office, he gestures toward the diagram, they listen attentively and one proposes an idea. Balanced blue and neutral light.",
+      "move": "he points at the diagram and turns to the architects, one architect raises a hand to suggest something, he nods, slow dolly in"
+    },
+    {
+      "id": "s12a",
+      "age": "hero",
+      "sec": 7,
+      "img": "Morning in a calm, tidy independent home office in Quebec: large window with snowy rooftops, wooden desk, laptop and external monitor, a plant and a mug of coffee. The mature protagonist arranges his workspace and sits down, focused, comfortable and motivated.",
+      "move": "he types calmly on the laptop, glances at his notebook and smiles with confident relaxation; the single coffee mug stays where it is on the desk, untouched, gentle steam rising; no other cup, no new objects appear; slow push in"
+    },
+    {
+      "id": "s13a",
+      "age": "hero",
+      "sec": 6,
+      "img": "The mature protagonist leans back in his chair in his home office, looking at a monitor that shows a calm, stable monitoring dashboard with green status indicators and smooth flat graphs, satisfied quiet smile, balanced blue and warm light.",
+      "move": "he leans back and crosses his arms with satisfaction, the dashboard graphs move gently, slow push in"
+    },
+    {
+      "id": "s14a",
+      "age": "hero",
+      "sec": 6,
+      "img": "Night, the protagonist studies at his desk with a desk lamp: technical books about cloud computing, handwritten notes with architecture sketches, a laptop showing a cloud console with abstract resource diagrams, a cup of tea. Warm lamp light and cool screen light.",
+      "move": "he writes notes and turns a page, then looks at the laptop, slow lateral camera drift"
+    },
+    {
+      "id": "s16a",
+      "age": "hero",
+      "sec": 7,
+      "img": "Autumn 2026 in Quebec: the mature protagonist sits among adult learners in a modern bright classroom, a large screen shows a neural network diagram, he takes notes on a laptop with curiosity and intellectual humility, orange maple trees outside the window, elegant blue and violet accents in the screen light.",
+      "move": "he listens, nods and types notes, the instructor gestures in soft focus, slow dolly in"
+    },
+    {
+      "id": "s16b",
+      "age": "hero",
+      "sec": 7,
+      "img": "The mature protagonist (same face as the reference, goatee, light blue shirt) at a desk experimenting with AI models: one monitor shows a data analysis chart, the other a code editor and a chat-style model console with abstract text blocks, elegant blue and violet ambient light integrated in a credible developer workspace.",
+      "move": "he types a prompt, watches results appear, and leans in with interest, slow push in"
+    },
+    {
+      "id": "s17a",
+      "age": "hero",
+      "sec": 8,
+      "img": "Sunrise in a modern, peaceful workspace with large windows overlooking a city, warm golden light: the protagonist (present day, casual shirt) sketches a software architecture diagram in a notebook and on a glass board with boxes linking 'cloud', 'software' and 'AI' symbols (simple icons, no readable text), hopeful and focused.",
+      "move": "he draws a connecting line on the glass board and steps back to look, sunlight sweeps across the room, slow push in",
+      "mood": "assets/ref/06 — L'entrepreneuriat.jpg"
+    },
+    {
+      "id": "s18a",
+      "age": "hero",
+      "sec": 7,
+      "img": "The present-day protagonist stands on a terrace at sunrise looking toward a luminous horizon over a city and river, seen from three-quarter behind, warm golden light with restrained highlights, hopeful and inspiring atmosphere.",
+      "move": "very slow push in, the sun rises a little, his shirt moves in a light breeze, he lifts his chin slightly"
+    }
+  ]
+}

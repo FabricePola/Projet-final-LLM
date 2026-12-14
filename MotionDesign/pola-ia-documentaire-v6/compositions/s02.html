@@ -1,0 +1,69 @@
+<!-- V6 — the cousin shows what a program does: a readable Pascal example and its visible result.
+     The example (a stock threshold rule) is a demonstration, labelled as such; it foreshadows the MATRIIX alert (s05). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #e8a951; }
+    #s02-scr { position: absolute; inset: 0; background: #0a0a0a; }
+    #s02-tp { position: absolute; left: 70px; top: 60px; width: 1780px; height: 960px; background: #1428a0; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 10px #2a2a2a, 0 30px 80px rgba(0,0,0,.6); }
+    #s02-tp .bar { height: 76px; background: #b9bec7; display: flex; align-items: center; justify-content: center; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 44px; color: #10208a; letter-spacing: .04em; }
+    #s02-code { position: absolute; left: 70px; top: 130px; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 54px; line-height: 1.32; color: #f3f3d0; white-space: pre; }
+    #s02-code .k { color: #ffffff; font-weight: 700; }
+    #s02-code .n { color: #7ff0ff; }
+    #s02-code .s { color: #ffe066; }
+    #s02-code .ln { display: block; clip-path: inset(0 100% 0 0); }
+    #s02-out { position: absolute; left: 960px; top: 300px; width: 760px; height: 470px; background: #000; border: 4px solid #d0d0d0; border-radius: 10px; padding: 30px 36px; }
+    #s02-out .t { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .1em; text-transform: uppercase; color: #9aa; }
+    #s02-out .r { margin-top: 40px; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 64px; line-height: 1.2; color: #ffffff; }
+    #s02-out .r i { font-style: normal; color: #ffd166; }
+    #s02-run { position: absolute; left: 960px; top: 170px; padding: 14px 30px; background: #33c46a; border-radius: 12px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 44px; color: #072812; }
+    #s02-demo { position: absolute; left: 140px; top: 812px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="16.6">
+    <div id="s02-x" class="fx">
+      <div class="shotwrap" id="s02a-w"><video id="s02a" class="clip" src="assets/shots/s02a.mp4" muted playsinline data-start="0" data-duration="4.6" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s02b-w"><video id="s02b" class="clip" src="assets/shots/s02b.mp4" muted playsinline data-start="4.6" data-duration="3.4" data-track-index="2"></video></div>
+      <div id="s02-scr" class="clip" data-start="8.0" data-duration="5.2" data-track-index="1">
+        <div id="s02-tp">
+          <div class="bar">STOCK.PAS</div>
+          <div id="s02-code"><span class="ln"><span class="k">program</span> Stock;</span><span class="ln"><span class="k">var</span> stock, seuil : integer;</span><span class="ln"><span class="k">begin</span></span><span class="ln">  stock := <span class="n">128</span>;</span><span class="ln">  seuil := <span class="n">150</span>;</span><span class="ln">  <span class="k">if</span> stock &lt; seuil <span class="k">then</span></span><span class="ln">    writeln(<span class="s">'A commander'</span>);</span><span class="ln"><span class="k">end</span>.</span></div>
+          <div id="s02-run">▶ Exécuter</div>
+          <div id="s02-out"><div class="t">Résultat à l'écran</div><div class="r">&gt; <i>A commander</i></div></div>
+        </div>
+        <div id="s02-demo" class="v5-tag">Exemple de démonstration</div>
+      </div>
+      <div class="shotwrap" id="s02c-w"><video id="s02c" class="clip" src="assets/shots/s02b.mp4" muted playsinline data-media-start="3.3" data-start="13.2" data-duration="3.4" data-track-index="2"></video></div>
+
+      <div id="s02-who" class="v5-cap top right clip" data-start="0.5" data-duration="4.0" data-track-index="4" style="max-width:600px">
+        <b>Son cousin, développeur,</b>
+        <span>lui montre un programme</span>
+      </div>
+      <div id="s02-q" class="v5-cap clip" data-start="4.8" data-duration="3.15" data-track-index="4" style="max-width:900px">
+        <b>Peut-on créer quelque chose de concret en informatique ?</b>
+      </div>
+      <div id="s02-a" class="v5-cap clip" data-start="13.3" data-duration="3.3" data-track-index="4" style="max-width:900px">
+        <b>Oui, du concret</b><span>même si on ne peut pas le toucher</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s02-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s02a", 0, 4.6, { fadeIn: 0, scale: [1.0, 1.05], x: [0, 1] });
+      DOC.shot(tl, R, "s02b", 4.6, 3.4, { fadeIn: 0, scale: [1.0, 1.06] });
+      DOC.shot(tl, R, "s02c", 13.2, 3.4, { fadeIn: 0, scale: [1.06, 1.1] });
+      // the program is typed line by line, run, and its result appears
+      const lines = R.querySelectorAll("#s02-code .ln");
+      lines.forEach((l, i) => tl.fromTo(l, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.22, ease: "none" }, 8.15 + i * 0.24));
+      tl.fromTo("#s02-run", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 10.1);
+      tl.to("#s02-run", { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1 }, 10.45);
+      tl.fromTo("#s02-out", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 10.6);
+      tl.fromTo("#s02-out .r", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 10.85);
+      DOC.show(tl, R, "#s02-demo", 8.4, { y: 0 });
+      DOC.show(tl, R, "#s02-who", 0.5, { y: 14, out: 4.1 });
+      DOC.show(tl, R, "#s02-q", 4.8, { y: 14, out: 7.55 });
+      DOC.show(tl, R, "#s02-a", 13.3, { y: 14 });
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

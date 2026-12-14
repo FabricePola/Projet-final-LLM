@@ -1,0 +1,16 @@
+{
+  "name": "cameroun-un-continent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:images": "bash scripts/prepare-images.sh && node scripts/prepare-layers.mjs",
+    "prepare:map": "node scripts/prepare-map.mjs",
+    "music": "node scripts/compose-music.mjs",
+    "mix": "node scripts/mix-audio.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "npx --yes hyperframes@0.10.4 preview",
+    "check": "npx --yes hyperframes@0.10.4 check",
+    "render:preview": "npx --yes hyperframes@0.10.4 render --fps 30 --quality draft -o output/Cameroun_Un_Continent_Dans_Un_Pays_Preview.mp4",
+    "render": "npx --yes hyperframes@0.10.4 render --fps 30 --resolution 4k --quality delivery -o output/Cameroun_Un_Continent_Dans_Un_Pays.mp4"
+  }
+}

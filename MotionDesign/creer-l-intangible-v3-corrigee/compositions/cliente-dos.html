@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .vue { position: absolute; inset: 0; background: #000; }
+    .cd { position: absolute; left: 0; top: 0; width: 1080px; height: 728px; transform-origin: 0 0; background: #f6f7fa; color: #1b2431; font: 400 32px/1 Inter, sans-serif; overflow: hidden; }
+    .cd .barre { position: absolute; left: 0; top: 0; right: 0; height: 96px; background: #202c3b; }
+    .cd .barre b { position: absolute; left: 38px; top: 32px; font: 700 36px/36px Montserrat, sans-serif; color: #fff; }
+    .cd .onglet { position: absolute; top: 28px; height: 56px; font-weight: 700; font-size: 32px; line-height: 40px; color: #a3adba; } .cd .onglet span { position: relative; color: #fff; }
+    .cd .onglet i { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #eeb368; }
+    .cd .onglet .on { position: absolute; inset: 0; }
+    .cd .page { position: absolute; left: 44px; right: 44px; top: 96px; bottom: 0; }
+    .cd h3 { position: absolute; left: 0; top: 36px; font: 700 40px/48px Montserrat, sans-serif; }
+    .cd .rang { position: absolute; left: 0; right: 0; height: 80px; border-bottom: 2px solid #e2e3e6; line-height: 78px; padding-left: 8px; font-size: 34px; }
+    .cd .rang span { position: absolute; right: 226px; font-weight: 700; } .cd .rang span + span { right: 76px; } .cd .rang em { position: absolute; right: 36px; top: 30px; width: 19px; height: 19px; border-radius: 50%; background: #3fab67; } .cd .rang em.bas { background: #e05334; }
+    .cd .tete { height: 60px; line-height: 58px; color: #5f6b7a; font-weight: 700; font-size: 28px; }
+    .cd .cout { position: absolute; left: 0; right: 0; height: 72px; line-height: 72px; font-weight: 700; font-size: 34px; } .cd .cout div { position: absolute; left: 270px; top: 8px; height: 56px; display: flex; transform-origin: 0 50%; } .cd .cout s { display: block; height: 56px; }
+    .cd .leg { position: absolute; left: 0; top: 440px; display: flex; gap: 38px; font-size: 28px; color: #4a5563; } .cd .leg span::before { content: ""; display: inline-block; width: 22px; height: 22px; border-radius: 4px; background: var(--c); margin-right: 12px; vertical-align: -2px; }
+    .cd .part { position: absolute; left: 30px; top: 222px; width: 260px; text-align: center; font: 700 62px/64px Montserrat, sans-serif; } .cd .sous { position: absolute; left: 0; top: 428px; width: 320px; text-align: center; font-size: 30px; line-height: 40px; white-space: nowrap; color: #4a5563; }
+    .cd .droite { position: absolute; left: 396px; right: 0; top: 120px; } .cd .droite h4 { font: 700 32px/44px Inter, sans-serif; color: #c23f22; margin-bottom: 12px; }
+    .cd .art { border-top: 2px solid #e2e3e6; padding: 22px 0; font-size: 34px; line-height: 44px; } .cd .art b { display: block; } .cd .art small { font-size: 29px; color: #4a5563; }
+    .cd .verre { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,.14), rgba(255,255,255,0) 30%); box-shadow: inset 0 0 70px rgba(40,50,70,.16); }
+    #cd-o1, #cd-o2 { opacity: 0; }
+    #cd-suivi { position: absolute; inset: 0; transform-origin: 1138px 609px; }
+  </style>
+  <div id="root" data-composition-id="cliente-dos" data-width="1920" data-height="1080">
+    <div id="cliente-dos-vue" class="vue">
+      <div class="cam" id="cliente-dos-cam" data-layout-allow-overflow><video id="cliente-dos-video" class="clip" data-start="0" data-duration="3.208333" data-track-index="0" src="assets/film/cliente-dos.mp4" muted playsinline></video>
+        <div id="cd-suivi"><div class="cd" style="transform:matrix3d(0.237942936,-0.000227011127,0,9.70714998e-7,-0.0213988098,0.214963578,0,-0.0000232474877,0,0,1,0,868.2,721,0,1)" data-layout-ignore><div class="barre"><b>MATRIIX</b><div class="onglet" style="left:278px">Stocks<div class="on" id="cd-o1"><span>Stocks</span><i></i></div></div><div class="onglet" style="left:426px">Coûts<div class="on" id="cd-o2"><span>Coûts</span><i></i></div></div><div class="onglet" style="left:560px">Rapports<div class="on" id="cd-o3"><span>Rapports</span><i></i></div></div></div>
+        <div class="page" id="cd-rapports"><h3>Rapport personnalisé</h3><svg style="position:absolute;left:20px;top:114px" width="280" height="280" viewBox="-140 -140 280 280"><circle r="110" fill="none" stroke="#e0e4ea" stroke-width="44"/><circle id="cd-anneau" r="110" fill="none" stroke="#2f6ed6" stroke-width="44" transform="rotate(-90)" stroke-dasharray="414.7 691.2"/></svg><div class="part">60 %</div><div class="sous">des articles<br>au-dessus du seuil</div><div class="droite"><h4>À réapprovisionner</h4><div class="art"><b>Matière première B</b><small>310 en stock, seuil 350</small></div><div class="art"><b>Produit fini Y</b><small>128 en stock, seuil 150</small></div></div></div>
+        <div class="verre"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cliente-dos-cam", { x: 0, y: 0, scale: 1 }, { x: -68.2, y: -64.8, scale: 1.06, duration: 3.208333, ease: "sine.inOut" }, 0);
+      tl.fromTo("#cd-suivi", { scale: 1 }, { scale: 1.0137, duration: 3.166667, ease: "none" }, 0);
+      window.__timelines["cliente-dos"] = tl;
+    })();
+  </script>
+</template>

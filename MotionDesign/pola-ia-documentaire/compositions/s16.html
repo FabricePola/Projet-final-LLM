@@ -1,0 +1,51 @@
+<!-- V6 (sans exemples) — the 2026 training: classroom, his conviction (quote card), then the October 2026 course
+     project (a language model extracts the guarantees of insurance quotes and produces a comparative report) told over
+     Fabrice sketching an architecture at his board, with a caption. The anonymised mock-up (documents, table) was removed. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #a99cff; }
+    #s16-q { position: absolute; inset: 0; }
+    #s16-q .qt { position: absolute; left: 180px; right: 180px; top: 300px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 70px; line-height: 1.25; color: #fff; }
+    #s16-q .qt em { font-style: normal; color: #c8bfff; }
+    #s16-q .by { position: absolute; left: 180px; top: 720px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 50px; color: #c8bfff; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-duration="24.3">
+    <div id="s16-x" class="fx">
+      <div class="shotwrap" id="s16a-w"><video id="s16a" class="clip" src="assets/shots/s16a.mp4" muted playsinline data-start="0" data-duration="8.6" data-playback-rate="0.85" data-track-index="1"></video></div>
+      <div id="s16-q" data-hold class="clip" data-start="8.6" data-duration="6.4" data-track-index="2">
+        <div class="v5-bg violet"></div>
+        <div class="qt">« Il ne s'agit pas de <em>remplacer</em> la programmation traditionnelle, mais d'en <em>étendre</em> les possibilités. »</div>
+        <div class="by">— Sa conviction</div>
+      </div>
+      <div class="shotwrap" id="s17a-w"><video id="s17a" class="clip" src="assets/shots/s17a.mp4" muted playsinline data-start="15.0" data-duration="9.3" data-playback-rate="0.86" data-track-index="1"></video></div>
+
+      <div id="s16-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.8" data-duration="7.6" data-track-index="3"></div>
+      <div id="s16-c1" class="v5-cap clip" data-start="1.0" data-duration="7.4" data-track-index="4">
+        <b>Automne 2026 · Formation en IA</b>
+        <span id="s16-c1s">Machine Learning · grands modèles de langage (LLM)</span>
+      </div>
+      <div id="s16-c2" class="v5-cap clip" data-start="15.6" data-duration="8.4" data-track-index="4" style="max-width:1000px">
+        <b>Projet de cours</b>
+        <span>octobre 2026 · un LLM compare<br>des soumissions d'assurance</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s16-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s16a", 0, 8.6, { fadeIn: 0, scale: [1.0, 1.06] });
+      tl.fromTo("#s16-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.8);
+      tl.to("#s16-scrim", { opacity: 0, duration: 0.3 }, 8.1);
+      // voice: 0.9 « l'automne 2026 », 4.6 « intelligence artificielle », 6.05 « Machine Learning », 7.4 « grands modèles de langage »
+      DOC.show(tl, R, "#s16-c1", 1.0, { y: 14, out: 8.1 });
+      // quote (voice 8.8 → 13.5)
+      tl.fromTo("#s16-q .qt", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.65);
+      tl.fromTo("#s16-q .by", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.2);
+      // course project (voice: 15.9 « projet de cours », 17.2 « extraire », 18.3 « garanties », 19.9 « soumissions d'assurance », 21.4 « produire un rapport comparatif »)
+      DOC.shot(tl, R, "s17a", 15.0, 9.3, { fadeIn: 0, scale: [1.0, 1.06] });
+      DOC.show(tl, R, "#s16-c2", 15.6, { y: 14, out: 23.6 });
+      window.__timelines["s16"] = tl;
+    })();
+  </script>
+</template>

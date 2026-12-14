@@ -1,0 +1,58 @@
+/* mo.css — habillage du making-of, dans les valeurs du kit (DESIGN.md) :
+   Montserrat (titres, noms) + Inter (texte), blanc sur sombre, une couleur d'accent par partie.
+   Panneaux opaques sans flou (pas de verre), ombre douce, coins 18–22 px. */
+
+/* calque d'écran incrusté : la taille est celle du contenu, la perspective est posée par MO.screen */
+.scr { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; overflow: hidden; background: #0b1424; }
+.scr-ui { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 35%, #15294a 0%, #0b1527 60%, #070d18 100%); }
+
+/* plans : vidéo plein cadre (le plan détouré passe au-dessus du contenu des écrans) */
+.plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+
+/* pastille d'outil : logo authentique + nom */
+.chip { position: absolute; }
+.chip-in {
+  position: relative;
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 28px 16px 18px; border-radius: 20px;
+  background: rgba(11, 17, 29, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.chip-in::before { content: ""; position: absolute; left: 22px; right: 22px; bottom: -1px; height: 3px; border-radius: 3px; background: var(--brand, #e8a951); opacity: 0.85; }
+.chip-logo { width: 60px; height: 60px; flex: none; display: grid; place-items: center; border-radius: 14px; }
+.chip-logo img { width: 60px; height: 60px; object-fit: contain; }
+.chip-name { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -0.005em; color: #fff; white-space: nowrap; line-height: 1.05; }
+.chip-name small { display: block; font-family: "Inter", sans-serif; font-weight: 400; font-size: 22px; color: rgba(255, 255, 255, 0.72); letter-spacing: 0; margin-top: 4px; }
+
+/* carte d'information flottante */
+.card {
+  position: absolute; border-radius: 20px; padding: 24px 28px;
+  background: rgba(10, 16, 28, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+.card-k { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent, #e8a951); }
+.card-t { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; margin-top: 8px; color: #fff; }
+.card-p { font-family: "Inter", sans-serif; font-weight: 400; font-size: 26px; line-height: 1.38; margin-top: 10px; color: rgba(255, 255, 255, 0.86); }
+.card-src { font-family: "Inter", sans-serif; font-size: 22px; color: rgba(255, 255, 255, 0.72); margin-top: 12px; }
+.mono { font-family: "JetBrains Mono", monospace; }
+
+/* nom de fichier lisible */
+.file { position: absolute; width: 220px; }
+.file-th { width: 220px; height: 124px; border-radius: 12px; overflow: hidden; background: #1a2333; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); border: 1.5px solid rgba(255, 255, 255, 0.16); }
+.file-th img, .file-th video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.file-n { margin-top: 8px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #fff; text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
+
+/* masquage d'une donnée personnelle */
+.redact { display: inline-block; height: 0.78em; vertical-align: -0.06em; border-radius: 4px; background: rgba(255, 255, 255, 0.32); }
+
+/* surlignage or qui balaie un passage cité */
+.hl { position: relative; white-space: nowrap; }
+.hl { isolation: isolate; }
+.hl-bar { position: absolute; left: -6px; right: -6px; top: 8%; bottom: 4%; border-radius: 8px; background: rgba(233, 196, 106, 0.38); transform-origin: 0 50%; z-index: -1; }
+
+/* plans parlants : la fenêtre lumineuse est derrière le titre d'étape -> dégradé haut-gauche plus dense */
+.scrim-tl { background: linear-gradient(160deg, rgba(8, 10, 14, 0.82) 0%, rgba(8, 10, 14, 0.5) 18%, rgba(8, 10, 14, 0) 40%); }

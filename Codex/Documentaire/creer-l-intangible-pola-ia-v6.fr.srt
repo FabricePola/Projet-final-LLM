@@ -1,0 +1,442 @@
+1
+00:00:02,656 --> 00:00:04,132
+Tout commence au Cameroun.
+
+2
+00:00:04,192 --> 00:00:07,161
+À 18 ans, alors qu'il poursuit
+ses études en terminale C,
+
+3
+00:00:07,221 --> 00:00:09,124
+Fabrice Tachago Pola débat avec son
+
+4
+00:00:09,184 --> 00:00:11,215
+grand frère sur les apports
+concrets de l'enseignement
+
+5
+00:00:11,275 --> 00:00:13,318
+général et de l'enseignement technique.
+
+6
+00:00:14,669 --> 00:00:16,913
+Cette discussion l'amène
+à interroger son cousin,
+
+7
+00:00:16,973 --> 00:00:18,662
+devenu développeur informatique.
+
+8
+00:00:18,722 --> 00:00:21,565
+Peut-on réellement créer quelque
+chose de palpable dans ce métier ?
+
+9
+00:00:21,625 --> 00:00:23,973
+La réponse lui ouvre une
+nouvelle perspective :
+
+10
+00:00:24,271 --> 00:00:25,747
+l'informatique permet de créer
+
+11
+00:00:25,807 --> 00:00:29,263
+des choses concrètes, même si elles
+ne peuvent pas être touchées du doigt.
+
+12
+00:00:30,226 --> 00:00:31,489
+Après son baccalauréat,
+
+13
+00:00:31,549 --> 00:00:34,731
+il s'oriente vers l'informatique
+à l'Université de Yaoundé I.
+
+14
+00:00:34,791 --> 00:00:37,206
+Du langage Pascal à ses
+premiers projets personnels,
+
+15
+00:00:37,266 --> 00:00:39,248
+il découvre le plaisir de créer.
+
+16
+00:00:39,308 --> 00:00:42,575
+En 2015, il obtient son
+master en informatique,
+
+17
+00:00:42,635 --> 00:00:45,455
+avec un mémoire consacré
+à la stéganographie.
+
+18
+00:00:47,126 --> 00:00:51,182
+En octobre 2015, il rejoint
+Expert3Dev, à Yaoundé.
+
+19
+00:00:51,242 --> 00:00:54,510
+Développeur, administrateur de
+bases de données et intégrateur,
+
+20
+00:00:54,570 --> 00:00:56,814
+il contribue au développement de MATRIIX,
+
+21
+00:00:56,874 --> 00:01:00,774
+un logiciel de gestion destiné aux
+petites et moyennes entreprises.
+
+22
+00:01:02,119 --> 00:01:05,941
+Gestion des stocks, coûts de
+fabrication, rapports personnalisés :
+
+23
+00:01:06,001 --> 00:01:07,989
+ses réalisations
+permettent aux utilisateurs
+
+24
+00:01:08,049 --> 00:01:09,782
+de mieux maîtriser leurs activités.
+
+25
+00:01:09,842 --> 00:01:11,019
+Au contact des clients,
+
+26
+00:01:11,079 --> 00:01:14,623
+il mesure l'impact concret de
+son travail sur leur quotidien.
+
+27
+00:01:16,376 --> 00:01:21,690
+En 2019, à la recherche de nouveaux défis,
+il rejoint Interface SA, à Douala.
+
+28
+00:01:21,750 --> 00:01:24,037
+Il se spécialise dans
+le développement web et
+
+29
+00:01:24,097 --> 00:01:26,170
+participe à la
+digitalisation des processus
+
+30
+00:01:26,230 --> 00:01:28,005
+de transmission des
+rapports réglementaires
+
+31
+00:01:28,065 --> 00:01:30,363
+des compagnies d'assurances
+de la zone CIMA.
+
+32
+00:01:33,519 --> 00:01:35,677
+De développeur, il évolue vers un rôle de
+
+33
+00:01:35,737 --> 00:01:38,070
+personne-ressource
+technique auprès du client.
+
+34
+00:01:38,130 --> 00:01:40,246
+Il découvre également
+de nouvelles pratiques :
+
+35
+00:01:40,306 --> 00:01:42,209
+le développement piloté par les tests,
+
+36
+00:01:42,269 --> 00:01:45,819
+l'intégration continue et
+l'automatisation des déploiements.
+
+37
+00:01:45,879 --> 00:01:47,270
+Son ambition grandit :
+
+38
+00:01:47,330 --> 00:01:50,696
+devenir compétitif sur le marché
+international de l'emploi.
+
+39
+00:01:52,619 --> 00:01:57,209
+En décembre 2021, cette ambition le
+conduit à l'île Maurice, chez Accenture.
+
+40
+00:01:57,269 --> 00:02:00,239
+Pour AXA France, il contribue au
+développement d'une application
+
+41
+00:02:00,299 --> 00:02:02,775
+destinée au règlement des
+prestations d'assurance vie.
+
+42
+00:02:04,119 --> 00:02:06,875
+Il évolue dans un écosystème
+informatique complexe,
+
+43
+00:02:06,935 --> 00:02:09,605
+composé de nombreuses
+applications interconnectées.
+
+44
+00:02:09,665 --> 00:02:11,909
+Chaque modification doit être maîtrisée
+
+45
+00:02:11,969 --> 00:02:14,144
+pour préserver l'équilibre de l'ensemble.
+
+46
+00:02:14,557 --> 00:02:18,857
+Les modules qu'il développe atteignent
+une couverture de tests de 90 %.
+
+47
+00:02:22,219 --> 00:02:25,785
+En 2023, une nouvelle
+opportunité le conduit au Canada.
+
+48
+00:02:25,845 --> 00:02:29,369
+Il rejoint Fujitsu Consulting
+Canada, où il participe d'abord au
+
+49
+00:02:29,429 --> 00:02:32,547
+développement d'une application
+de sélection de curriculum vitae.
+
+50
+00:02:34,119 --> 00:02:35,595
+Il intervient ensuite sur le système
+
+51
+00:02:35,655 --> 00:02:38,069
+d'information du registre
+foncier du Québec.
+
+52
+00:02:38,129 --> 00:02:40,800
+Près de 25 000 lignes
+de code refactorisées,
+
+53
+00:02:40,860 --> 00:02:42,763
+pour un code plus facile à maintenir.
+
+54
+00:02:42,823 --> 00:02:45,281
+20 anomalies corrigées, sans régression.
+
+55
+00:02:45,341 --> 00:02:47,244
+Il propose aussi des
+solutions aux architectes
+
+56
+00:02:47,304 --> 00:02:49,699
+et réalise des preuves de concept.
+
+57
+00:02:51,619 --> 00:02:54,844
+En octobre 2024, animé par
+son goût pour l'autonomie,
+
+58
+00:02:54,904 --> 00:02:57,366
+il se lance dans la
+consultation indépendante.
+
+59
+00:02:57,426 --> 00:03:00,268
+Au ministère des Affaires municipales
+et de l'Habitation du Québec,
+
+60
+00:03:00,328 --> 00:03:03,311
+il intervient sur une
+application de suivi financier.
+
+61
+00:03:04,119 --> 00:03:08,027
+Une opération qui nécessitait
+10 secondes s'exécute désormais en 2 :
+
+62
+00:03:08,087 --> 00:03:09,947
+80 % de temps en moins.
+
+63
+00:03:10,007 --> 00:03:14,290
+Sur la durée de ce mandat, le taux de
+bugs en production recule aussi de 10 %.
+
+64
+00:03:14,350 --> 00:03:16,124
+Cette première expérience indépendante
+
+65
+00:03:16,184 --> 00:03:18,717
+confirme son intérêt
+pour l'entrepreneuriat.
+
+66
+00:03:20,619 --> 00:03:23,631
+Revenons sur les années 2022 à 2024.
+
+67
+00:03:23,691 --> 00:03:25,977
+Tout au long de son parcours,
+il continue d'apprendre :
+
+68
+00:03:26,037 --> 00:03:28,409
+il obtient quatre
+certifications Microsoft,
+
+69
+00:03:28,469 --> 00:03:30,611
+dans le cloud Azure et le DevOps.
+
+70
+00:03:33,076 --> 00:03:35,875
+Mais une nouvelle évolution
+technologique attire son attention :
+
+71
+00:03:35,935 --> 00:03:37,787
+l'intelligence artificielle.
+
+72
+00:03:37,847 --> 00:03:40,304
+Il y voit un niveau
+supplémentaire d'automatisation,
+
+73
+00:03:40,364 --> 00:03:42,608
+permettant notamment aux
+systèmes informatiques
+
+74
+00:03:42,668 --> 00:03:44,927
+d'interpréter le langage naturel.
+
+75
+00:03:46,076 --> 00:03:48,661
+À l'automne 2026,
+il entreprend une formation
+
+76
+00:03:48,721 --> 00:03:51,179
+approfondie en intelligence artificielle,
+
+77
+00:03:51,239 --> 00:03:54,084
+en Machine Learning et en
+grands modèles de langage.
+
+78
+00:03:54,144 --> 00:03:57,796
+Pour lui, il ne s'agit pas de remplacer
+la programmation traditionnelle,
+
+79
+00:03:57,856 --> 00:03:59,906
+mais d'en étendre les possibilités.
+
+80
+00:04:01,576 --> 00:04:04,460
+Aujourd'hui, une nouvelle
+ambition prend forme.
+
+81
+00:04:04,520 --> 00:04:06,600
+Construire sa propre entreprise.
+
+82
+00:04:06,660 --> 00:04:08,093
+Accompagner les petites,
+
+83
+00:04:08,153 --> 00:04:11,251
+moyennes et grandes entreprises
+dans leurs besoins technologiques,
+
+84
+00:04:11,311 --> 00:04:15,042
+en associant développement logiciel
+et intelligence artificielle.
+
+85
+00:04:15,102 --> 00:04:18,242
+Commencer par la consultation,
+comprendre les besoins du terrain,
+
+86
+00:04:18,302 --> 00:04:21,335
+puis concevoir progressivement
+ses propres produits.
+
+87
+00:04:23,376 --> 00:04:25,833
+À 18 ans, il se demandait
+si l'informatique
+
+88
+00:04:25,893 --> 00:04:28,095
+permettait de créer
+quelque chose de concret.
+
+89
+00:04:28,155 --> 00:04:30,868
+La réponse, il l'a trouvée
+au contact des clients,
+
+90
+00:04:30,928 --> 00:04:33,172
+en voyant son travail
+simplifier leur quotidien.
+
+91
+00:04:33,232 --> 00:04:36,798
+La valeur d'une création ne réside
+pas dans la possibilité de la toucher,
+
+92
+00:04:36,858 --> 00:04:38,733
+mais dans l'impact qu'elle produit.
+
+93
+00:04:40,576 --> 00:04:41,776
+POLA IA.
+
+94
+00:04:42,176 --> 00:04:44,183
+Créer l'intangible.
+
+95
+00:04:44,267 --> 00:04:45,907
+Transformer le réel.
+

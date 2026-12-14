@@ -1,0 +1,78 @@
+<!--
+  S02 — Rhumsiki · 8–18 s (hôte à 7.6 s, durée 10.4 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="10.4">
+    <div id="s02-x" class="fx">
+      <!-- P04 · Les rochers de Rhumsiki · 7.6–11.6 s -->
+      <div id="p04" class="shot clip" data-start="0" data-duration="4" data-track-index="1">
+        <div class="vis" id="p04-v">
+          <div class="rot" id="p04-r">
+            <div class="cam" id="p04-c">
+              <img class="bg" src="assets/images/layers/09-rhumsiki-contemplation-bg.jpg" alt="Les rochers de Rhumsiki" />
+              <canvas class="atmo" id="p04-b" width="2" height="2"></canvas>
+            <div class="par" id="p04-p" data-box="195,60,1652,2100" data-anchor="1021,2159"><img class="fg" src="assets/images/layers/09-rhumsiki-contemplation-fg.png" alt="" style="left:97.5px;top:30px;width:826px;height:1050px" /></div>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P05 · Rencontre avec les villageois · 11.4–14.6 s -->
+      <div id="p05" class="shot clip" data-start="3.8" data-duration="3.2" data-track-index="2">
+        <div class="vis" id="p05-v">
+          <div class="rot" id="p05-r">
+            <div class="cam" id="p05-c">
+              <img class="bg" src="assets/images/plates/02-rhumsiki-repas-poisson.jpg" alt="Rencontre avec les villageois" />
+              <canvas class="atmo" id="p05-b" width="2" height="2"></canvas>
+            </div>
+            <canvas class="atmo" id="p05-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P06 · Travelling du village vers les montagnes · 14.4–17 s -->
+      <div id="p06" class="shot clip" data-start="6.8" data-duration="2.6" data-track-index="1">
+        <div class="vis" id="p06-v">
+          <div class="rot" id="p06-r">
+            <div class="cam" id="p06-c">
+              <img class="bg" src="assets/images/plates/02-rhumsiki-repas-poisson.jpg" alt="Travelling du village vers les montagnes" />
+              <canvas class="atmo" id="p06-b" width="2" height="2"></canvas>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <div id="s02-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.9" data-duration="4.9" data-track-index="3"></div>
+      <div id="s02-t" class="info clip" data-start="1.2" data-duration="4.15" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Rhumsiki</div>
+        <div class="info-line reveal"><span class="dot"></span>Région de l'Extrême-Nord</div>
+      </div>
+      <!-- carte animée : rhumsiki → waza · 16.75–18 s -->
+      <div id="s02-m" class="carte clip" data-start="9.15" data-duration="1.25" data-track-index="5" data-layout-allow-overflow>
+        <div class="in" id="s02-m-i">
+          <div class="tilt"><canvas id="s02-m-cv" width="2" height="2"></canvas></div>
+          <div class="halo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s02-x");
+      const tl = gsap.timeline({ paused: true });
+      CINE.shot(tl, "p04", 0, 4, {"cam":[[0,1.86,0.76,0.34],[1,1.98,0.71,0.3]],"ease":"sine","fadeIn":0.4,"atmo":[{"type":"mist","y0":0.3,"y1":0.62,"n":8,"a":0.26,"v":0.01,"color":[255,232,214]},{"type":"rays","x":0.88,"y":0.32,"r":0.18,"a":0.36,"color":[255,196,120],"n":9,"spread":6.28},{"type":"birds","from":[0.98,0.16],"to":[0.6,0.1],"t0":0.5,"t1":4.5,"n":3,"size":0.005,"a":0.8}]});
+      CINE.shot(tl, "p05", 3.8, 3.2, {"cam":[[0,1.26,0.53,0.42],[1,1.12,0.5,0.46]],"ease":"sine","fadeIn":0.4,"atmo":[{"type":"smoke","x":0.47,"y":0.6,"rise":0.14,"r1":0.04,"n":10,"a":0.18,"life":2.6,"color":[255,250,240]},{"type":"dust","layer":"front","n":36,"a":0.3,"color":[255,230,180]}]});
+      CINE.shot(tl, "p06", 6.8, 2.6, {"cam":[[0,1.66,0.2,0.36],[1,1.66,0.76,0.2]],"ease":"inout","fadeIn":0.35,"atmo":[{"type":"mist","y0":0.18,"y1":0.36,"n":5,"a":0.16,"v":0.01,"color":[245,248,255]},{"type":"birds","from":[0.88,0.1],"to":[0.6,0.04],"t0":0.6,"t1":3.6,"n":3,"size":0.005,"a":0.8}]});
+      tl.fromTo("#s02-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.9);
+      tl.to("#s02-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.7);
+      DOC.info(tl, R, "#s02-t", 1.2, 3.4);
+      CINE.carte(tl, "s02-m", 9.15, 1.25, {"from":"rhumsiki","to":"waza","visited":[],"label":"Waza","region":"Extrême-Nord"});
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

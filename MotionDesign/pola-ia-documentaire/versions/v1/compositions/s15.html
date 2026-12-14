@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f24; --accent: #8b7cf6; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1920" data-height="1080" data-duration="13.64">
+    <div id="s15-x" class="fx">
+      <canvas id="s15-cv" class="clip fx" width="1920" height="1080" data-start="0" data-duration="13.64" data-track-index="1"></canvas>
+      <div id="s15-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="7.0" data-duration="6.64" data-track-index="2"></div>
+      <div id="s15-auto" class="info clip" data-start="7.2" data-duration="6.44" data-track-index="3">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Automatisation intelligente</div>
+        <div class="info-line reveal">L'IA complète le génie logiciel, elle ne le remplace pas</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s15-x");
+      const tl = gsap.timeline({ paused: true });
+      const BG = "assets/shots/s16b.png";
+      FX.preload(BG);
+      function build() {
+        if (!FX.ready(BG)) return null;
+        const { scene, camera } = FX.stage(40);
+        FX.backdrop(scene, BG, { z: -10, h: 16, dim: "rgba(8,8,30,0.84)" });
+        FX.lights(scene, 0xffe0c0, 0xa99cff, 0.45);
+        const need = FX.makeNode(scene, { r: 0.24, color: "#e8a951", label: "Besoin métier", lh: 0.3, pos: [-3.6, 0.9, 0] });
+        const dev = FX.makeNode(scene, { r: 0.24, color: "#6fa8dc", label: "Développeur", lh: 0.3, pos: [-1.9, 0.9, 0] });
+        // code stack
+        const code = new THREE.Group();
+        for (let i = 0; i < 6; i++) {
+          const w = 0.3 + ((i * 37) % 5) * 0.12;
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: ["#e8a951", "#7fb2ff", "#9ad1a0"][i % 3], toneMapped: false }));
+          m.position.set(w / 2 - 0.4, 0.25 - i * 0.12, 0);
+          code.add(m);
+        }
+        code.position.set(-0.3, 0.9, 0);
+        scene.add(code);
+        const codeLbl = FX.textSprite("Logique de programmation", { px: 64, h: 0.3, bg: "rgba(6,10,26,0.72)" });
+        codeLbl.position.set(-0.2, 0.25, 0);
+        scene.add(codeLbl);
+        const e1 = FX.makeEdge(scene, [-3.35, 0.9, 0], [-2.15, 0.9, 0], "#e8c48a", 0.8);
+        const e2 = FX.makeEdge(scene, [-1.65, 0.9, 0], [-0.75, 0.9, 0], "#8fb8ff", 0.8);
+        // AI core
+        const core = new THREE.Group();
+        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), new THREE.MeshBasicMaterial({ color: "#a99cff", wireframe: true, transparent: true, toneMapped: false }));
+        const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(0.36, 3), new THREE.MeshStandardMaterial({ color: "#6f63e8", emissive: "#5b4fd6", emissiveIntensity: 0.6, roughness: 0.3, transparent: true }));
+        core.add(ico, inner);
+        core.position.set(0.9, -0.9, 0);
+        scene.add(core);
+        const coreLbl = FX.textSprite("Intelligence artificielle", { px: 64, h: 0.3, bg: "rgba(10,8,30,0.75)" });
+        coreLbl.position.set(0.9, -1.85, 0);
+        scene.add(coreLbl);
+        // software & APIs
+        const apps = [0.5, -0.5, -1.5].map((y, i) => FX.makeNode(scene, { box: [0.8, 0.42, 0.42], color: "#2f6fd6", ei: 0.35, pos: [3.4, y, 0], haloOp: 0.3 }));
+        const appLbl = FX.textSprite("Logiciels et API", { px: 64, h: 0.3, bg: "rgba(6,10,26,0.75)" });
+        appLbl.position.set(3.4, 1.15, 0);
+        scene.add(appLbl);
+        const gate = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 12, 64), new THREE.MeshBasicMaterial({ color: "#e9c46a", transparent: true, toneMapped: false }));
+        gate.position.set(2.25, -0.75, 0);
+        gate.rotation.y = Math.PI / 2;
+        scene.add(gate);
+        const e3 = FX.makeEdge(scene, [0.25, 0.9, 0], [3.0, 0.5, 0], "#8fb8ff", 0.5, 0.3);
+        const appEdges = apps.map((a) => FX.makeEdge(scene, [2.3, -0.75, 0], a.g.position.toArray(), "#a99cff", 0.6));
+        // natural language tokens
+        const words = ["Prépare", "le", "rapport", "mensuel", "des", "ventes", "et", "envoie-le", "à", "l'équipe"];
+        const tokens = [];
+        for (let rep = 0; rep < 2; rep++)
+          words.forEach((w, i) => {
+            const s = FX.textSprite(w, { px: 60, h: 0.22, color: "#ffffff", bg: "rgba(139,124,246,0.9)" });
+            scene.add(s);
+            tokens.push({ s, t0: 6.6 + rep * 2.9 + i * 0.22 });
+          });
+        const tokCurve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-3.6, 0.6, 0.1), new THREE.Vector3(-1.6, -1.6, 0.6), new THREE.Vector3(0.75, -0.9, 0.1));
+        const nlLbl = FX.textSprite("Langage naturel", { px: 64, h: 0.3, color: "#d9d2ff" });
+        nlLbl.position.set(-2.0, -1.55, 0.3);
+        scene.add(nlLbl);
+        const outs = [];
+        for (let i = 0; i < 12; i++) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: "#e9c46a", toneMapped: false }));
+          scene.add(m);
+          outs.push({ m, t0: 8.2 + i * 0.4, a: i % 3 });
+        }
+        const p1 = FX.pulse(scene, "#ffe6a8", 0.2);
+        return {
+          scene, camera,
+          update(t) {
+            const k = FX.ease.io(FX.seg(t, 2.0, 7.0));
+            camera.position.set(FX.lerp(-2.0, 0.0, k), FX.lerp(0.7, -0.1, k), FX.lerp(5.2, 8.0, k));
+            camera.lookAt(FX.lerp(-1.9, -0.05, k), FX.lerp(0.75, -0.15, k), 0);
+            FX.setNode(need, FX.seg(t, 0.1, 0.6));
+            FX.setEdge(e1, FX.ease.out(FX.seg(t, 0.5, 1.1)));
+            FX.setNode(dev, FX.seg(t, 0.9, 1.4));
+            FX.setEdge(e2, FX.ease.out(FX.seg(t, 1.5, 2.1)));
+            const ck = FX.ease.back(FX.seg(t, 2.0, 2.6));
+            code.scale.set(ck, ck, ck);
+            codeLbl.material.opacity = FX.seg(t, 2.3, 2.9);
+            const pk = FX.seg(t, 0.6, 2.4);
+            p1.position.set(FX.lerp(-3.4, -0.6, pk), 0.9, 0.05);
+            p1.material.opacity = pk > 0 && pk < 1 ? 1 : 0;
+            const ak = FX.ease.back(FX.seg(t, 4.1, 4.9));
+            core.scale.set(ak, ak, ak);
+            ico.rotation.set(t * 0.25, t * 0.4, 0);
+            inner.material.emissiveIntensity = 0.5 + 0.2 * Math.sin(t * 2.2);
+            coreLbl.material.opacity = FX.seg(t, 4.3, 4.9);
+            apps.forEach((a, i) => FX.setNode(a, FX.seg(t, 6.6 + i * 0.12, 7.2 + i * 0.12)));
+            appLbl.material.opacity = FX.seg(t, 7.4, 8.0);
+            gate.material.opacity = FX.ease.out(FX.seg(t, 6.9, 7.5));
+            gate.scale.setScalar(Math.max(0.001, FX.ease.back(FX.seg(t, 6.9, 7.5))));
+            FX.setEdge(e3, FX.ease.out(FX.seg(t, 7.6, 8.4)));
+            appEdges.forEach((e, i) => FX.setEdge(e, FX.ease.out(FX.seg(t, 7.2 + i * 0.1, 7.8 + i * 0.1))));
+            nlLbl.material.opacity = FX.seg(t, 10.6, 11.2);
+            for (const tk of tokens) {
+              const u = FX.seg(t, tk.t0, tk.t0 + 1.8);
+              tk.s.position.copy(tokCurve.getPoint(FX.ease.io(u)));
+              tk.s.material.opacity = t < tk.t0 || u >= 1 ? 0 : Math.min(1, u * 6) * (1 - FX.seg(u, 0.85, 1));
+            }
+            for (const o of outs) {
+              const u = (t - o.t0) / 1.2;
+              o.m.visible = u > 0 && u < 1;
+              if (!o.m.visible) continue;
+              const tgt = apps[o.a].g.position;
+              if (u < 0.5) o.m.position.set(FX.lerp(1.45, 2.25, u / 0.5), -0.75, 0);
+              else o.m.position.set(FX.lerp(2.25, tgt.x - 0.4, (u - 0.5) / 0.5), FX.lerp(-0.75, tgt.y, (u - 0.5) / 0.5), 0);
+              o.m.rotation.set(t, t * 0.7, 0);
+            }
+          },
+        };
+      }
+      const v = FX.view(document.getElementById("s15-cv"), build);
+      tl.fromTo("#s15-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      DOC.drive(tl, v, 0, 13.64);
+      tl.fromTo("#s15-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 7.0);
+      DOC.info(tl, R, "#s15-auto", 7.4, 0);
+      window.__timelines["s15"] = tl;
+    })();
+  </script>
+</template>

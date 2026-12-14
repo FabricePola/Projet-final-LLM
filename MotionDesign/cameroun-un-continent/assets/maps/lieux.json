@@ -1,0 +1,12 @@
+{
+  "_note": "Coordonnées vérifiées le 10/12/2026 (WGS84, degrés décimaux). Aucune frontière régionale n'est dessinée : seules les frontières nationales Natural Earth 1:50m sont tracées ; les régions sont nommées en texte.",
+  "lieux": [
+    { "id": "rhumsiki", "nom": "Rhumsiki", "region": "Extrême-Nord", "lat": 10.483, "lon": 13.600, "source": "Wikipédia (EN) « Rhumsiki » : 10°29′N 13°36′E" },
+    { "id": "waza", "nom": "Parc national de Waza", "court": "Waza", "region": "Extrême-Nord", "lat": 11.333, "lon": 14.733, "source": "Wikipédia (EN) « Waza National Park » : 11°20′N 14°44′E ; Key Biodiversity Areas : 11.3333, 14.7000" },
+    { "id": "foumban", "nom": "Foumban", "region": "Ouest", "lat": 5.717, "lon": 10.917, "source": "Wikipédia (EN) « Foumban » : 5°43′N 10°55′E" },
+    { "id": "ekom", "nom": "Chutes d'Ekom-Nkam", "court": "Ekom-Nkam", "region": "Littoral", "lat": 5.0626, "lon": 10.0296, "source": "AroundUs « Chutes d'Ekom » 5.06253, 10.02962 ; Plizio « Ekom Nkam Falls » 5.06269, 10.02952" },
+    { "id": "fako", "nom": "Mont Cameroun", "region": "Sud-Ouest", "lat": 4.2167, "lon": 9.1725, "source": "Wikipédia (EN) « Mount Cameroon » : 4°13′00″N 9°10′21″E" },
+    { "id": "kribi", "nom": "Kribi", "region": "Sud", "lat": 2.935, "lon": 9.910, "source": "Wikipédia (EN) « Kribi » : 02°56′06″N 09°54′36″E" },
+    { "id": "lobe", "nom": "Chutes de la Lobé", "region": "Sud", "lat": 2.88, "lon": 9.90, "source": "UNESCO, liste indicative n° 6330 (N 02°53′, E 009°53′), env. 7 km au sud de Kribi" }
+  ]
+}

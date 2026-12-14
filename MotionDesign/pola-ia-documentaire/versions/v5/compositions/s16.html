@@ -1,0 +1,94 @@
+<!-- V5 — the 2026 training, with a real exercise from the sources: the October 2026 course project (an LLM extracts
+     guarantees from insurance quotes and produces a comparative report). Anonymised: no insurer, no amounts. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #a99cff; }
+    #s16-q { position: absolute; inset: 0; }
+    #s16-q .qt { position: absolute; left: 180px; right: 180px; top: 300px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 70px; line-height: 1.25; color: #fff; }
+    #s16-q .qt em { font-style: normal; color: #c8bfff; }
+    #s16-q .by { position: absolute; left: 180px; top: 720px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 42px; color: #c8bfff; }
+    #s16-p { position: absolute; inset: 0; }
+    #s16-p .hd { position: absolute; left: 112px; top: 60px; }
+    #s16-anon { position: absolute; right: 112px; top: 830px; }
+    .s16-doc { position: absolute; left: 112px; width: 400px; height: 210px; border-radius: 20px; background: #f4f6f9; padding: 26px 30px; font-family: "Montserrat", sans-serif; color: #1d2633; }
+    .s16-doc .t { font-weight: 800; font-size: 46px; }
+    .s16-doc .f { margin-top: 10px; font-family: "Inter"; font-weight: 600; font-size: 34px; color: #6a7685; }
+    .s16-doc .pdf { position: absolute; right: 24px; bottom: 22px; padding: 4px 14px; border-radius: 8px; background: #d64545; color: #fff; font-weight: 800; font-size: 28px; }
+    #s16-llm { position: absolute; left: 640px; top: 320px; width: 520px; height: 470px; border-radius: 24px; background: rgba(139,124,246,0.16); border: 3px solid #a99cff; padding: 28px 34px; }
+    #s16-llm .k { font-family: "Montserrat"; font-weight: 800; font-size: 40px; color: #fff; }
+    #s16-llm .k small { display: block; font-family: "Inter"; font-weight: 600; font-size: 32px; color: #c8bfff; margin-top: 4px; }
+    #s16-llm ul { margin: 24px 0 0; padding: 0; list-style: none; }
+    #s16-llm li { font-family: "Inter"; font-weight: 600; font-size: 40px; color: #fff; padding: 8px 0; }
+    #s16-llm li::before { content: "✓ "; color: #7fe0a4; font-weight: 800; }
+    #s16-rep { position: absolute; left: 1280px; top: 320px; width: 528px; height: 470px; border-radius: 24px; background: rgba(63,174,106,0.16); border: 3px solid #3fae6a; padding: 28px 34px; }
+    #s16-rep .k { font-family: "Montserrat"; font-weight: 800; font-size: 44px; color: #fff; line-height: 1.15; }
+    #s16-rep table { margin-top: 18px; width: 100%; border-collapse: collapse; font-family: "Inter"; font-size: 36px; color: #fff; }
+    #s16-rep th { font-weight: 800; color: #7fe0a4; text-align: center; padding: 6px; }
+    #s16-rep th:first-child { text-align: left; }
+    #s16-rep td { padding: 6px; border-top: 2px solid rgba(255,255,255,0.16); text-align: center; font-weight: 600; }
+    #s16-rep td:first-child { text-align: left; }
+    .s16-ar { position: absolute; font-family: "Montserrat"; font-weight: 900; font-size: 64px; color: #a99cff; }
+    #s16-foot { position: absolute; left: 112px; right: 112px; top: 830px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 44px; color: #fff; }
+    #s16-foot b { color: #c8bfff; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-duration="24.3">
+    <div id="s16-x" class="fx">
+      <div class="shotwrap" id="s16a-w"><video id="s16a" class="clip" src="assets/shots/s16a.mp4" muted playsinline data-start="0" data-duration="8.6" data-playback-rate="0.85" data-track-index="1"></video></div>
+      <div id="s16-q" data-hold class="clip" data-start="8.6" data-duration="6.4" data-track-index="2">
+        <div class="v5-bg violet"></div>
+        <div class="qt">« Il ne s'agit pas de <em>remplacer</em> la programmation traditionnelle, mais d'en <em>étendre</em> les possibilités. »</div>
+        <div class="by">— Sa conviction</div>
+      </div>
+      <div id="s16-p" class="clip" data-start="15.0" data-duration="9.3" data-track-index="1">
+        <div class="v5-bg violet"></div>
+        <div class="hd"><div class="v5-kick">Projet de cours · octobre 2026</div><div class="v5-title" style="font-size:64px">Comparer des soumissions d'assurance</div></div>
+        <div id="s16-anon" class="v5-tag" style="border-color:#a99cff">Données anonymisées</div>
+        <div class="s16-doc" id="s16-da" style="top:330px"><div class="t">Soumission A</div><div class="f">assureur 1</div><div class="pdf">PDF</div></div>
+        <div class="s16-doc" id="s16-db" style="top:560px"><div class="t">Soumission B</div><div class="f">assureur 2</div><div class="pdf">PDF</div></div>
+        <div class="s16-ar" id="s16-a1" style="left:546px;top:500px">→</div>
+        <div id="s16-llm"><div class="k">Modèle de langage<small>extrait les garanties</small></div>
+          <ul><li id="s16-l1">Responsabilité civile</li><li id="s16-l2">Franchises</li><li id="s16-l3">Prime</li></ul>
+        </div>
+        <div class="s16-ar" id="s16-a2" style="left:1190px;top:500px">→</div>
+        <div id="s16-rep"><div class="k">Rapport comparatif + classement</div>
+          <table>
+            <tr><th>Garantie</th><th>A</th><th>B</th></tr>
+            <tr><td>Resp. civile</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Franchises</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Prime</td><td>✓</td><td>✓</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="s16-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.8" data-duration="7.6" data-track-index="3"></div>
+      <div id="s16-c1" class="v5-cap clip" data-start="1.0" data-duration="7.4" data-track-index="4">
+        <b>Automne 2026 · Formation en IA</b>
+        <span id="s16-c1s">Machine Learning · grands modèles de langage (LLM)</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s16-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s16a", 0, 8.6, { fadeIn: 0, scale: [1.0, 1.06] });
+      tl.fromTo("#s16-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.8);
+      tl.to("#s16-scrim", { opacity: 0, duration: 0.3 }, 8.1);
+      // voice: 0.9 « l'automne 2026 », 4.6 « intelligence artificielle », 6.05 « Machine Learning », 7.4 « grands modèles de langage »
+      DOC.show(tl, R, "#s16-c1", 1.0, { y: 14, out: 8.1 });
+      // quote (voice 8.8 → 13.5)
+      tl.fromTo("#s16-q .qt", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.65);
+      tl.fromTo("#s16-q .by", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.2);
+      // course project (voice: 15.9 « projet de cours », 17.2 « extraire », 18.3 « garanties », 19.9 « soumissions d'assurance », 21.4 « produire un rapport comparatif »)
+      tl.fromTo("#s16-p .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 15.05);
+      DOC.show(tl, R, "#s16-anon", 15.3, { y: 0 });
+      tl.fromTo(["#s16-da", "#s16-db"], { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.2 }, 15.8);
+      tl.fromTo("#s16-a1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3 }, 17.0);
+      tl.fromTo("#s16-llm", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 17.2);
+      tl.fromTo(["#s16-l1", "#s16-l2", "#s16-l3"], { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.35 }, 18.2);
+      tl.fromTo("#s16-a2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3 }, 21.2);
+      tl.fromTo("#s16-rep", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 21.4);
+      window.__timelines["s16"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,24 @@
+// Plans animés à partir des images validées. Usage : node scripts/gen-videos.mjs id [id:suffixe …]
+import { spawn } from "node:child_process";
+const HF = "C:/Users/hp/.claude/skills/hyperframes/scripts/plugin-cli.mjs";
+const LOCK = "Locked-off tripod camera: absolutely no camera movement, no zoom, no pan. One continuous shot, no cut. Same 3D animated film style, same light, same faces, same clothes from first to last frame. No new person, no new object, no text.";
+const FAB = "The boy in the light-blue t-shirt stays completely clean-shaven, face unchanged, mouth closed.";
+const S = {
+  terrasse: { s: 12, p: `Two brothers talk on a terrace at golden hour. The older brother on the right explains calmly, speaking softly with small open-hand gestures. ${FAB} He listens and keeps looking at his brother on the right, blinks, tilts his head slightly, then slowly looks down at his notebook and writes a few words, then raises his eyes to his brother again. Banana leaves move gently in the breeze. Natural, restrained acting. ${LOCK}` },
+  terrasseCU: { s: 7, p: `Close-up. ${FAB} He listens to someone off screen on the right, his eyes stay turned toward the right, he blinks, his brow tightens slightly as a question forms, he breathes, very small head movement. Leaves move softly out of focus. Natural, restrained acting. ${LOCK}` },
+  cousin: { s: 9, p: `The man with glasses types on the keyboard, looking at the monitor, his fingers press a few keys, then stop, and he glances briefly at the monitor with a small nod. ${FAB} He stays seated on his stool on the left, hands on his own knees, and watches the monitor on the right attentively, leaning forward very slightly. The monitor screen stays a plain empty dark navy blue. The monitor does not move. ${LOCK}` },
+  cousinCU2: { s: 6, p: `Close-up. ${FAB} He looks at the computer monitor on the right. For a moment he is still, then his eyebrows rise slightly, he understands, and a discreet smile slowly appears with the mouth closed. His eyes stay on the monitor. Natural, restrained acting. ${LOCK}` },
+  clienteDos: { s: 8, p: `Two people seen from behind stand side by side in a workshop and look at the laptop placed on the bench in front of them. The woman on the left keeps holding her green notebook against her chest with both arms, leans her head slightly toward the screen and nods. The man on the right stays upright, arms hanging at his sides, and looks at the laptop screen. Nobody touches the laptop, nobody touches the bench. The laptop does not move and its screen stays a plain empty light grey. Far in the background two workers work quietly. ${LOCK}` },
+  clienteFace2: { s: 8, p: `A woman and a man stand side by side behind a workbench and look at the screen of the laptop, which is turned toward them, we see only the back of its lid. The woman reads, then her face relaxes into a relieved smile, she nods gently, still holding her green notebook with both arms. The man on the right keeps his arms crossed, looks at the screen, then glances at her with a discreet smile, mouth closed. Nobody touches the laptop or the bench. The laptop does not move. ${LOCK}` },
+  village: { s: 6, p: `Wide view of a Cameroonian neighbourhood at golden hour. People walk slowly on the red earth road, light dust floats in the sun, palm leaves and the mango tree move gently in the breeze. ${LOCK}` },
+  labo: { s: 6, p: `A student types on his keyboard in a computer room and looks at his monitor; he pauses, reads the screen, and a small satisfied smile appears, mouth closed. The other students work quietly behind him. Monitors do not move and their screens do not change. His goatee and face stay identical. ${LOCK}` },
+  arrivee: { s: 6, p: `A young man arrives for his first day in a small software office. The woman in the green sweater walks toward him, and they shake hands, smiling, mouths closed. The two seated and standing colleagues wave, then go back to their screens. His face, goatee and checked shirt stay identical. ${LOCK}` },
+  vision: { s: 7, p: `A man stands in front of a glass board at sunrise. He lowers the marker, takes a small step back, looks at the whole drawing, breathes in and smiles discreetly, mouth closed. The drawings on the glass do not change. His face and goatee stay identical. ${LOCK}` },
+};
+await Promise.all(process.argv.slice(2).map((a) => new Promise((ok) => {
+  const [id, suffix = ""] = a.split(":");
+  const s = S[id];
+  const c = spawn(process.execPath, [HF, "media-use", "generate", "--type", "video", "--first-frame", `assets/shots/${id}.png`, "--seconds", String(s.s), "--prompt", s.p + (process.env.EXTRA ?? ""), "--out", `assets/clips/${id}${suffix}.mp4`]);
+  let o = ""; c.stdout.on("data", (d) => (o += d)); c.stderr.on("data", (d) => (o += d));
+  c.on("close", (code) => { console.log(a, code, /"ok": true/.test(o) ? "ok" : o.slice(0, 800)); ok(); });
+})));

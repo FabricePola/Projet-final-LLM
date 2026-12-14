@@ -1,0 +1,65 @@
+<!-- V6 — certifications with the V3 images: Fabrice studying at night, then the timeline of the four Microsoft
+     certifications over the same image (dimmed), with the other qualifications. Announced as a look back at 2022–2024.
+     Type sized for legibility; the list lands quickly and then stays still. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #8b7cf6; }
+    #s14-certs { position: absolute; inset: 0; }
+    #s14-certs img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s14-certs .dim { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(10,12,30,0.93) 0%, rgba(12,16,38,0.88) 100%); }
+    #s14-title { position: absolute; left: 112px; top: 70px; }
+    #s14-title .v5-kick { color: #a99cff; }
+    #s14-title .v5-title { font-size: 72px; }
+    #s14-axis { position: absolute; left: 162px; top: 300px; width: 4px; height: 420px; background: rgba(255,255,255,.22); transform-origin: 50% 0; }
+    .s14-e { position: absolute; left: 140px; display: flex; align-items: baseline; gap: 34px; }
+    .s14-e i { position: relative; top: 6px; width: 48px; height: 48px; border-radius: 50%; background: #0f1430; border: 6px solid #8b7cf6; flex: none; }
+    .s14-e .d { width: 290px; flex: none; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #c8bfff; }
+    .s14-e .c { width: 270px; flex: none; white-space: nowrap; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 64px; color: #fff; }
+    .s14-e .n { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 50px; color: #fff; white-space: nowrap; }
+    #s14-other { position: absolute; left: 222px; top: 770px; font-family: "Inter", sans-serif; color: rgba(255,255,255,.92); }
+    #s14-other h5 { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .14em; text-transform: uppercase; color: #a99cff; margin-bottom: 14px; }
+    #s14-other p { font-size: 40px; font-weight: 500; white-space: nowrap; line-height: 1.35; }
+    #s14-other b { font-family: "Montserrat", sans-serif; font-weight: 800; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1920" data-height="1080" data-duration="13.0">
+    <div id="s14-x" class="fx">
+      <div class="shotwrap" id="s14a-w"><video id="s14a" class="clip" src="assets/shots/s14a.mp4" muted playsinline data-start="0" data-duration="4.4" data-track-index="1"></video></div>
+      <div id="s14-certs" data-hold class="clip" data-start="4.4" data-duration="8.6" data-track-index="2">
+        <img src="assets/shots/s14a.png" alt="" />
+        <div class="dim"></div>
+        <div id="s14-title"><div class="v5-kick">Retour sur 2022 – 2024</div><div class="v5-title">Quatre certifications Microsoft</div></div>
+        <div id="s14-axis"></div>
+        <div class="s14-e" id="s14-e1" style="top:286px"><i></i><span class="d">2022</span><span class="c">AZ-900</span><span class="n">Azure Fundamentals</span></div>
+        <div class="s14-e" id="s14-e2" style="top:406px"><i></i><span class="d">2022</span><span class="c">AZ-204</span><span class="n">Azure Developer Associate</span></div>
+        <div class="s14-e" id="s14-e3" style="top:526px"><i></i><span class="d">janvier 2024</span><span class="c">AZ-104</span><span class="n">Azure Administrator Associate</span></div>
+        <div class="s14-e" id="s14-e4" style="top:646px"><i></i><span class="d">avril 2024</span><span class="c">AZ-400</span><span class="n">DevOps Engineer Expert</span></div>
+        <div id="s14-other">
+          <h5>Autres qualifications</h5>
+          <p><b>SQL Server</b> — examens 70-761 et 70-762</p>
+          <p><b>Programmation C#</b> — examen 70-483</p>
+        </div>
+      </div>
+      <div id="s14-k" class="v5-cap top clip" data-start="0.3" data-duration="3.9" data-track-index="4">
+        <b>Retour sur 2022–2024</b>
+        <span>il continue d'apprendre en parallèle de son travail</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s14-x");
+      const tl = gsap.timeline({ paused: true });
+      // voice (from 1.0): 0.3 « Revenons sur les années 2022 à 2024 », 7.2 « quatre certifications Microsoft »
+      DOC.shot(tl, R, "s14a", 0, 4.4, { fadeIn: 0, scale: [1.0, 1.06], x: [0, 1] });
+      DOC.show(tl, R, "#s14-k", 0.3, { y: 14, out: 4.0 });
+      DOC.show(tl, R, "#s14-title", 4.5);
+      tl.fromTo("#s14-axis", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 4.7);
+      [["#s14-e1", 5.0], ["#s14-e2", 5.2], ["#s14-e3", 5.4], ["#s14-e4", 5.6]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t);
+        tl.fromTo(s + " i", { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+      });
+      DOC.show(tl, R, "#s14-other", 6.2);
+      window.__timelines["s14"] = tl;
+    })();
+  </script>
+</template>

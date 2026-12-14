@@ -1,0 +1,79 @@
+<!--
+  S06 — Mont Cameroun · 50–60 s (hôte à 49.7 s, durée 10.3 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-duration="10.3">
+    <div id="s06-x" class="fx">
+      <!-- P16 · Ascension avec des randonneurs · 49.7–53.4 s -->
+      <div id="p16" class="shot clip" data-start="0" data-duration="3.7" data-track-index="1">
+        <div class="vis" id="p16-v">
+          <div class="rot" id="p16-r">
+            <div class="cam" id="p16-c">
+              <img class="bg" src="assets/images/plates/19-mont-cameroun-ascension.jpg" alt="Ascension avec des randonneurs" />
+              <canvas class="atmo" id="p16-b" width="2" height="2"></canvas>
+            </div>
+            <canvas class="atmo" id="p16-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P17 · Travelling ascendant vers le sommet · 53.2–56.4 s -->
+      <div id="p17" class="shot clip" data-start="3.5" data-duration="3.2" data-track-index="2">
+        <div class="vis" id="p17-v">
+          <div class="rot" id="p17-r">
+            <div class="cam" id="p17-c">
+              <img class="bg" src="assets/images/plates/19-mont-cameroun-ascension.jpg" alt="Travelling ascendant vers le sommet" />
+              <canvas class="atmo" id="p17-b" width="2" height="2"></canvas>
+            </div>
+            <canvas class="atmo" id="p17-f" width="2" height="2"></canvas>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P18 · Au-dessus des nuages · 56.2–59 s -->
+      <div id="p18" class="shot clip" data-start="6.5" data-duration="2.8" data-track-index="1">
+        <div class="vis" id="p18-v">
+          <div class="rot" id="p18-r">
+            <div class="cam" id="p18-c">
+              <img class="bg" src="assets/images/layers/20-mont-cameroun-nuages-bg.jpg" alt="Au-dessus des nuages" />
+              <canvas class="atmo" id="p18-b" width="2" height="2"></canvas>
+            <div class="par" id="p18-p" data-box="0,110,1516,2050" data-anchor="758,2159"><img class="fg" src="assets/images/layers/20-mont-cameroun-nuages-fg.png" alt="" style="left:0px;top:55px;width:758px;height:1025px" /></div>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <div id="s06-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.7" data-duration="4.8" data-track-index="3"></div>
+      <div id="s06-t" class="info clip" data-start="1" data-duration="4.05" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Mont Cameroun</div>
+        <div class="info-line reveal"><span class="dot"></span>Région du Sud-Ouest</div>
+      </div>
+      <!-- carte animée : fako → kribi · 58.75–60 s -->
+      <div id="s06-m" class="carte clip" data-start="9.05" data-duration="1.25" data-track-index="5" data-layout-allow-overflow>
+        <div class="in" id="s06-m-i">
+          <div class="tilt"><canvas id="s06-m-cv" width="2" height="2"></canvas></div>
+          <div class="halo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s06-x");
+      const tl = gsap.timeline({ paused: true });
+      CINE.shot(tl, "p16", 0, 3.7, {"cam":[[0,1.26,0.44,0.62],[1,1.12,0.5,0.55]],"ease":"sine","iris":0.3,"atmo":[{"type":"clouds","y0":0.42,"y1":0.66,"n":7,"a":0.26,"v":0.012,"color":[248,244,240]},{"type":"dust","layer":"front","n":36,"a":0.28,"color":[255,230,190]}]});
+      CINE.shot(tl, "p17", 3.5, 3.2, {"cam":[[0,1.7,0.56,0.78],[1,1.62,0.8,0.2]],"ease":"inout","fadeIn":0.35,"atmo":[{"type":"clouds","y0":0.3,"y1":0.5,"n":6,"a":0.22,"v":0.016,"color":[248,244,240]},{"type":"mist","layer":"front","y0":0.2,"y1":0.9,"n":4,"a":0.12,"v":0.03,"color":[250,248,245]}]});
+      CINE.shot(tl, "p18", 6.5, 2.8, {"cam":[[0,1.24,0.42,0.48,-1.6],[1,1.1,0.52,0.5,1.4]],"ease":"sine","fadeIn":0.35,"par":0.22,"parZ":0.24,"orbit":true,"atmo":[{"type":"clouds","y0":0.42,"y1":0.78,"n":9,"a":0.32,"v":0.014,"color":[255,246,236]},{"type":"rays","x":0.96,"y":0.33,"r":0.22,"a":0.42,"color":[255,196,120],"n":10,"spread":6.28}]});
+      tl.fromTo("#s06-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.7);
+      tl.to("#s06-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.4);
+      DOC.info(tl, R, "#s06-t", 1, 3.3);
+      CINE.carte(tl, "s06-m", 9.05, 1.25, {"from":"fako","to":"kribi","visited":["rhumsiki","waza","foumban","ekom"],"label":"Kribi","region":"Sud"});
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

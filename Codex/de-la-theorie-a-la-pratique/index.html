@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>De la théorie à la pratique</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    body { margin: 0; color: #f6f0e2; background: #141a17; font-family: Georgia, serif; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .sequence { position: absolute; inset: 0; display: grid; align-items: center; padding: 180px 200px; box-sizing: border-box; background: radial-gradient(ellipse at 85% 20%, #50412b, #141a17 64%); }
+    .time { color: #e9c789; font: 28px Arial, sans-serif; }
+    h1 { font-size: 80px; font-weight: 400; }
+    .shot { max-width: 1120px; font-size: 41px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <main id="root" data-composition-id="main" data-start="0" data-duration="190" data-width="1920" data-height="1080" data-fps="30">
+    <section id="sequence-1" class="clip sequence" data-start="0" data-duration="15" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 0:00–0:15</p>
+        <h1>Octobre 2015 — Yaoundé, Cameroun — Expert3Dev SARL</h1>
+        <p class="shot">Aube sur les collines, taxis et rues en activité. Travelling à pied, gros plan du protagoniste, puis entrée des bureaux.</p>
+      </div>
+    </section>
+    <section id="sequence-2" class="clip sequence" data-start="15" data-duration="15" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 0:15–0:30</p>
+        <h1>L’arrivée au bureau</h1>
+        <p class="shot">Travelling dans le bureau partagé. Salutations, installation au poste, ouverture des outils de développement.</p>
+      </div>
+    </section>
+    <section id="sequence-3" class="clip sequence" data-start="30" data-duration="15" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 0:30–0:45</p>
+        <h1>Développement et intégration</h1>
+        <p class="shot">Raccords entre mains, écrans et regards. Code .NET, bases relationnelles, configuration, tests et travail d’équipe.</p>
+      </div>
+    </section>
+    <section id="sequence-4" class="clip sequence" data-start="45" data-duration="20" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 0:45–1:05</p>
+        <h1>Comprendre les clients</h1>
+        <p class="shot">Visite en entreprise. Observation, examen de documents, prise de notes et démonstration sur écran.</p>
+      </div>
+    </section>
+    <section id="sequence-5" class="clip sequence" data-start="65" data-duration="20" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 1:05–1:25</p>
+        <h1>MATRIIX — Progiciel de gestion intégré</h1>
+        <p class="shot">Développement et tests en équipe. Raccords entre formulaires, stocks et usages en entreprise.</p>
+      </div>
+    </section>
+    <section id="sequence-6" class="clip sequence" data-start="85" data-duration="15" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 1:25–1:40</p>
+        <h1>Du stock à la fabrication</h1>
+        <p class="shot">Alterner atelier, entrées et sorties de marchandises, code de gestion des stocks et calcul des coûts.</p>
+      </div>
+    </section>
+    <section id="sequence-7" class="clip sequence" data-start="100" data-duration="20" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 1:40–2:00</p>
+        <h1>Autonomie — Visibilité — Prise de décision</h1>
+        <p class="shot">Du développement des rapports à leur création par l’utilisateur. Mouvement circulaire discret autour des indicateurs.</p>
+      </div>
+    </section>
+    <section id="sequence-8" class="clip sequence" data-start="120" data-duration="10" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 2:00–2:10</p>
+        <h1>La question des deux frères</h1>
+        <p class="shot">Fondu et palette légèrement désaturée. Échange silencieux entre les frères. Le protagoniste a environ dix-huit ans.</p>
+      </div>
+    </section>
+    <section id="sequence-9" class="clip sequence" data-start="130" data-duration="15" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 2:10–2:25</p>
+        <h1>De la théorie à la pratique</h1>
+        <p class="shot">Raccords entre code, marchandises, fabrication, rapports et décisions.</p>
+      </div>
+    </section>
+    <section id="sequence-10" class="clip sequence" data-start="145" data-duration="30" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 2:25–2:55</p>
+        <h1>Trois ans et demi d’apprentissage</h1>
+        <p class="shot">De 2015 au début de 2019, alterner développement, optimisation, travail d’équipe, visites et assistance.</p>
+      </div>
+    </section>
+    <section id="sequence-11" class="clip sequence" data-start="175" data-duration="15" data-track-index="0">
+      <div class="panel">
+        <p class="time">Découpage de production · 2:55–3:10</p>
+        <h1>2019 — Interface SA — Douala, Cameroun</h1>
+        <p class="shot">Dernier recul dans le bureau. Transition de Yaoundé à Douala, regard vers l’avenir et fondu au noir.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    document.querySelectorAll(".sequence").forEach((section) => {
+      const start = Number(section.dataset.start);
+      const duration = Number(section.dataset.duration);
+      const panel = section.querySelector(".panel");
+      timeline.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, immediateRender: false }, start);
+      timeline.to(panel, { opacity: 0, duration: 0.6 }, start + duration - 0.6);
+    });
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = timeline;
+  </script>
+</body>
+</html>

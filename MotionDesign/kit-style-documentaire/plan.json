@@ -1,0 +1,104 @@
+{
+  "title": "Démonstration du kit — documentaire biographique",
+  "fps": 24,
+  "rhythm": {
+    "_": "secondes. La voix est l'horloge : durée d'une scène = attaque + voix + respiration.",
+    "leadFirst": 2.4,
+    "leadAct": 1.0,
+    "lead": 0.5,
+    "pause": 0.6,
+    "tail": 0.6,
+    "xfade": 0.5,
+    "endBlack": 0.6
+  },
+  "mix": {
+    "voice": 1.0,
+    "music": 0.16
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "actStart": true,
+      "act": "I",
+      "actTitle": "Les origines",
+      "title": "Modèle « plans générés »",
+      "detail": "2 plans + titre d'acte + bloc d'information",
+      "dur": 12.0
+    },
+    {
+      "id": "s02",
+      "actStart": true,
+      "act": "II",
+      "actTitle": "L'international",
+      "title": "Modèle « globe »",
+      "detail": "Globe 3D, arc entre deux villes, puis plan d'arrivée",
+      "dur": 12.0
+    },
+    {
+      "id": "s03",
+      "act": "II",
+      "actTitle": "L'international",
+      "title": "Modèle « réseau 3D »",
+      "detail": "Matière lumineuse sur fond photo assombri",
+      "dur": 11.0
+    },
+    {
+      "id": "s04",
+      "act": "II",
+      "actTitle": "L'international",
+      "title": "Modèle « chiffre clé »",
+      "detail": "Anneau + compteur, puis avant / après",
+      "dur": 10.0
+    },
+    {
+      "id": "s05",
+      "actStart": true,
+      "act": "III",
+      "actTitle": "La révélation",
+      "title": "Modèle « révélation »",
+      "detail": "Montage rétrospectif, particules → logo + nom, signature, noir",
+      "dur": 24.0
+    }
+  ],
+  "music": [
+    {
+      "src": "assets/music/exemple-musique.mp3",
+      "start": 0,
+      "dur": 57.6,
+      "mediaStart": 0,
+      "fadeIn": 2.0,
+      "fadeOut": 1.6
+    },
+    {
+      "src": "assets/music/exemple-musique.mp3",
+      "start": 59.2,
+      "dur": 10.4,
+      "mediaStart": 40,
+      "fadeIn": 0.5,
+      "fadeOut": 3.5
+    }
+  ],
+  "sfx": [
+    {
+      "src": "assets/sfx/whoosh-cinematic.mp3",
+      "at": 11.2,
+      "volume": 0.45
+    },
+    {
+      "src": "assets/sfx/pop.mp3",
+      "at": 35.5,
+      "volume": 0.5
+    },
+    {
+      "src": "assets/sfx/riser.mp3",
+      "at": 55.8,
+      "dur": 3.5,
+      "volume": 0.5
+    },
+    {
+      "src": "assets/sfx/impact-bass-1.mp3",
+      "at": 59.2,
+      "volume": 0.6
+    }
+  ]
+}

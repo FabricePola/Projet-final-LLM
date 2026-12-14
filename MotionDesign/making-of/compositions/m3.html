@@ -1,0 +1,125 @@
+<!--
+  m3 — Construction du récit · référence 3 · hôte à 15,0417 s (locaux = global − 15,0417), visible de 1,125 s
+  (V5 : coupe depuis m2 à 16,1667 s, sur « Je soumets mon CV ») à 10,29 s local (coupe vers m4 à 25,3333 s).
+  V5 : le début du plan, où le personnage pose la main sur l'ancien clavier (0,24 → 1,0 s), n'est plus à l'image ; on
+  entre quand il est face caméra, la main ouverte vers la carte du CV. Table sans clavier, souris ni casque (m3-v5.mp4).
+  V4 : bureau sans moniteurs (assets/presenter/m3-clean.mp4 = m3.mp4 dont scripts/remove-screens.py a retiré les deux
+  écrans, lèvres synchronisées sur v3, généré depuis pA). Les cartes flottent à droite, devant le mur de lattes.
+  V3 : un seul élément en avant à la fois, à droite du personnage, en grand : le CV (« Je soumets mon CV »), puis la
+  question (« Au fil des questions et des réponses »), puis les quatre livrables, chacun mis en avant quand la voix le
+  nomme. Tenue après « prompt maître » raccourcie (coupe 1,55 s après le mot).
+  CV réel (Codex/CV_Fabrice_Tachago_Pola_Ameliore.docx), coordonnées masquées.
+  Voix v3 (15,8417 s global) : « CV » 1,74 · « ChatGPT » 2,16 · « questions » 3,70 · « récit » 5,79 ·
+  « scénario » 6,47 · « références » 7,46 · « prompt maître » 8,74 · fin de parole 9,44 (locaux).
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #e8a951; }
+    #m3-cam { transform-origin: 0 0; }
+
+    /* V3 : une colonne d'information à droite du personnage (x 1030 → 1870) */
+    #m3-cv { position: absolute; left: 1030px; top: 200px; width: 840px; height: 640px; border-radius: 20px; background: rgba(10,16,28,.94); border: 1.5px solid rgba(255,255,255,.12); box-shadow: 0 26px 64px rgba(0,0,0,.55); overflow: hidden; transform-origin: 100% 0; }
+    #m3-cv .hd { height: 70px; display: flex; align-items: center; gap: 16px; padding: 0 26px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 26px; color: rgba(255,255,255,.9); }
+    #m3-cv .hd i { display: block; width: 30px; height: 38px; border-radius: 5px; background: #2b6fd6; }
+    #m3-cv .pg { position: absolute; left: 26px; right: 26px; top: 70px; bottom: 26px; border-radius: 12px; background: #fbfaf7; padding: 34px 38px; color: #182033; }
+    #m3-cv .nm { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 50px; letter-spacing: 0.02em; color: #12233f; }
+    #m3-cv .ti { font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.25; margin-top: 12px; color: #2b4a7a; }
+    #m3-cv .ct { font-family: "Inter", sans-serif; font-size: 28px; margin-top: 18px; color: #3a4558; display: flex; gap: 16px; align-items: center; }
+    #m3-cv .ct .redact { background: #3a4558; opacity: .85; height: 26px; border-radius: 6px; }
+    #m3-cv .h { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; margin-top: 30px; color: #b07a22; border-bottom: 3px solid #e8a951; padding-bottom: 8px; }
+    #m3-cv .p { font-family: "Inter", sans-serif; font-size: 30px; line-height: 1.4; margin-top: 16px; color: #273248; }
+    #m3-q { left: 1030px; top: 300px; width: 840px; padding: 32px 36px; }
+    #m3-q .card-k { font-size: 26px; }
+    #m3-q .card-t { font-size: 46px; line-height: 1.22; margin-top: 16px; }
+    #m3-q .card-src { font-size: 24px; margin-top: 20px; }
+    #m3-list { position: absolute; left: 1030px; top: 150px; width: 840px; }
+    .m3-row { position: relative; width: 840px; margin-bottom: 18px; padding: 22px 30px; border-radius: 20px; background: rgba(10,16,28,.94); border: 1.5px solid rgba(255,255,255,.12); box-shadow: 0 22px 56px rgba(0,0,0,.5); }
+    .m3-row .k { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 0.2em; text-transform: uppercase; color: #e8a951; }
+    .m3-row .t { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.15; margin-top: 8px; color: #fff; }
+    .m3-row .s { font-family: "Inter", sans-serif; font-size: 26px; margin-top: 6px; color: rgba(255,255,255,.78); }
+    .m3-row .bar { position: absolute; left: 0; top: 18px; bottom: 18px; width: 6px; border-radius: 3px; background: #e8a951; transform-origin: 50% 0; }
+    .m3-th { display: flex; gap: 14px; margin-top: 12px; }
+    .m3-th img { width: 196px; height: 110px; object-fit: cover; border-radius: 10px; display: block; }
+  </style>
+  <div id="root" data-layout-allow-overlap data-composition-id="m3" data-width="1920" data-height="1080" data-duration="10.5">
+    <div id="m3-x" class="fx">
+      <div id="m3-cam" class="cam">
+        <video id="m3-v" class="clip plate" src="assets/presenter/m3-v5.mp4" muted playsinline data-start="0" data-duration="10.5" data-track-index="1"></video>
+      </div>
+      <div class="scrim-tl clip" id="m3-scrim" data-start="0" data-duration="10.5" data-track-index="2"></div>
+
+      <div class="chip clip" id="m3-gpt" style="left:1030px; top:60px; --brand:#10a37f" data-start="0" data-duration="10.5" data-track-index="3">
+        <div class="chip-in"><div class="chip-logo" style="background:#10a37f"><img src="assets/brand/openai.svg" alt="" style="width:40px;height:40px" /></div><div class="chip-name">ChatGPT</div></div>
+      </div>
+
+      <!-- 1. « Je soumets mon CV à ChatGPT » : le CV en grand (coordonnées masquées) -->
+      <div id="m3-cv" class="clip" data-start="0" data-duration="10.5" data-track-index="4">
+        <div class="hd"><i></i>CV_Fabrice_Tachago_Pola_Ameliore.docx</div>
+        <div class="pg">
+          <div class="nm">FABRICE TACHAGO POLA</div>
+          <div class="ti">Développeur .NET Senior – Architecture, Cloud Azure &amp; Modernisation d'applications</div>
+          <div class="ct">Québec, QC <span class="redact" style="width:170px"></span><span class="redact" style="width:240px"></span></div>
+          <div class="h">PROFIL PROFESSIONNEL</div>
+          <div class="p">Développeur .NET senior comptant près de 11 ans d'expérience en analyse, conception, développement et modernisation de solutions d'entreprise…</div>
+        </div>
+      </div>
+
+      <!-- 2. « Au fil des questions et des réponses » -->
+      <div class="card clip" id="m3-q" data-start="0" data-duration="10.5" data-track-index="5">
+        <div class="card-k">Questions · réponses avec ChatGPT</div>
+        <div class="card-t">« Peut-on réellement créer quelque chose de palpable dans ce métier ? »</div>
+        <div class="card-src">Question du récit · prompt_maitre.md, scène 02</div>
+      </div>
+
+      <!-- 3. « le récit, le scénario, les références visuelles et le prompt maître » -->
+      <div id="m3-list" class="clip" data-start="0" data-duration="10.5" data-track-index="6">
+        <div class="m3-row" id="m3-r1"><div class="bar"></div><div class="k">Récit</div><div class="t">Créer l'intangible, transformer le réel</div></div>
+        <div class="m3-row" id="m3-r2"><div class="bar"></div><div class="k">Scénario</div><div class="t">9 actes · 18 scènes</div></div>
+        <div class="m3-row" id="m3-r3"><div class="bar"></div><div class="k">Références visuelles</div><div class="m3-th"><img src="assets/src/refs/r1.jpg" alt="" /><img src="assets/src/refs/r3.jpg" alt="" /><img src="assets/src/refs/r5.jpg" alt="" /></div></div>
+        <div class="m3-row" id="m3-r4"><div class="bar"></div><div class="k">Prompt maître</div><div class="t">prompt_maitre.md</div><div class="s">MASTER VIDEO GENERATION PROMPT · 580 lignes</div></div>
+      </div>
+
+      <div class="act clip" id="m3-act" data-start="0" data-duration="10.5" data-track-index="9">
+        <div class="act-num">Étape 2</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Le récit</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("m3-x");
+      const $ = (s) => R.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      // V5 : invisible avant la coupe depuis m2 (1,125 s local = 16,1667 s, image 388) : image 28 du plan, regard caméra et
+      // main déjà ouverte vers la carte ; cadre plus serré que m2 pour que la coupe se lise comme un changement de plan
+      tl.set("#m3-x", { opacity: 0 }, 0);
+      tl.set("#m3-x", { opacity: 1 }, 1.12);
+      const at = (px, py, k) => ({ x: 960 - k * px, y: 540 - k * py, scale: k });
+      tl.fromTo("#m3-cam", at(905, 480, 1.18), { ...at(900, 478, 1.23), duration: 10.5, ease: "sine.inOut" }, 0);
+      DOC.act(tl, R, "#m3-act", 1.25, 3.0);
+
+      // 1. « Je soumets mon CV (1,74) à ChatGPT (2,16) »
+      tl.fromTo("#m3-cv", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 1.45);
+      MO.chip(tl, $("#m3-gpt"), 2.0, { out: 5.45 });
+      tl.to("#m3-cv", { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 3.25);
+      // 2. « Au fil des questions (3,70) et des réponses »
+      tl.fromTo("#m3-q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.4);
+      tl.to("#m3-q", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 5.45);
+      // 3. les quatre livrables, chacun mis en avant quand il est nommé, les précédents s'effacent à moitié
+      const rows = ["#m3-r1", "#m3-r2", "#m3-r3", "#m3-r4"], when = [5.65, 6.35, 7.3, 8.6];
+      rows.forEach((r, k) => {
+        tl.fromTo(r, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, when[k]);
+        tl.fromTo(r + " .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out" }, when[k] + 0.1);
+        if (k > 0) {
+          tl.to(rows[k - 1], { opacity: 0.5, duration: 0.3, ease: "sine.inOut" }, when[k]);
+          tl.to(rows[k - 1] + " .bar", { scaleY: 0, duration: 0.3, ease: "sine.inOut" }, when[k]);
+        }
+      });
+      // l'étape est comprise : les quatre livrables ensemble avant la coupe (10,29 s)
+      tl.to(rows.slice(0, 3), { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 9.45);
+      window.__timelines["m3"] = tl;
+    })();
+  </script>
+</template>

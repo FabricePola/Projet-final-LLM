@@ -1,0 +1,108 @@
+<!--
+  MODÈLE 5 — « RÉVÉLATION » (la fin du film : une seule fois)
+  1. Montage rétrospectif : 4 à 10 plans du film, 1,2 s chacun (fondus 0,3 s), poussée 1,00 → 1,05.
+  2. Plan de clôture du personnage, face à l'horizon (poussée lente 1,00 → 1,10).
+  3. Fond marine profond, des milliers de particules (bleu #7FB2FF → couleurs du logo) convergent
+     EXACTEMENT sur le logo et le nom : elles lisent le HTML lui-même (position, police, espacement).
+  4. Le logo et le nom nets apparaissent pendant que les particules s'éteignent ; filet or, slogan en
+     deux temps, domaines ; signature tenue ≥ 5 s ; fondu au noir.
+  À adapter : le logo (#s05-logo src), le nom (#s05-brand, le 2e mot dans <span> prend l'or), le slogan,
+  les domaines, les plans du montage. Changer la taille/position du nom dans le CSS suffit : les
+  particules suivent. Si la police change, changer aussi FONT ci-dessous.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #e9c46a; }
+    #s05-navy { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, #0c2350 0%, #06122b 55%, #030916 100%); }
+    #s05-logo { position: absolute; left: 800px; top: 150px; width: 320px; height: 320px; border-radius: 72px; background: #ffffff; box-shadow: 0 18px 48px rgba(0,0,0,.35), 0 0 90px rgba(127,178,255,.22); }
+    #s05-brand { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 170px; letter-spacing: 0.08em; color: #ffffff; line-height: 1; }
+    #s05-brand span { color: #e9c46a; }
+    #s05-rule { position: absolute; left: 860px; width: 200px; top: 708px; height: 3px; background: #e9c46a; transform-origin: 50% 50%; }
+    #s05-tag { position: absolute; left: 0; right: 0; top: 738px; display: flex; justify-content: center; gap: 34px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 52px; color: #ffffff; }
+    #s05-dom { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-family: "Inter", sans-serif; font-size: 32px; letter-spacing: 0.06em; color: #9fc2ff; }
+    #s05-black { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080" data-duration="25.1">
+    <div id="s05-x" class="fx">
+      <div class="shotwrap" id="s05m1-w"><video id="s05m1" class="clip" src="assets/exemple/plan-bureau.mp4" data-media-start="2" muted playsinline data-start="0" data-duration="1.5" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s05m2-w"><video id="s05m2" class="clip" src="assets/exemple/plan-paysage.mp4" data-media-start="2" muted playsinline data-start="1.2" data-duration="1.5" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s05m3-w"><video id="s05m3" class="clip" src="assets/exemple/plan-portrait.mp4" data-media-start="1" muted playsinline data-start="2.4" data-duration="1.5" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s05m4-w"><video id="s05m4" class="clip" src="assets/exemple/plan-bureau.mp4" data-media-start="4.5" muted playsinline data-start="3.6" data-duration="1.5" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s05h-w"><video id="s05h" class="clip" src="assets/exemple/plan-portrait.mp4" muted playsinline data-start="4.8" data-duration="5.4" data-playback-rate="0.9" data-track-index="1"></video></div>
+
+      <div id="s05-navy" class="clip" data-start="9.6" data-duration="15.5" data-track-index="3"></div>
+      <canvas id="s05-cv" class="clip fx" width="1920" height="1080" data-start="8.4" data-duration="16.7" data-track-index="4"></canvas>
+      <img id="s05-logo" class="clip" src="assets/exemple/logo-exemple.png" alt="Logo" data-start="14.8" data-duration="10.3" data-track-index="5" />
+      <div id="s05-brand" class="clip" data-start="15.0" data-duration="10.1" data-track-index="5">POLA <span>IA</span></div>
+      <div id="s05-rule" class="clip" data-start="17.0" data-duration="8.1" data-track-index="5"></div>
+      <div id="s05-tag" class="clip" data-start="17.4" data-duration="7.7" data-track-index="6">
+        <span id="s05-t1">Créer l'intangible.</span><span id="s05-t2">Transformer le réel.</span>
+      </div>
+      <div id="s05-dom" class="clip" data-start="20.0" data-duration="5.1" data-track-index="7">Génie logiciel · Intelligence artificielle · Automatisation</div>
+      <div id="s05-black" class="clip" data-start="23.0" data-duration="2.1" data-track-index="8"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s05-x");
+      const tl = gsap.timeline({ paused: true });
+      // 1-2. montage rétrospectif puis plan de clôture
+      for (let i = 1; i <= 4; i++) DOC.shot(tl, R, "s05m" + i, (i - 1) * 1.2, 1.5, { fadeIn: i === 1 ? 0.5 : 0.3, scale: [1.0, 1.05] });
+      DOC.shot(tl, R, "s05h", 4.8, 5.4, { fadeIn: 0.3, scale: [1.0, 1.1] });
+
+      // 3. particules → logo + nom, lus dans le HTML (temps du canvas : 0 = 8,4 s de la scène)
+      const CV0 = 8.4;
+      const logoEl = document.getElementById("s05-logo");
+      const brandEl = document.getElementById("s05-brand");
+      const LOGO = logoEl.getAttribute("src");
+      const FONT = "800 170px Montserrat"; // = font-weight, font-size, font-family de #s05-brand
+      FX.preload(LOGO);
+      if (document.fonts) {
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["font:s05"] = document.fonts.load(FONT).catch(() => {});
+      }
+      const pv = FX.view(document.getElementById("s05-cv"), () => {
+        if (!FX.ready(LOGO) || (document.fonts && !document.fonts.check(FONT))) return null;
+        const lc = getComputedStyle(logoEl), bc = getComputedStyle(brandEl);
+        const L = { x: parseFloat(lc.left), y: parseFloat(lc.top), w: parseFloat(lc.width), h: parseFloat(lc.height) };
+        const word1 = brandEl.firstChild.textContent, word2 = brandEl.querySelector("span").textContent;
+        const gold = getComputedStyle(brandEl.querySelector("span")).color;
+        return FX.particleLayout({
+          step: 4, size: 0.045, extra: 3200, t0: 2.4, t1: 6.6, zEnd: 9, zStart: 9.8, fade: [7.4, 9.0],
+          colorA: "#7fb2ff", colorB: "#e9c46a",
+          paint(g) {
+            g.drawImage(FX.preload(LOGO).im, L.x, L.y, L.w, L.h);
+            g.font = FONT;
+            g.letterSpacing = bc.letterSpacing;
+            g.textBaseline = "alphabetic";
+            g.textAlign = "left";
+            // ligne de base CSS : haut de la boîte + demi-interligne + ascendante de la police
+            const m = g.measureText(word1 + word2);
+            const base = parseFloat(bc.top) + (parseFloat(bc.lineHeight) - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+            const x0 = 960 - m.width / 2;
+            g.fillStyle = bc.color;
+            g.fillText(word1, x0, base);
+            g.fillStyle = gold;
+            g.fillText(word2, x0 + g.measureText(word1).width, base);
+          },
+          // logo : seulement sa marque colorée (pas la tuile blanche) ; nom : tous les pixels des lettres
+          keep: (r, gg, b, a, x, y) => a > 128 && (y > L.y + L.h || Math.min(r, gg, b) < 215),
+        });
+      });
+      tl.fromTo("#s05-cv", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "none" }, CV0);
+      DOC.drive(tl, pv, CV0, 16.7);
+      tl.fromTo("#s05-navy", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "sine.inOut" }, 9.6);
+      // 4. logo et nom nets pendant que les particules se posent puis s'éteignent
+      tl.fromTo("#s05-logo", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }, 14.8);
+      tl.fromTo("#s05-brand", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }, 15.0);
+      tl.to("#s05-cv", { opacity: 0, duration: 1.6, ease: "sine.inOut" }, 15.6);
+      tl.fromTo("#s05-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 17.0);
+      tl.fromTo("#s05-t1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 17.5);
+      tl.fromTo("#s05-t2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 19.0);
+      tl.fromTo("#s05-dom", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "sine.out" }, 20.0);
+      tl.fromTo("#s05-black", { opacity: 0 }, { opacity: 1, duration: 2.1, ease: "sine.inOut" }, 23.0);
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

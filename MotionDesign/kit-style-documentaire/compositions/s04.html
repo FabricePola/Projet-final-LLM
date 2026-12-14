@@ -1,0 +1,76 @@
+<!--
+  MODÈLE 4 — « CHIFFRE CLÉ » (un résultat mesurable, posé quand la voix le dit)
+  Partie A : anneau qui se remplit + compteur 0 → 90 % (Montserrat 900, 220 px) + libellé accent.
+  Partie B : comparaison avant / après en rails horizontaux, compteurs, puis la phrase-chiffre en grand.
+  Fond : image fixe du monde du personnage, assombrie à 88 % (jamais un vide noir).
+  À adapter : valeurs, libellés, couleurs des rails, image de fond, temps.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070e1b; --accent: #4c8df6; }
+    .s04-bg { position: absolute; inset: 0; }
+    .s04-bg img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .s04-bg .dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 45%, rgba(10,22,42,0.84) 0%, rgba(6,12,24,0.92) 70%); }
+    #s04-ring { position: absolute; left: 250px; top: 210px; }
+    #s04-covtxt { position: absolute; left: 1010px; top: 350px; }
+    #s04-covtxt .stat-num { font-size: 220px; }
+    #s04-covtxt .stat-label { font-size: 44px; color: #8fb8ff; }
+    #s04-covtxt .sub { font-family: "Inter", sans-serif; font-size: 30px; color: rgba(255,255,255,.75); margin-top: 18px; }
+    #s04-head { position: absolute; left: 160px; top: 150px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: #8fb8ff; }
+    .s04-trk { position: absolute; left: 160px; width: 1600px; display: flex; align-items: center; gap: 30px; }
+    .s04-trk .lb { width: 170px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #fff; }
+    .s04-trk .rail { flex: 1; height: 44px; background: rgba(255,255,255,0.08); border-radius: 22px; overflow: hidden; }
+    .s04-trk .fill { height: 100%; border-radius: 22px; transform-origin: 0 50%; }
+    .s04-trk .tm { width: 200px; text-align: right; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 56px; color: #fff; }
+    #s04-big { position: absolute; left: 160px; top: 560px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 110px; color: #fff; letter-spacing: -0.02em; }
+    #s04-big span { color: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080" data-duration="10.5">
+    <div id="s04-x" class="fx">
+      <div id="s04-a" class="s04-bg clip" data-start="0" data-duration="5.4" data-track-index="1">
+        <img src="assets/exemple/still-reunion.png" alt="" />
+        <div class="dim"></div>
+        <svg id="s04-ring" width="660" height="660" viewBox="0 0 660 660">
+          <circle cx="330" cy="330" r="270" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="46" />
+          <circle id="s04-arc" cx="330" cy="330" r="270" fill="none" stroke="#4c8df6" stroke-width="46" stroke-linecap="round" pathLength="100" stroke-dasharray="90 120" stroke-dashoffset="100" transform="rotate(-90 330 330)" />
+        </svg>
+        <div id="s04-covtxt" class="stat">
+          <div class="stat-num"><span id="s04-num">0</span> %</div>
+          <div class="stat-label">Couverture de tests</div>
+          <div class="sub">des modules qu'il développe</div>
+        </div>
+      </div>
+      <div id="s04-b" class="s04-bg clip" data-start="5.0" data-duration="5.5" data-track-index="2">
+        <img src="assets/exemple/still-reunion.png" alt="" />
+        <div class="dim"></div>
+        <div id="s04-head">Temps d'exécution d'une opération</div>
+        <div class="s04-trk" id="s04-t1" style="top:250px"><div class="lb">Avant</div><div class="rail"><div class="fill" id="s04-f1" style="width:100%;background:#9aa6b6"></div></div><div class="tm"><span id="s04-n1">0,0</span> s</div></div>
+        <div class="s04-trk" id="s04-t2" style="top:360px"><div class="lb">Après</div><div class="rail"><div class="fill" id="s04-f2" style="width:20%;background:#4c8df6"></div></div><div class="tm"><span id="s04-n2">0,0</span> s</div></div>
+        <div id="s04-big">10 secondes <span>→</span> 2 secondes</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s04-x");
+      const tl = gsap.timeline({ paused: true });
+      const dec = (v) => v.toFixed(1).replace(".", ","); // virgule décimale française
+      // A — anneau + compteur
+      tl.fromTo("#s04-a", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      tl.fromTo("#s04-arc", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, 1.0);
+      DOC.count(tl, R, "#s04-num", 0, 90, 1.0, 1.0);
+      DOC.show(tl, R, "#s04-covtxt .stat-label", 1.2, { y: 12 });
+      DOC.show(tl, R, "#s04-covtxt .sub", 1.4, { y: 12 });
+      // B — avant / après (fondu enchaîné 0,4 s)
+      tl.fromTo("#s04-b", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 5.0);
+      DOC.show(tl, R, "#s04-head", 5.2, { y: 12 });
+      tl.fromTo("#s04-f1", { scaleX: 0 }, { scaleX: 1, duration: 2.0, ease: "power2.out" }, 5.5);
+      DOC.count(tl, R, "#s04-n1", 0, 10, 5.5, 2.0, dec);
+      tl.fromTo("#s04-f2", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 7.0);
+      DOC.count(tl, R, "#s04-n2", 0, 2, 7.0, 0.6, dec);
+      DOC.show(tl, R, "#s04-big", 7.8);
+      tl.to(["#s04-head", ".s04-trk", "#s04-big"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 9.5); // avant le fondu suivant
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

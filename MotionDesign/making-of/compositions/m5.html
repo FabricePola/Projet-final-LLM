@@ -1,0 +1,148 @@
+<!--
+  m5 — Production du premier documentaire · référence 5 · V3 : hôte à 29,4167 s (locaux = global − 29,4167), visible de
+  0,4583 s (coupe depuis m4 à 29,875 s) à 14,4583 s local (coupe vers m6a à 43,875 s).
+  Le personnage explique face caméra et montre les cartes, bureau sans moniteurs (assets/presenter/m5-clean.mp4, lèvres synchronisées sur v5).
+  V3, composition simplifiée, à droite du personnage, en grand :
+  1. Claude Desktop → Claude Code : le premier message réel de la session de production (echange_claude_production.md,
+     ligne 9) réduit à ses deux pièces jointes, qui apparaissent quand la voix les nomme : prompt maître, dossier References/.
+  2. HyperFrames Pro : quatre tuiles (sorties réelles du projet pola-ia-documentaire) qui s'allument et grandissent sur
+     « images », « animations », « narration », « musique » ; puis « assemble le documentaire » : le documentaire
+     assemblé (5 min 11,7 s, 18 compositions). Formes d'onde : narration.wav et m5-vision.mp3 du premier documentaire.
+  Voix v5 (30,0167 s global) : « Claude Desktop » 1,11 · « Claude Code » 2,95 · « prompt maître » 3,93 ·
+  « dossier » 5,04 · « HyperFrames » 6,92 · « images » 8,79 · « animations » 9,64 · « narration » 10,71 ·
+  « musique » 11,56 · « assemble » 12,63 · fin de parole 13,87 (locaux). Courte pause gardée après « le documentaire ».
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #6fa8dc; }
+    #m5-panel { position: absolute; left: 1040px; top: 200px; width: 820px; height: 500px; border-radius: 22px; background: rgba(12, 14, 20, 0.95); border: 1.5px solid rgba(255,255,255,.12); box-shadow: 0 26px 64px rgba(0,0,0,.55); overflow: hidden; }
+    #m5-ph { position: absolute; left: 0; top: 0; right: 0; height: 76px; background: #1b1b1f; display: flex; align-items: center; gap: 16px; padding-left: 28px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; color: rgba(255,255,255,.9); }
+    #m5-ph img { width: 40px; height: 40px; }
+    #m5-ph .tag { margin-left: 6px; padding: 6px 16px; border-radius: 10px; background: rgba(217,119,87,.22); color: #f0a487; font-weight: 700; font-size: 28px; }
+    #m5-lead { position: absolute; left: 34px; top: 104px; font-family: "Inter", sans-serif; font-size: 28px; color: rgba(255,255,255,.78); }
+    .m5-a { position: absolute; left: 34px; width: 752px; display: flex; align-items: center; gap: 24px; padding: 22px 26px; border-radius: 18px; background: #1d2230; border: 2px solid rgba(111,168,220,.5); }
+    #m5-a1 { top: 168px; }
+    #m5-a2 { top: 322px; }
+    .m5-a i { width: 50px; height: 62px; border-radius: 7px; background: #e9edf5; display: block; flex: none; }
+    .m5-a i.f { width: 66px; height: 50px; border-radius: 8px; background: #e8a951; }
+    .m5-a .t { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 42px; color: #fff; line-height: 1.1; }
+    .m5-a .s { font-family: "Inter", sans-serif; font-size: 26px; color: rgba(255,255,255,.75); margin-top: 4px; }
+    #m5-src { position: absolute; left: 1040px; top: 716px; font-family: "Inter", sans-serif; font-size: 24px; color: rgba(255,255,255,.9); text-shadow: 0 2px 10px rgba(0,0,0,.95), 0 0 24px rgba(0,0,0,.8); }
+
+    .m5-out { position: absolute; width: 400px; height: 340px; border-radius: 20px; background: rgba(10,16,28,.94); border: 2px solid rgba(255,255,255,.14); box-shadow: 0 20px 50px rgba(0,0,0,.5); padding: 14px; transform-origin: 50% 50%; }
+    .m5-out .vis { width: 368px; height: 210px; border-radius: 12px; overflow: hidden; position: relative; background: #0d1626; }
+    .m5-out .vis img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m5-out .row { display: flex; align-items: baseline; gap: 14px; margin-top: 16px; padding-left: 4px; }
+    .m5-out .n { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 64px; line-height: 1; color: #fff; letter-spacing: -0.02em; }
+    .m5-out .l { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; color: #8fb8ff; }
+    #m5-o1 { left: 1040px; top: 190px; } #m5-o2 { left: 1460px; top: 190px; }
+    #m5-o3 { left: 1040px; top: 552px; } #m5-o4 { left: 1460px; top: 552px; }
+    .m5-play { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(0,0,0,.55); border: 3px solid #fff; }
+    .m5-play::after { content: ""; position: absolute; left: 26px; top: 18px; border-left: 24px solid #fff; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+    .m5-wave { width: 368px; height: 210px; }
+    #m5-doc { position: absolute; left: 1040px; top: 330px; width: 820px; height: 300px; border-radius: 22px; background: rgba(9,26,18,.96); border: 2px solid rgba(63,174,106,.8); box-shadow: 0 26px 64px rgba(0,0,0,.55); padding: 28px; display: flex; gap: 28px; align-items: center; }
+    #m5-doc img { width: 380px; height: 214px; object-fit: cover; border-radius: 12px; flex: none; }
+    #m5-doc .t { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 42px; line-height: 1.12; color: #fff; }
+    #m5-doc .s { font-family: "Inter", sans-serif; font-size: 28px; line-height: 1.35; color: rgba(255,255,255,.85); margin-top: 12px; }
+    #m5-doc .ok { position: absolute; right: 24px; top: 24px; width: 46px; height: 46px; border-radius: 50%; background: #3fae6a; }
+    #m5-doc .ok::after { content: ""; position: absolute; left: 16px; top: 8px; width: 11px; height: 22px; border: solid #fff; border-width: 0 5px 5px 0; transform: rotate(45deg); }
+  </style>
+  <div id="root" data-composition-id="m5" data-width="1920" data-height="1080" data-duration="14.5">
+    <div id="m5-x" class="fx">
+      <video id="m5-v" class="clip plate" src="assets/presenter/m5-v5.mp4" muted playsinline data-start="0" data-duration="14.5" data-track-index="1"></video>
+      <div class="scrim-tl clip" id="m5-scrim" data-start="0" data-duration="14.5" data-track-index="2"></div>
+
+      <div class="chip clip" id="m5-cl" style="left:1040px; top:60px; --brand:#d97757" data-start="0" data-duration="14.5" data-track-index="3">
+        <div class="chip-in"><div class="chip-logo"><img src="assets/brand/claude.svg" alt="" style="width:52px;height:52px" /></div><div class="chip-name">Claude Desktop <small>Claude Code</small></div></div>
+      </div>
+      <!-- 1. le premier message réel, réduit à ses deux pièces jointes -->
+      <div id="m5-panel" class="clip" data-start="0" data-duration="14.5" data-track-index="4">
+        <div id="m5-ph"><img src="assets/brand/claude.svg" alt="" />Claude<span class="tag" id="m5-tag">Claude Code</span></div>
+        <div id="m5-lead">Premier message de la production · pièces jointes</div>
+        <div class="m5-a" id="m5-a1"><i></i><div><div class="t">Prompt maître</div><div class="s">MASTER VIDEO GENERATION PROMPT</div></div></div>
+        <div class="m5-a" id="m5-a2"><i class="f"></i><div><div class="t">References/</div><div class="s">dossier de références · 9 fichiers</div></div></div>
+      </div>
+      <div id="m5-src" class="clip" data-start="0" data-duration="14.5" data-track-index="5">Message réel · echange_claude_production.md, ligne 9</div>
+
+      <!-- 2. HyperFrames Pro : ce qu'il produit, quand la voix le nomme -->
+      <div class="chip clip" id="m5-hf" style="left:1040px; top:60px; --brand:#06e3fa" data-start="0" data-duration="14.5" data-track-index="6">
+        <div class="chip-in"><div class="chip-logo"><img src="assets/brand/hyperframes.svg" alt="" /></div><div class="chip-name">HyperFrames Pro</div></div>
+      </div>
+      <div class="m5-out clip" id="m5-o1" data-start="0" data-duration="14.5" data-track-index="7">
+        <div class="vis"><img src="assets/src/prod/s01a.jpg" alt="" /></div><div class="row"><div class="n">29</div><div class="l">images</div></div>
+      </div>
+      <div class="m5-out clip" id="m5-o2" data-start="0" data-duration="14.5" data-track-index="8">
+        <div class="vis"><img src="assets/src/prod/s09a.jpg" alt="" /><div class="m5-play"></div></div><div class="row"><div class="n">29</div><div class="l">animations</div></div>
+      </div>
+      <div class="m5-out clip" id="m5-o3" data-start="0" data-duration="14.5" data-track-index="9">
+        <div class="vis"><svg class="m5-wave" id="m5-w1" viewBox="0 0 216 122" preserveAspectRatio="none"></svg></div><div class="row"><div class="n">21</div><div class="l">voix · narration</div></div>
+      </div>
+      <div class="m5-out clip" id="m5-o4" data-start="0" data-duration="14.5" data-track-index="10">
+        <div class="vis"><svg class="m5-wave" id="m5-w2" viewBox="0 0 216 122" preserveAspectRatio="none"></svg></div><div class="row"><div class="n">5</div><div class="l">musiques</div></div>
+      </div>
+      <!-- « puis assemble le documentaire » -->
+      <div id="m5-doc" class="clip" data-start="0" data-duration="14.5" data-track-index="11">
+        <img src="assets/src/prod/s18a.jpg" alt="" /><div><div class="t">Documentaire assemblé</div><div class="s">5 min 11,7 s<br />18 compositions · 1080p</div></div><div class="ok"></div>
+      </div>
+
+      <div class="act clip" id="m5-act" data-start="0" data-duration="14.5" data-track-index="12">
+        <div class="act-num">Étape 4</div>
+        <div class="act-rule"></div>
+        <div class="act-title">La production</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("m5-x");
+      const $ = (s) => R.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      // formes d'onde réelles (RMS) du premier documentaire : narration.wav et m5-vision.mp3
+      const NARR = [0.05, 0.05, 0.61, 0.38, 0.8, 0.59, 0.67, 0.87, 0.58, 0.71, 0.77, 0.43, 0.05, 0.7, 0.75, 0.83, 0.46, 0.99, 0.65, 0.52, 0.85, 0.12, 0.84, 0.65, 0.84, 0.6, 0.05, 0.49, 0.58, 0.75, 0.78, 0.58, 0.55, 0.43, 1.0, 0.24];
+      const MUS = [0.19, 0.12, 0.16, 0.17, 0.19, 0.14, 0.19, 0.2, 0.24, 0.18, 0.22, 0.21, 0.17, 0.23, 0.28, 0.18, 0.3, 0.26, 0.17, 0.24, 0.2, 0.34, 0.37, 0.36, 0.43, 0.37, 0.39, 0.44, 0.47, 0.58, 0.98, 0.88, 0.88, 0.9, 0.87, 1.0];
+      const wave = (id, v, col) => {
+        const svg = $(id);
+        v.forEach((h, i) => {
+          const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          const H = Math.max(4, h * 96);
+          r.setAttribute("x", 6 + i * 5.8); r.setAttribute("y", 61 - H / 2); r.setAttribute("width", 3.6); r.setAttribute("height", H); r.setAttribute("rx", 1.8); r.setAttribute("fill", col);
+          svg.appendChild(r);
+        });
+      };
+      wave("#m5-w1", NARR, "#8fb8ff");
+      wave("#m5-w2", MUS, "#a99cff");
+
+      // V3 : invisible avant la coupe depuis m4 (0,4583 s local = 29,875 s) ; coupe franche (même bureau, autre cadre)
+      tl.set("#m5-x", { opacity: 0 }, 0);
+      tl.set("#m5-x", { opacity: 1 }, 0.4583);
+      DOC.act(tl, R, "#m5-act", 0.7, 3.2);
+
+      // 1. « Dans Claude Desktop (1,11), je transmets à Claude Code (2,95) le prompt maître (3,93) et le dossier (5,04) de références »
+      MO.chip(tl, $("#m5-cl"), 0.95, { out: 6.45 });
+      MO.card(tl, $("#m5-panel"), 1.2, { out: 6.45 });
+      MO.card(tl, $("#m5-src"), 1.6, { y: 8, out: 6.45 });
+      tl.fromTo("#m5-tag", { backgroundColor: "rgba(217,119,87,0.22)" }, { backgroundColor: "rgba(217,119,87,0.6)", duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.85);
+      [["#m5-a1", 3.8], ["#m5-a2", 4.9]].forEach(([id, t]) => {
+        tl.fromTo(id, { opacity: 0, x: -24, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: "power3.out" }, t);
+        tl.fromTo(id, { borderColor: "rgba(111,168,220,0.5)" }, { borderColor: "rgba(232,169,81,1)", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, t + 0.35);
+      });
+
+      // 2. « Avec HyperFrames Pro (6,92), il produit les images, les animations, la narration et la musique »
+      MO.chip(tl, $("#m5-hf"), 6.75, { out: 14.2 });
+      const tiles = ["#m5-o1", "#m5-o2", "#m5-o3", "#m5-o4"], when = [8.65, 9.5, 10.55, 11.4];
+      tiles.forEach((id, k) => {
+        tl.fromTo(id, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1.06, duration: 0.4, ease: "power3.out" }, when[k]);
+        tl.to(id, { scale: 1, duration: 0.35, ease: "sine.inOut" }, when[k] + 0.4);
+        tl.fromTo(id, { borderColor: "rgba(255,255,255,0.14)" }, { borderColor: "rgba(6,227,250,0.95)", duration: 0.3 }, when[k]);
+        if (k > 0) {
+          tl.to(tiles[k - 1], { opacity: 0.55, borderColor: "rgba(255,255,255,0.14)", duration: 0.3 }, when[k]);
+        }
+      });
+      // « puis assemble (12,63) le documentaire » : les quatre sorties se rassemblent dans le documentaire
+      tl.to(tiles, { opacity: 0, scale: 0.88, duration: 0.35, ease: "power2.in" }, 12.4);
+      tl.fromTo("#m5-doc", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 12.6);
+      window.__timelines["m5"] = tl;
+    })();
+  </script>
+</template>

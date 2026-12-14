@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #e8a951; }
+    #s01c-w { transform-origin: 46% 40%; }
+    #s01-fade { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080" data-duration="13.87">
+    <div id="s01-x" class="fx">
+      <div class="shotwrap" id="s01a-w"><video id="s01a" class="clip" src="assets/shots/s01a.mp4" muted playsinline data-start="0" data-duration="5.0" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s01b-w"><video id="s01b" class="clip" src="assets/shots/s01b.mp4" muted playsinline data-start="4.6" data-duration="5.6" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s01c-w"><video id="s01c" class="clip" src="assets/shots/s01c.mp4" muted playsinline data-start="9.8" data-duration="4.07" data-playback-rate="0.95" data-track-index="1"></video></div>
+
+      <div id="s01-scrim" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.2" data-track-index="3"></div>
+      <div id="s01-act" class="act clip" data-start="0.8" data-duration="4.0" data-track-index="4">
+        <div class="act-num">Acte I</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Les origines d'une vocation</div>
+      </div>
+
+      <div id="s01-scrim2" class="scrim-bl clip" data-layout-allow-occlusion data-start="7.0" data-duration="3.4" data-track-index="3"></div>
+      <div id="s01-name" class="info clip" data-start="7.1" data-duration="3.3" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Fabrice Tachago Pola</div>
+        <div class="info-line reveal">18 ans · Terminale C · Cameroun</div>
+      </div>
+
+      <div id="s01-fade" class="clip" data-start="0" data-duration="1.4" data-track-index="5"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s01-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s01a", 0, 5.0, { fadeIn: 0, scale: [1.0, 1.09], x: [0, -1.5] });
+      DOC.shot(tl, R, "s01b", 4.6, 5.6, { fadeIn: 0.5, scale: [1.02, 1.08] });
+      DOC.shot(tl, R, "s01c", 9.8, 4.07, { fadeIn: 0.5, scale: [1.0, 1.12] });
+      tl.fromTo("#s01-fade", { opacity: 1 }, { opacity: 0, duration: 1.3, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s01-scrim", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6);
+      tl.to("#s01-scrim", { opacity: 0, duration: 0.5 }, 4.2);
+      DOC.act(tl, R, "#s01-act", 0.8, 3.2);
+      tl.fromTo("#s01-scrim2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 7.0);
+      tl.to("#s01-scrim2", { opacity: 0, duration: 0.5 }, 9.8);
+      DOC.info(tl, R, "#s01-name", 7.2, 2.7);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

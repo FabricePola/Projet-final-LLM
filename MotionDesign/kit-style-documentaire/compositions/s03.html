@@ -1,0 +1,92 @@
+<!--
+  MODÈLE 3 — « RÉSEAU 3D » (matière lumineuse : logiciel, données, intégration, cloud)
+  Fond : une image fixe du plan précédent, très assombrie, posée loin derrière (FX.backdrop) pour que
+  la 3D reste « dans le monde » du personnage. Nœuds lumineux (sphères + halo + étiquette), arêtes
+  courbes, impulsions qui circulent, une onde qui part du centre ; les nœuds virent au vert quand
+  l'impulsion arrive. Caméra : 1 seul mouvement sine.inOut sur toute la durée.
+  Les « portes » (étapes validées) sont en HTML, en bas au centre.
+  À adapter : BG, les nœuds (nom, x, y), les couleurs, les étapes.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050b16; --accent: #4c8df6; }
+    #s03-gates { position: absolute; left: 0; right: 0; bottom: 150px; display: flex; justify-content: center; gap: 70px; }
+    #s03-gates .g { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; color: #fff; display: flex; align-items: center; gap: 14px; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+    #s03-gates .g i { width: 34px; height: 34px; border-radius: 50%; background: #3fae6a; display: inline-flex; align-items: center; justify-content: center; }
+    #s03-gates .g i::after { content: ""; width: 14px; height: 8px; border-left: 4px solid #fff; border-bottom: 4px solid #fff; transform: rotate(-45deg) translate(1px, -2px); }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="11.5">
+    <div id="s03-x" class="fx">
+      <canvas id="s03-cv" class="clip fx" width="1920" height="1080" data-start="0" data-duration="11.5" data-track-index="1"></canvas>
+      <div id="s03-gates" class="clip" data-start="3.6" data-duration="7.4" data-track-index="5">
+        <div class="g" id="s03-g1"><i></i>Compilation</div>
+        <div class="g" id="s03-g2"><i></i>Tests automatisés</div>
+        <div class="g" id="s03-g3"><i></i>Validation du déploiement</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s03-x");
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 11.5;
+      const BG = "assets/exemple/still-reunion.png";
+      FX.preload(BG);
+      function build() {
+        if (!FX.ready(BG)) return null; // l'image n'est pas encore chargée : rien à dessiner
+        const { scene, camera } = FX.stage(40);
+        FX.backdrop(scene, BG, { z: -10, h: 16, dim: "rgba(5,12,26,0.82)" });
+        FX.lights(scene);
+        const center = FX.makeNode(scene, { box: [1.1, 0.7, 0.7], color: "#2f6fd6", ei: 0.45, label: "Application centrale", lh: 0.2, pos: [0, 0, 0] });
+        const named = [["CRM", -2.3, 1.1], ["Identités", 2.4, 1.15], ["API", -2.5, -1.15], ["Systèmes internes", 2.3, -1.2]];
+        const r = FX.rng(91); // hasard déterministe (graine fixe) : même image à chaque rendu
+        const nodes = named.map(([l, x, y], i) => FX.makeNode(scene, { r: 0.2, color: "#6fa8dc", label: l, lh: 0.2, pos: [x, y, -0.3 + i * 0.1] }));
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2 + 0.2;
+          nodes.push(FX.makeNode(scene, { r: 0.1, color: "#4a6f9e", haloScale: 3.5, pos: [Math.cos(a) * 3.7, Math.sin(a) * 1.9, -1.2 - r() * 0.8] }));
+        }
+        const edges = nodes.map((n, i) => {
+          const p = n.g.position.toArray();
+          if (i < 4) return { e: FX.makeEdge(scene, [0, 0, 0], p, "#8fb8ff", 0.55, 0.2), to: n, d: 0 };
+          return { e: FX.makeEdge(scene, nodes[(i - 4) % 4].g.position.toArray(), p, "#5d7fae", 0.35, 0.1), to: n, d: 1 };
+        });
+        const pulses = edges.map(() => FX.pulse(scene, "#ffe6a8", 0.16));
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.98, 1, 96), new THREE.MeshBasicMaterial({ color: "#ffd28a", transparent: true, side: THREE.DoubleSide, toneMapped: false }));
+        scene.add(ring);
+        const green = new THREE.Color("#3fae6a"), base = new THREE.Color("#6fa8dc"), tmp = new THREE.Color();
+        return {
+          scene, camera,
+          update(t) {
+            const a = FX.lerp(-0.35, 0.25, FX.ease.sine(t / DUR));
+            const d = FX.lerp(8.4, 7.2, FX.ease.sine(t / DUR));
+            camera.position.set(Math.sin(a) * d, 1.0, Math.cos(a) * d);
+            camera.lookAt(0, -0.1, 0);
+            FX.setNode(center, FX.seg(t, 0.3, 0.9));
+            nodes.forEach((n, i) => FX.setNode(n, FX.seg(t, 0.5 + i * 0.05, 1.1 + i * 0.05)));
+            edges.forEach((e, i) => FX.setEdge(e.e, FX.ease.out(FX.seg(t, 0.7 + i * 0.04, 1.4 + i * 0.04))));
+            const rk = FX.seg(t, 1.6, 3.6);
+            const rs = 0.4 + rk * 4.2;
+            ring.scale.set(rs, rs * 0.55, rs);
+            ring.material.opacity = t < 1.6 ? 0 : (1 - rk) * 0.8;
+            edges.forEach((e, i) => {
+              const t0 = 3.6 + e.d * 0.7 + (i % 4) * 0.08;
+              const k = FX.seg(t, t0, t0 + 0.7);
+              pulses[i].position.copy(e.e.curve.getPoint(k));
+              pulses[i].material.opacity = k > 0 && k < 1 ? 1 : 0;
+              const ok = FX.seg(t, t0 + 0.6, t0 + 0.9) * (1 - 0.6 * FX.seg(t, t0 + 1.6, t0 + 2.6));
+              tmp.copy(base).lerp(green, ok);
+              e.to.core.material.color.copy(tmp);
+              e.to.core.material.emissive.copy(tmp);
+            });
+          },
+        };
+      }
+      const v = FX.view(document.getElementById("s03-cv"), build);
+      tl.fromTo("#s03-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      DOC.drive(tl, v, 0, DUR);
+      [["#s03-g1", 3.8], ["#s03-g2", 4.4], ["#s03-g3", 5.0]].forEach(([s, t]) => DOC.show(tl, R, s, t, { y: 14 }));
+      tl.to("#s03-gates", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.5); // avant le fondu suivant
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

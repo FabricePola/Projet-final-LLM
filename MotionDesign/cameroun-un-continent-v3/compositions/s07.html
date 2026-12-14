@@ -1,0 +1,49 @@
+<!--
+  S07 — Kribi et les chutes de la Lobé · 60–72 s (hôte à 59.7 s, durée 12.3 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080" data-duration="12.3">
+    <div id="s07-x" class="fx">
+      <!-- P19 · L'avatar accueille sur la plage : « À Kribi, » · 59.7–61 s · assets/kling/scene-07-kribi/Kribi et les chutes de la Lobé - Part1.mp4 -->
+      <div id="p19a-w" class="shotwrap">
+        <video id="p19a" class="clip" src="assets/kling-parole/p19a.mp4" data-start="0" data-duration="1.3" data-media-start="0" data-playback-rate="1" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P20 · La Lobé se jette dans l'Atlantique, sur « les eaux de la Lobé rejoignent l'Atlantique… entre la forêt et l'océan » · 61–66 s · assets/kling/scene-07-kribi/Kribi et les chutes de la Lobé - Part2.mp4 -->
+      <div id="p20-w" class="shotwrap">
+        <video id="p20" class="clip" src="assets/kling-normalises/kribi2.mp4" data-start="1.3" data-duration="5" data-media-start="0" data-playback-rate="0.96" data-track-index="2" muted playsinline></video>
+      </div>
+      <!-- P19 · Il marche sur la plage parmi les pêcheurs (sans parole) · 66–68.7 s · assets/kling/scene-07-kribi/Kribi et les chutes de la Lobé - Part1.mp4 -->
+      <div id="p19b-w" class="shotwrap">
+        <video id="p19b" class="clip" src="assets/kling-normalises/kribi1-marche.mp4" data-start="6.3" data-duration="2.7" data-media-start="0" data-playback-rate="0.93" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P21 · Les pêcheurs, le filet, le poisson frais · 68.7–72 s · assets/kling/scene-07-kribi/Kribi et les chutes de la Lobé - Part3.mp4 -->
+      <div id="p21-w" class="shotwrap">
+        <video id="p21" class="clip" src="assets/kling-normalises/kribi3.mp4" data-start="9" data-duration="3.3" data-media-start="1.4" data-playback-rate="0.97" data-track-index="2" muted playsinline></video>
+      </div>
+      <div id="s07-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.9" data-track-index="3"></div>
+      <div id="s07-t" class="info clip" data-start="0.9" data-duration="4.15" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Kribi et les chutes de la Lobé</div>
+        <div class="info-line reveal"><span class="dot"></span>Sud</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s07-x");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p19a-w", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 0);
+      // p20 : coupe franche
+      // p19b : coupe franche
+      // p21 : coupe franche
+      tl.fromTo("#s07-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.6);
+      tl.to("#s07-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.4);
+      DOC.info(tl, R, "#s07-t", 0.9, 3.4);
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>

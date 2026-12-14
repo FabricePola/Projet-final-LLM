@@ -1,0 +1,83 @@
+<!-- V5 — the entrepreneurial project. Captions sit in the empty window area, away from Fabrice's face; « petites,
+     moyennes et grandes entreprises » lands in one go. The path is made concrete with a need already shown (stock
+     tracking), and the card separates what was done (MATRIIX alert) from what POLA IA plans. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #f6b26b; }
+    #s17-p { position: absolute; inset: 0; }
+    #s17-p .hd { position: absolute; left: 112px; top: 64px; }
+    .s17-st { position: absolute; top: 210px; width: 532px; height: 430px; border-radius: 26px; padding: 26px 32px; background: rgba(255,255,255,0.07); border: 3px solid rgba(255,255,255,0.24); }
+    .s17-st .n { position: absolute; right: 26px; top: 18px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 56px; color: #f6b26b; }
+    .s17-st .t { padding-right: 50px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 58px; line-height: 1.05; color: #fff; }
+    .s17-st .d { margin-top: 12px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.18; color: rgba(255,255,255,0.95); }
+    .s17-st .ex { margin-top: 12px; display: inline-block; padding: 6px 20px; border-radius: 30px; background: rgba(246,178,107,0.22); font-family: "Inter"; font-weight: 700; font-size: 38px; color: #ffe2bf; white-space: nowrap; }
+    #s17-s3 { border-style: dashed; border-color: #f6b26b; }
+    .s17-ar { position: absolute; top: 375px; font-family: "Montserrat"; font-weight: 900; font-size: 56px; color: #f6b26b; }
+    #s17-ft { position: absolute; left: 112px; right: 112px; top: 664px; display: flex; gap: 40px; }
+    #s17-ft div { flex: 1; padding: 20px 30px; border-radius: 18px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 50px; line-height: 1.15; color: #fff; }
+    #s17-ft b { font-family: "Montserrat"; font-weight: 800; }
+    #s17-done { background: rgba(63,174,106,0.18); border: 3px solid #3fae6a; }
+    #s17-done b { color: #7fe0a4; }
+    #s17-plan { background: rgba(246,178,107,0.10); border: 3px dashed #f6b26b; }
+    #s17-plan b { color: #f6b26b; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080" data-duration="22.0">
+    <div id="s17-x" class="fx">
+      <div class="shotwrap" id="s17c-w"><video id="s17c" class="clip" src="assets/shots/s17c.mp4" muted playsinline data-start="0" data-duration="13.0" data-playback-rate="0.62" data-track-index="1"></video></div>
+      <div id="s17-p" class="clip" data-start="13.0" data-duration="9.0" data-track-index="1">
+        <div class="v5-bg warm"></div>
+        <div class="hd"><div class="v5-kick">Le projet POLA IA</div><div class="v5-title" style="font-size:66px">Partir des besoins réels</div></div>
+        <div class="s17-st" id="s17-s1" style="left:112px"><div class="n">1</div><div class="t">Consultation</div><div class="d">Écouter l'entreprise et son quotidien</div></div>
+        <div class="s17-ar" id="s17-a1" style="left:648px">→</div>
+        <div class="s17-st" id="s17-s2" style="left:694px"><div class="n">2</div><div class="t">Besoin du terrain</div><div class="d">Savoir à temps quel produit va manquer</div><div class="ex" id="s17-ex">ex. : suivi des stocks</div></div>
+        <div class="s17-ar" id="s17-a2" style="left:1230px">→</div>
+        <div class="s17-st" id="s17-s3" style="left:1276px"><div class="n">3</div><div class="t">Produits POLA&nbsp;IA</div><div class="d">Conçus à partir de ces besoins</div><div class="ex">en projet</div></div>
+        <div id="s17-ft">
+          <div id="s17-done"><b>Déjà réalisé :</b> l'alerte de stock MATRIIX (2015–2019)</div>
+          <div id="s17-plan"><b>En projet :</b> les produits POLA&nbsp;IA</div>
+        </div>
+      </div>
+
+      <div id="s17-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="3.2" data-track-index="3"></div>
+      <div id="s17-act" class="act clip" data-start="0.8" data-duration="2.9" data-track-index="4">
+        <div class="act-num">Acte VIII</div>
+        <div class="act-rule"></div>
+        <div class="act-title">La liberté de créer</div>
+      </div>
+      <div id="s17-c1" class="v5-cap clip" data-start="3.9" data-duration="2.0" data-track-index="5">
+        <b>Construire sa propre entreprise</b>
+      </div>
+      <div id="s17-c2" class="v5-cap clip" data-start="6.0" data-duration="5.0" data-track-index="5">
+        <span style="margin:0 0 6px">Accompagner les</span>
+        <b>petites, moyennes et grandes entreprises</b>
+      </div>
+      <div id="s17-c3" class="v5-cap clip" data-start="11.0" data-duration="2.0" data-track-index="5">
+        <b>Logiciel + intelligence artificielle</b>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s17-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s17c", 0, 13.0, { fadeIn: 0, scale: [1.0, 1.06] });
+      tl.fromTo("#s17-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s17-scrimt", { opacity: 0, duration: 0.3 }, 3.5);
+      DOC.act(tl, R, "#s17-act", 0.8, 2.6);
+      // voice: 3.9 « construire sa propre entreprise », 6.7–8.8 « petites, moyennes et grandes entreprises », 11.0–12.8 « développement logiciel et intelligence artificielle »
+      tl.fromTo("#s17-c1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 3.9);
+      tl.fromTo("#s17-c2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 6.0);
+      tl.fromTo("#s17-c3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 11.0);
+      // path (voice: 14.0 « consultation », 15.6 « besoins du terrain », 17.5 « suivi des stocks », 18.8 « concevoir… ses propres produits »)
+      tl.fromTo("#s17-p .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 13.05);
+      tl.fromTo("#s17-s1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 13.9);
+      tl.fromTo("#s17-a1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3 }, 15.3);
+      tl.fromTo("#s17-s2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 15.5);
+      tl.fromTo("#s17-ex", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 17.4);
+      tl.fromTo("#s17-a2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3 }, 18.6);
+      tl.fromTo("#s17-s3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 18.8);
+      tl.fromTo(["#s17-done", "#s17-plan"], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.2 }, 19.0);
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>

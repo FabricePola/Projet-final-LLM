@@ -1,0 +1,71 @@
+<!--
+  S07 — Kribi et les chutes de la Lobé · 60–72 s (hôte à 59.7 s, durée 12.3 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080" data-duration="12.3">
+    <div id="s07-x" class="fx">
+      <!-- P19 · Survol du littoral · 59.7–63.6 s -->
+      <div id="p19" class="shot clip" data-start="0" data-duration="3.9" data-track-index="1">
+        <div class="vis" id="p19-v">
+          <div class="rot" id="p19-r">
+            <div class="cam" id="p19-c">
+              <img class="bg" src="assets/images/layers/01-kribi-plage-portrait-bg.jpg" alt="Survol du littoral" />
+              <canvas class="atmo" id="p19-b" width="2" height="2"></canvas>
+            <div class="par" id="p19-p" data-box="0,78,1968,2082" data-anchor="984,2159"><img class="fg" src="assets/images/layers/01-kribi-plage-portrait-fg.png" alt="" style="left:0px;top:39px;width:984px;height:1041px" /></div>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P20 · La Lobé se jette dans l'Atlantique · 63.4–67.4 s -->
+      <div id="p20" class="shot clip" data-start="3.7" data-duration="4" data-track-index="2">
+        <div class="vis" id="p20-v">
+          <div class="rot" id="p20-r">
+            <div class="cam" id="p20-c">
+              <img class="bg" src="assets/images/layers/05-kribi-lobe-coucher-bg.jpg" alt="La Lobé se jette dans l'Atlantique" />
+              <canvas class="atmo" id="p20-b" width="2" height="2"></canvas>
+            <div class="par" id="p20-p" data-box="817,69,690,1918" data-anchor="1162,1986"><img class="fg" src="assets/images/layers/05-kribi-lobe-coucher-fg.png" alt="" style="left:408.5px;top:34.5px;width:345px;height:959px" /></div>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <!-- P21 · Marche au bord de l'océan · 67.2–72 s -->
+      <div id="p21" class="shot clip" data-start="7.5" data-duration="4.8" data-track-index="1">
+        <div class="vis" id="p21-v">
+          <div class="rot" id="p21-r">
+            <div class="cam" id="p21-c">
+              <img class="bg" src="assets/images/layers/03-kribi-lobe-marche-bg.jpg" alt="Marche au bord de l'océan" />
+              <canvas class="atmo" id="p21-b" width="2" height="2"></canvas>
+            <div class="par" id="p21-p" data-box="1220,76,1094,2084" data-anchor="1767,2159"><img class="fg" src="assets/images/layers/03-kribi-lobe-marche-fg.png" alt="" style="left:610px;top:38px;width:547px;height:1042px" /></div>
+            </div>
+            <div class="vig"></div>
+          </div>
+        </div>
+      </div>
+      <div id="s07-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.7" data-duration="5.1" data-track-index="3"></div>
+      <div id="s07-t" class="info clip" data-start="1" data-duration="4.35" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Kribi et les chutes de la Lobé</div>
+        <div class="info-line reveal"><span class="dot"></span>Région du Sud</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s07-x");
+      const tl = gsap.timeline({ paused: true });
+      CINE.shot(tl, "p19", 0, 3.9, {"cam":[[0,1.72,0.8,0.46],[0.35,1.62,0.76,0.47],[1,1.02,0.5,0.5]],"ease":"sine","iris":0.3,"par":0.08,"parZ":0.08,"atmo":[{"type":"glints","x0":0.55,"x1":1,"y0":0.42,"y1":0.62,"n":50,"a":0.8,"color":[255,250,230]},{"type":"birds","from":[1.04,0.16],"to":[0.62,0.1],"t0":0,"t1":4.4,"n":4,"size":0.006,"a":0.9,"color":[240,240,236]}]});
+      CINE.shot(tl, "p20", 3.7, 4, {"cam":[[0,1.46,0.52,0.46],[1,1.18,0.5,0.5]],"ease":"sine","fadeIn":0.35,"par":0.14,"parZ":0.16,"atmo":[{"type":"falls","x0":0.34,"x1":0.57,"y0":0.22,"y1":0.64,"n":80,"a":0.4},{"type":"spray","x":0.46,"y":0.68,"w":0.22,"r1":0.1,"n":14,"a":0.4,"color":[250,240,232]},{"type":"glints","x0":0.62,"x1":1,"y0":0.42,"y1":0.7,"n":46,"a":0.85,"color":[255,226,170]},{"type":"rays","x":0.945,"y":0.355,"r":0.2,"a":0.4,"color":[255,190,120],"n":10,"spread":6.28}]});
+      CINE.shot(tl, "p21", 7.5, 4.8, {"cam":[[0,1.26,0.5,0.42],[1,1.12,0.5,0.46]],"ease":"sine","fadeIn":0.35,"par":0.12,"parZ":0.12,"drift":[0,0,0.03],"atmo":[{"type":"falls","x0":0.64,"x1":0.97,"y0":0.08,"y1":0.5,"n":70,"a":0.38},{"type":"spray","x":0.8,"y":0.56,"w":0.26,"r1":0.1,"n":14,"a":0.36,"color":[250,250,250]},{"type":"glints","x0":0.66,"x1":1,"y0":0.72,"y1":0.88,"n":24,"a":0.7,"color":[255,250,230]}]});
+      tl.fromTo("#s07-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.7);
+      tl.to("#s07-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.7);
+      DOC.info(tl, R, "#s07-t", 1, 3.6);
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>

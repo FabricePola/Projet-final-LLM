@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1420; --accent: #5b8fd9; }
+    #s11-stats { position: absolute; left: 112px; top: 250px; display: flex; flex-direction: column; gap: 60px; }
+    #s11-stats .stat-num { font-size: 150px; }
+    #s11-stats .stat-label { font-size: 36px; color: #8fb8ff; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080" data-duration="22.47">
+    <div id="s11-x" class="fx">
+      <canvas id="s11-land" class="clip fx" width="1920" height="1080" data-start="0" data-duration="5.8" data-track-index="1"></canvas>
+      <canvas id="s11-ref" class="clip fx" width="1920" height="1080" data-start="5.4" data-duration="5.4" data-track-index="2"></canvas>
+      <div class="shotwrap" id="s11a-w"><video id="s11a" class="clip" src="assets/shots/s11a.mp4" muted playsinline data-start="10.6" data-duration="11.87" data-playback-rate="0.67" data-track-index="1"></video></div>
+
+      <div id="s11-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.9" data-duration="4.8" data-track-index="3"></div>
+      <div id="s11-sirf" class="info clip" data-start="1.0" data-duration="4.5" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">SIRF — Registre foncier du Québec</div>
+        <div class="info-line reveal">Système d'information · Fujitsu Consulting Canada</div>
+      </div>
+      <div id="s11-stats" class="clip" data-start="5.5" data-duration="5.3" data-track-index="4">
+        <div class="stat" id="s11-st1" style="position:relative"><div class="stat-num" id="s11-n1">0</div><div class="stat-label">Lignes de code refactorisées</div></div>
+        <div class="stat" id="s11-st2" style="position:relative"><div class="stat-num" id="s11-n2">0</div><div class="stat-label">Anomalies corrigées</div></div>
+      </div>
+      <div id="s11-scrim2" class="scrim-bl clip" data-layout-allow-occlusion data-start="11.2" data-duration="11.27" data-track-index="3"></div>
+      <div id="s11-adv" class="info clip" data-start="11.3" data-duration="10.6" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-tech reveal">Conseil technique • Architecture • POC</div>
+        <div class="info-line reveal">Propositions aux architectes, preuves de concept</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s11-x");
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- 3D: land parcels of a registry (synthetic) ----
+      function buildLand() {
+        const { scene, camera } = FX.stage(38);
+        FX.bgPlane(scene, "#13233a", "#0a121e", -30, 90);
+        FX.lights(scene, 0xfff0dc, 0x9cc4ff, 0.6);
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: "#1a2738", roughness: 1 }));
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -0.01;
+        scene.add(ground);
+        const r = FX.rng(1101);
+        const lots = [];
+        // blocks separated by streets, each block split into lots
+        for (let bx = -4; bx < 4; bx++)
+          for (let bz = -3; bz < 3; bz++) {
+            const x0 = bx * 1.6 + 0.12, z0 = bz * 1.3 + 0.12, w = 1.36, d = 1.06;
+            const nx = 2 + Math.floor(r() * 2), nz = 2;
+            for (let i = 0; i < nx; i++)
+              for (let j = 0; j < nz; j++) {
+                const lw = w / nx - 0.05, ld = d / nz - 0.05;
+                const h = 0.03 + r() * 0.05;
+                const c = new THREE.Color().setHSL(0.58 + r() * 0.05, 0.25, 0.32 + r() * 0.14);
+                const m = new THREE.Mesh(new THREE.BoxGeometry(lw, 1, ld), new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }));
+                m.position.set(x0 + (i + 0.5) * (w / nx), 0, z0 + (j + 0.5) * (d / nz));
+                scene.add(m);
+                const dist = Math.hypot(m.position.x, m.position.z);
+                lots.push({ m, h, t0: 0.2 + dist * 0.18 + r() * 0.2 });
+              }
+          }
+        // the selected lot
+        let sel = lots[0], best = 9;
+        for (const L of lots) { const dd = Math.hypot(L.m.position.x - 0.4, L.m.position.z - 0.3); if (dd < best) { best = dd; sel = L; } }
+        const amber = new THREE.Color("#e8a951");
+        const card = FX.panel(scene, 1.5, 0.95, (g, w, h) => {
+          g.fillStyle = "rgba(248,250,252,0.97)"; FX.rr(g, 0, 0, w, h, 30); g.fill();
+          g.fillStyle = "#1f2d3d"; g.font = "700 64px Montserrat"; g.fillText("Fiche de propriété", 44, 96);
+          g.fillStyle = "#e8a951"; g.fillRect(44, 122, 120, 8);
+          g.font = "400 46px Inter"; g.fillStyle = "#3b4654";
+          ["Parcelle : synthétique", "Superficie : 612 m²", "Données fictives"].forEach((s, i) => g.fillText(s, 44, 220 + i * 78));
+        }, { pos: [sel.m.position.x + 0.2, 1.15, sel.m.position.z] });
+        return {
+          scene, camera,
+          update(t) {
+            const k = FX.ease.sine(t / 5.8);
+            camera.position.set(FX.lerp(0.2, 2.4, k), FX.lerp(9.5, 3.6, k), FX.lerp(2.0, 5.2, k));
+            camera.lookAt(FX.lerp(0, 0.4, k), 0, FX.lerp(0, 0.3, k));
+            for (const L of lots) {
+              const e = FX.ease.out(FX.seg(t, L.t0, L.t0 + 0.6));
+              let h = Math.max(0.001, L.h * e);
+              if (L === sel) {
+                const up = FX.ease.back(FX.seg(t, 3.0, 3.6));
+                h = L.h + up * 0.35;
+                L.m.material.color.lerp(amber, up * 0.1);
+                L.m.material.emissive = amber;
+                L.m.material.emissiveIntensity = up * 0.35;
+              }
+              L.m.scale.y = h;
+              L.m.position.y = h / 2;
+            }
+            card.material.opacity = FX.ease.out(FX.seg(t, 3.5, 4.1));
+            card.position.y = 1.15 + 0.1 * (1 - card.material.opacity);
+            card.lookAt(camera.position);
+          },
+        };
+      }
+      const land = FX.view(document.getElementById("s11-land"), buildLand);
+
+      // ---- 3D: tangled legacy code reorganised into clean layers ----
+      function buildRef() {
+        const { scene, camera } = FX.stage(38);
+        FX.bgPlane(scene, "#12223a", "#0a131f", -20, 70);
+        FX.lights(scene);
+        camera.position.set(-0.2, 0.4, 7.4);
+        camera.lookAt(-0.2, 0, 0);
+        const r = FX.rng(77);
+        const N = 18;
+        const comps = [];
+        const layerNames = ["Présentation", "Domaine", "Données"];
+        const layerColor = ["#6fa8dc", "#5b8fd9", "#8b9bb4"];
+        for (let i = 0; i < N; i++) {
+          const layer = i % 3, idx = Math.floor(i / 3);
+          const m = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.26, 0.26), new THREE.MeshStandardMaterial({ color: "#7c8798", emissive: "#223", roughness: 0.5 }));
+          scene.add(m);
+          comps.push({
+            m, layer,
+            a: [2.0 + (r() - 0.5) * 3.0, (r() - 0.5) * 2.2, (r() - 0.5) * 2],
+            b: [-0.1 + idx * 0.7, 1.1 - layer * 1.1, 0],
+            c: new THREE.Color(layerColor[layer]),
+          });
+        }
+        const pairs = [];
+        for (let i = 0; i < N; i++) for (let k = 0; k < 2; k++) { const j = Math.floor(r() * N); if (j !== i) pairs.push([i, j, (r() - 0.5) * 3, (r() - 0.5) * 3]); }
+        const lines = pairs.map(() => {
+          const geo = new THREE.BufferGeometry().setFromPoints(new Array(24).fill(0).map(() => new THREE.Vector3()));
+          const l = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: "#e86a5a", transparent: true, opacity: 0.6, toneMapped: false }));
+          scene.add(l);
+          return l;
+        });
+        const labels = layerNames.map((n, i) => {
+          const s = FX.textSprite(n, { px: 64, h: 0.2, color: "#cfe3ff" });
+          s.center.set(1, 0.5);
+          s.position.set(-0.55, 1.1 - i * 1.1, 0);
+          scene.add(s);
+          return s;
+        });
+        const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
+        const red = new THREE.Color("#e86a5a"), blue = new THREE.Color("#8fb8ff");
+        return {
+          scene, camera,
+          update(t) {
+            const k = FX.ease.io(FX.seg(t, 1.2, 3.6));
+            comps.forEach((c) => {
+              c.m.position.set(FX.lerp(c.a[0], c.b[0], k), FX.lerp(c.a[1], c.b[1], k), FX.lerp(c.a[2], c.b[2], k));
+              c.m.rotation.set((1 - k) * c.a[0], (1 - k) * c.a[1], 0);
+              c.m.material.color.copy(new THREE.Color("#7c8798").lerp(c.c, k));
+            });
+            pairs.forEach(([i, j, ox, oy], n) => {
+              A.copy(comps[i].m.position); B.copy(comps[j].m.position);
+              const adjacent = Math.abs(comps[i].layer - comps[j].layer) === 1;
+              C.copy(A).lerp(B, 0.5).add(new THREE.Vector3(ox * (1 - k), oy * (1 - k), 0));
+              const pos = lines[n].geometry.attributes.position;
+              for (let s = 0; s < 24; s++) {
+                const u = s / 23;
+                const x = (1 - u) * (1 - u) * A.x + 2 * (1 - u) * u * C.x + u * u * B.x;
+                const y = (1 - u) * (1 - u) * A.y + 2 * (1 - u) * u * C.y + u * u * B.y;
+                const z = (1 - u) * (1 - u) * A.z + 2 * (1 - u) * u * C.z + u * u * B.z;
+                pos.setXYZ(s, x, y, z);
+              }
+              pos.needsUpdate = true;
+              lines[n].material.color.copy(red).lerp(blue, k);
+              lines[n].material.opacity = (adjacent ? 0.6 : 0.6 * (1 - k)) * FX.seg(t, 0, 0.4);
+            });
+            labels.forEach((l, i) => (l.material.opacity = FX.ease.out(FX.seg(t, 3.4 + i * 0.15, 4.0 + i * 0.15))));
+          },
+        };
+      }
+      const ref = FX.view(document.getElementById("s11-ref"), buildRef);
+
+      tl.fromTo("#s11-land", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      DOC.drive(tl, land, 0, 5.8);
+      tl.fromTo("#s11-ref", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 5.4);
+      DOC.drive(tl, ref, 5.4, 5.4);
+      DOC.shot(tl, R, "s11a", 10.6, 11.87, { fadeIn: 0.5, scale: [1.0, 1.08] });
+      tl.fromTo("#s11-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.9);
+      tl.to("#s11-scrim", { opacity: 0, duration: 0.4 }, 5.3);
+      DOC.info(tl, R, "#s11-sirf", 1.1, 3.9);
+      DOC.show(tl, R, "#s11-st1", 5.5);
+      DOC.count(tl, R, "#s11-n1", 0, 25000, 5.6, 1.4, DOC.frNum);
+      DOC.show(tl, R, "#s11-st2", 8.1);
+      DOC.count(tl, R, "#s11-n2", 0, 20, 8.2, 0.9);
+      tl.to("#s11-stats", { opacity: 0, duration: 0.4 }, 10.4);
+      tl.fromTo("#s11-scrim2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 11.2);
+      DOC.info(tl, R, "#s11-adv", 11.4, 10.0);
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

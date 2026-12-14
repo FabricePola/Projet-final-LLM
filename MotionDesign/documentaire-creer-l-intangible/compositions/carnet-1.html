@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    @font-face { font-family: "Main"; src: local("Segoe Print"), local("SegoePrint"); }
+    .k1-l { position: absolute; left: 802px; white-space: nowrap; font-family: "Main", cursive; color: #1f356f; mix-blend-mode: multiply; line-height: 1; opacity: .93; }
+    .k1-trait { position: absolute; left: 796px; top: 552px; width: 800px; height: 26px; overflow: visible; mix-blend-mode: multiply; }
+  </style>
+  <div id="root" data-composition-id="carnet-1" data-width="1920" data-height="1080">
+<div class="cam" id="carnet-1-cam" data-layout-allow-overflow><img id="carnet-1-plaque" src="assets/plates/carnet.png" alt="" />
+      <div class="k1-l" id="k1-q" style="top:330px;font-size:53px">En informatique, on crée quoi ?</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#k1-q", { clipPath: "inset(-30% 100% -40% -2%)" }, { clipPath: "inset(-30% -2% -40% -2%)", duration: 2, ease: "none" }, 0.25);
+      tl.fromTo("#carnet-1-cam", { x: -692, y: -62, scale: 1.4 }, { ...{ x: -864, y: -68, scale: 1.52 }, duration: 4.5, ease: "sine.inOut" }, 0);
+      window.__timelines["carnet-1"] = tl;
+    })();
+  </script>
+</template>

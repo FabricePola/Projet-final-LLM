@@ -1,0 +1,80 @@
+<!-- V5 — MATRIIX as a real client scene: the warehouse, then the interface full-frame (the row of
+     "Produit fini Y": 128 units for a threshold of 150, and the alert), then the client's reaction in its own shot.
+     Illustration data (same figures as the V3 table). No order and no saving is attributed to the client. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #f2b36b; }
+    #s05-ui { position: absolute; inset: 0; background: #d9dee5; }
+    #s05-app { position: absolute; left: 90px; top: 70px; width: 1740px; height: 940px; background: #f7f8fa; border-radius: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.35); overflow: hidden; font-family: "Inter", sans-serif; color: #1d2633; }
+    #s05-app .hd { height: 104px; background: #1f2d3d; display: flex; align-items: center; padding: 0 44px; gap: 40px; }
+    #s05-app .logo { font-family: "Montserrat", sans-serif; font-weight: 800; color: #fff; font-size: 44px; letter-spacing: .05em; }
+    #s05-app .tab { font-family: "Montserrat", sans-serif; color: #fff; font-size: 38px; font-weight: 700; padding: 8px 0; border-bottom: 5px solid #f2b36b; }
+    #s05-app h4 { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 52px; margin: 36px 50px 18px; }
+    #s05-tb { margin: 0 50px; width: calc(100% - 100px); border-collapse: collapse; font-size: 44px; }
+    #s05-tb th { text-align: left; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; color: #5a6675; padding: 12px 18px; border-bottom: 3px solid #cfd6de; }
+    #s05-tb td { padding: 16px 18px; border-bottom: 2px solid #e1e5ea; }
+    #s05-tb td.n, #s05-tb th.n { text-align: right; font-weight: 800; }
+    #s05-tb tr.y td { background: rgba(224, 86, 59, 0); }
+    .s05-ok { color: #2e8b57; font-weight: 700; }
+    .s05-low { color: #c0392b; font-weight: 800; }
+    #s05-alert { position: absolute; left: 50px; right: 50px; bottom: 40px; padding: 26px 40px; background: #fff4e0; border: 5px solid #e0563b; border-radius: 18px; display: flex; align-items: center; gap: 34px; }
+    #s05-alert .ic { flex: none; width: 96px; height: 96px; border-radius: 50%; background: #e0563b; color: #fff; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 70px; display: flex; align-items: center; justify-content: center; }
+    #s05-alert b { display: block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 52px; color: #8f2614; }
+    #s05-alert span { display: block; margin-top: 6px; font-size: 40px; font-weight: 600; color: #3a2a20; }
+    #s05-ill { position: absolute; right: 130px; top: 96px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080" data-duration="19.8">
+    <div id="s05-x" class="fx">
+      <div class="shotwrap" id="s05a-w"><video id="s05a" class="clip" src="assets/shots/s05a.mp4" muted playsinline data-start="0" data-duration="3.7" data-track-index="1"></video></div>
+      <div id="s05-ui" class="clip" data-start="3.7" data-duration="9.3" data-track-index="2">
+        <div id="s05-app">
+          <div class="hd"><span class="logo">MATRIIX</span><span class="tab">Stocks</span></div>
+          <h4>État des stocks</h4>
+          <table id="s05-tb">
+            <tr><th>Article</th><th class="n">Quantité</th><th class="n">Seuil</th><th>&nbsp;&nbsp;État</th></tr>
+            <tr><td>Matière première A</td><td class="n">1 240</td><td class="n">400</td><td class="s05-ok">&nbsp;&nbsp;Suffisant</td></tr>
+            <tr><td>Emballage carton</td><td class="n">2 860</td><td class="n">900</td><td class="s05-ok">&nbsp;&nbsp;Suffisant</td></tr>
+            <tr><td>Produit fini X</td><td class="n">645</td><td class="n">200</td><td class="s05-ok">&nbsp;&nbsp;Suffisant</td></tr>
+            <tr class="y" id="s05-ry"><td><b>Produit fini Y</b></td><td class="n" id="s05-q">128</td><td class="n" id="s05-s">150</td><td class="s05-low" id="s05-st">&nbsp;&nbsp;Sous le seuil</td></tr>
+          </table>
+          <div id="s05-alert">
+            <div class="ic">!</div>
+            <div><b>Alerte stock : Produit fini Y</b><span>128 unités pour un seuil de 150 · il en manque 22 : réapprovisionner</span></div>
+          </div>
+        </div>
+        <div id="s05-ill" class="v5-tag" style="border-color:#1f2d3d;background:#1f2d3d">Données d'illustration</div>
+      </div>
+      <div class="shotwrap" id="s05b-w"><video id="s05b" class="clip" src="assets/shots/s05b.mp4" muted playsinline data-start="13.0" data-duration="6.8" data-playback-rate="0.9" data-track-index="1"></video></div>
+
+      <div id="s05-c1" class="v5-cap clip" data-start="0.4" data-duration="3.2" data-track-index="4">
+        <b>MATRIIX chez une cliente</b>
+        <span>Modules de stock et de fabrication</span>
+      </div>
+      <div id="s05-c2" class="v5-cap right clip" data-start="13.2" data-duration="3.0" data-track-index="4">
+        <b>La cliente consulte l'alerte avec Fabrice</b>
+      </div>
+      <div id="s05-c3" class="v5-cap right clip" data-start="16.4" data-duration="3.2" data-track-index="4">
+        <b>Un logiciel qui sert au quotidien</b>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s05-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s05a", 0, 3.7, { fadeIn: 0, scale: [1.0, 1.04], x: [0, -1] });
+      DOC.shot(tl, R, "s05b", 13.0, 6.8, { fadeIn: 0, scale: [1.0, 1.05] });
+      DOC.show(tl, R, "#s05-c1", 0.4, { y: 14, out: 3.3 });
+      // interface: the row, the quantity, the threshold, then the alert (voice: 4.9 « produit fini Y », 6.3 « 128 », 7.9 « 150 », 9.2 « le logiciel le signale »)
+      tl.fromTo("#s05-app", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.7);
+      DOC.show(tl, R, "#s05-ill", 3.9, { y: 0 });
+      tl.fromTo("#s05-ry td", { backgroundColor: "rgba(224,86,59,0)" }, { backgroundColor: "rgba(224,86,59,0.16)", duration: 0.4 }, 5.2);
+      tl.fromTo("#s05-q", { scale: 1 }, { scale: 1.25, duration: 0.25, yoyo: true, repeat: 1, transformOrigin: "100% 50%" }, 6.7);
+      tl.fromTo("#s05-s", { scale: 1 }, { scale: 1.25, duration: 0.25, yoyo: true, repeat: 1, transformOrigin: "100% 50%" }, 8.3);
+      tl.fromTo("#s05-alert", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 9.2);
+      DOC.show(tl, R, "#s05-c2", 13.2, { y: 14, out: 15.9 });
+      DOC.show(tl, R, "#s05-c3", 16.4, { y: 14, out: 19.3 });
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

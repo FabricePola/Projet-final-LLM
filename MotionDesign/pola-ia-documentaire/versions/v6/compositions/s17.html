@@ -1,0 +1,121 @@
+<!-- V6 — business strategy with the V3 images: Fabrice drawing at the glass wall (act VIII), the three domains that
+     converge (software engineering, cloud & DevOps, AI), then « Une stratégie progressive »: Consultation → Besoins du
+     terrain → Produits over the same image. Type enlarged for legibility; hard cuts only. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a1020; --accent: #f6b26b; }
+    #s17-path { position: absolute; inset: 0; }
+    #s17-path img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s17-path .dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,20,30,0.74) 0%, rgba(20,12,24,0.88) 100%); }
+    #s17-ptitle { position: absolute; left: 112px; top: 90px; }
+    #s17-ptitle .v5-kick { color: #f6b26b; }
+    #s17-ptitle .v5-title { font-size: 76px; }
+    .s17-wp { position: absolute; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 56px; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.6); }
+    .s17-wp small { display: block; font-family: "Inter", sans-serif; font-weight: 500; font-size: 38px; color: rgba(255,255,255,.9); margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080" data-duration="22.0">
+    <div id="s17-x" class="fx">
+      <div class="shotwrap" id="s17a-w"><video id="s17a" class="clip" src="assets/shots/s17a.mp4" muted playsinline data-start="0" data-duration="10.4" data-playback-rate="0.78" data-track-index="1"></video></div>
+      <canvas id="s17-cv" class="clip fx" width="1920" height="1080" data-start="10.4" data-duration="4.8" data-track-index="2"></canvas>
+      <div id="s17-path" data-hold class="clip" data-start="15.2" data-duration="6.8" data-track-index="1">
+        <img src="assets/shots/s17a.png" alt="" />
+        <div class="dim"></div>
+        <div id="s17-ptitle"><div class="v5-kick">Vision en construction</div><div class="v5-title">Une stratégie progressive</div></div>
+        <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0">
+          <path id="s17-line1" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M200,800 C460,780 600,700 780,590 C920,500 1040,470 1180,430" fill="none" stroke="#f6b26b" stroke-width="9" stroke-linecap="round" />
+          <path id="s17-line2" d="M1180,430 C1340,380 1460,330 1600,290" fill="none" stroke="#f6b26b" stroke-width="9" stroke-linecap="round" stroke-dasharray="4 24" />
+          <circle id="s17-c1" cx="200" cy="800" r="24" fill="#f6b26b" />
+          <circle id="s17-c2" cx="780" cy="590" r="24" fill="#f6b26b" />
+          <circle id="s17-c3" cx="1600" cy="290" r="24" fill="none" stroke="#f6b26b" stroke-width="7" />
+        </svg>
+        <div class="s17-wp" id="s17-w1" style="left:150px;top:850px">Consultation<small>Accompagner les entreprises</small></div>
+        <div class="s17-wp" id="s17-w2" style="left:830px;top:600px">Besoins du terrain<small>Identifier les besoins récurrents</small></div>
+        <div class="s17-wp" id="s17-w3" style="left:1100px;top:395px;width:700px;text-align:right">Produits<small>Concevoir ses propres solutions</small></div>
+      </div>
+
+      <div id="s17-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="3.2" data-track-index="3"></div>
+      <div id="s17-act" class="act clip" data-start="0.8" data-duration="2.9" data-track-index="4">
+        <div class="act-num">Acte VIII</div>
+        <div class="act-rule"></div>
+        <div class="act-title">La liberté de créer</div>
+      </div>
+      <div id="s17-c1x" class="v5-cap clip" data-start="3.9" data-duration="2.2" data-track-index="5">
+        <b>Construire sa propre entreprise</b>
+      </div>
+      <div id="s17-c2x" class="v5-cap clip" data-start="6.2" data-duration="4.0" data-track-index="5">
+        <b>Accompagner les</b>
+        <span>petites, moyennes et grandes entreprises</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s17-x");
+      const tl = gsap.timeline({ paused: true });
+      // voice (V3 line, from 1.0): 4.2 « Construire sa propre entreprise », 6.3 « Accompagner les petites, moyennes et grandes
+      // entreprises », 11.2 « en associant développement logiciel et intelligence artificielle », 15.4 « consultation »,
+      // 17.0 « besoins du terrain », 18.2 « concevoir progressivement ses propres produits »
+
+      // ---- 3D (V3): software engineering, cloud & DevOps and AI converge; canvas local 0 → 4.8 = scene 10.4 → 15.2 ----
+      const BG = "assets/shots/s17a.png";
+      FX.preload(BG);
+      function build() {
+        if (!FX.ready(BG)) return null;
+        const { scene, camera } = FX.stage(40);
+        FX.backdrop(scene, BG, { z: -10, h: 16, dim: "rgba(30,14,10,0.7)" });
+        FX.lights(scene, 0xffd2a0, 0xffe6c8, 0.5);
+        camera.position.set(0, 0.2, 7.2);
+        camera.lookAt(0, 0, 0);
+        const defs = [["Génie logiciel", "#e8a951", Math.PI / 2], ["Cloud & DevOps", "#4c8df6", Math.PI / 2 + (2 * Math.PI) / 3], ["Intelligence artificielle", "#8b7cf6", Math.PI / 2 + (4 * Math.PI) / 3]];
+        const orbs = defs.map(([l, c, a]) => ({ n: FX.makeNode(scene, { r: 0.42, color: c, ei: 0.5, label: l, lh: 0.34, haloOp: 0.6 }), a }));
+        const rings = defs.map(([, c], i) => {
+          const m = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.012, 8, 120), new THREE.MeshBasicMaterial({ color: c, transparent: true, toneMapped: false }));
+          m.rotation.set(1.2 + i * 0.5, i * 0.9, 0);
+          scene.add(m);
+          return m;
+        });
+        const core = FX.makeNode(scene, { r: 0.55, color: "#e9c46a", ei: 0.7, haloOp: 0.7, haloScale: 4 });
+        return {
+          scene, camera,
+          update(t) {
+            const conv = FX.ease.io(FX.seg(t, 1.9, 3.6));
+            const rad = FX.lerp(2.5, 0.0, conv);
+            orbs.forEach((o, i) => {
+              const a = o.a + t * 0.25;
+              o.n.g.position.set(Math.cos(a) * rad * 1.3, Math.sin(a) * rad * 0.8, 0);
+              FX.setNode(o.n, FX.seg(t, 0.05 + i * 0.2, 0.5 + i * 0.2) * (1 - FX.seg(t, 3.3, 3.7)));
+              if (o.n.label) o.n.label.material.opacity *= 1 - conv;
+            });
+            FX.setNode(core, FX.seg(t, 3.4, 4.0));
+            rings.forEach((r, i) => {
+              const k = FX.ease.out(FX.seg(t, 3.6 + i * 0.1, 4.2 + i * 0.1));
+              r.scale.setScalar(Math.max(0.001, k));
+              r.material.opacity = k * 0.9;
+              r.rotation.z = t * (0.3 + i * 0.1);
+            });
+            camera.position.z = 7.2 - 0.8 * FX.ease.sine(t / 4.8);
+          },
+        };
+      }
+      const v = FX.view(document.getElementById("s17-cv"), build);
+
+      DOC.shot(tl, R, "s17a", 0, 10.4, { fadeIn: 0, scale: [1.0, 1.08], x: [0, -1] });
+      tl.fromTo("#s17-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+      tl.to("#s17-scrimt", { opacity: 0, duration: 0.4 }, 3.4);
+      DOC.act(tl, R, "#s17-act", 0.8, 2.5);
+      DOC.show(tl, R, "#s17-c1x", 3.9, { y: 14, out: 5.8 });
+      DOC.show(tl, R, "#s17-c2x", 6.2, { y: 14, out: 9.9 });
+      DOC.drive(tl, v, 10.4, 4.8);
+      DOC.show(tl, R, "#s17-ptitle", 15.25);
+      tl.fromTo("#s17-c1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 15.5);
+      DOC.show(tl, R, "#s17-w1", 15.6);
+      tl.fromTo("#s17-line1", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" }, 15.8);
+      tl.fromTo("#s17-c2", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 17.0);
+      DOC.show(tl, R, "#s17-w2", 17.1);
+      tl.fromTo("#s17-line2", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 18.0);
+      tl.fromTo("#s17-c3", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 18.5);
+      DOC.show(tl, R, "#s17-w3", 18.6);
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>

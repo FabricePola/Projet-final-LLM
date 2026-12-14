@@ -1,0 +1,91 @@
+{
+  "titre": "Cameroun : un continent dans un pays",
+  "version": "V2",
+  "fichier": "Cameroun_Un_Continent_Dans_Un_Pays_V2",
+  "duree": 90, "fps": 30, "largeur": 1920, "hauteur": 1080,
+  "_conventions": "Temps en secondes GLOBALES. plans[].seg = segment de clips.json ; in = point d'entrée dans le segment (s) ; vitesse = lecture constante (1 = vitesse Kling) ; fondu = fondu d'ouverture (s), absent = coupe franche. remplacer_par : si ce fichier existe dans assets/kling/, il remplace automatiquement le segment.",
+  "scenes": [
+    { "id": "s01", "nom": "Introduction", "hote": 0, "debut": 0, "fin": 8,
+      "plans": [
+        { "id": "p01", "plan": "P01", "nom": "Survol d'ouverture (chutes et forêt, substitution)", "debut": 0, "fin": 1.0, "seg": "ekom1-aerien", "in": 0, "vitesse": 0.72, "fondu": 0.35, "noir": true, "remplacer_par": "scene-01-introduction/P01.mp4" },
+        { "id": "p02", "plan": "P02+P03", "nom": "L'avatar contemple, se tourne et invite", "debut": 1.0, "fin": 6.7, "seg": "conclusion2", "in": 0, "vitesse": 0.87 }
+      ],
+      "carte": { "duree": 1.65, "de": "rhumsiki", "vers": "rhumsiki", "vus": [], "label": "Rhumsiki", "region": "Extrême-Nord" } },
+    { "id": "s02", "nom": "Rhumsiki", "hote": 7.8, "debut": 8, "fin": 16,
+      "titre": { "nom": "Rhumsiki", "ligne": "Extrême-Nord", "debut": 8.7, "tenue": 3.4 },
+      "plans": [
+        { "id": "p04a", "plan": "P04", "nom": "Formations rocheuses", "debut": 7.8, "fin": 8.85, "seg": "conclusion1-rochers", "in": 0, "vitesse": 0.72, "fondu": 0.2, "remplacer_par": "scene-02-rhumsiki/P04.mp4" },
+        { "id": "p04b", "plan": "P04", "nom": "L'avatar ouvre les bras devant le rocher", "debut": 8.85, "fin": 9.95, "seg": "conclusion1-bras", "in": 0, "vitesse": 0.72 },
+        { "id": "p05", "plan": "P05", "nom": "Échange avec les habitants : le plat offert", "debut": 9.95, "fin": 13.0, "seg": "gastro3-service", "in": 0, "vitesse": 0.79, "remplacer_par": "scene-02-rhumsiki/P05.mp4" },
+        { "id": "p06", "plan": "P06", "nom": "Village et habitantes", "debut": 13.0, "fin": 14.6, "seg": "conclusion1-village", "in": 0, "vitesse": 0.6, "remplacer_par": "scene-02-rhumsiki/P06.mp4" }
+      ],
+      "carte": { "duree": 1.6, "de": "rhumsiki", "vers": "waza", "vus": [], "label": "Waza", "region": "Extrême-Nord" } },
+    { "id": "s03", "nom": "Parc national de Waza", "hote": 15.7, "debut": 16, "fin": 28,
+      "titre": { "nom": "Parc national de Waza", "ligne": "Extrême-Nord", "debut": 16.6, "tenue": 3.3 },
+      "plans": [
+        { "id": "p07", "plan": "P07", "nom": "La savane et ses animaux", "debut": 15.7, "fin": 18.9, "seg": "waza1-savane", "in": 0, "vitesse": 0.93, "fondu": 0.25 },
+        { "id": "p08", "plan": "P08", "nom": "Safari en jeep", "debut": 18.9, "fin": 23.9, "seg": "waza2", "in": 0, "vitesse": 1.0 },
+        { "id": "p09a", "plan": "P09", "nom": "Les visiteurs réagissent", "debut": 23.9, "fin": 26.0, "seg": "waza1-visiteurs", "in": 0, "vitesse": 0.92 },
+        { "id": "p09b", "plan": "P09", "nom": "Les éléphants en marche", "debut": 26.0, "fin": 27.0, "seg": "conclusion1-elephants", "in": 0, "vitesse": 0.75 }
+      ],
+      "carte": { "duree": 1.25, "de": "waza", "vers": "foumban", "vus": ["rhumsiki"], "label": "Foumban", "region": "Ouest" } },
+    { "id": "s04", "nom": "Foumban", "hote": 27.7, "debut": 28, "fin": 40,
+      "titre": { "nom": "Foumban", "ligne": "Ouest", "debut": 28.6, "tenue": 3.0 },
+      "plans": [
+        { "id": "p10", "plan": "P10", "nom": "Le palais des rois Bamoun", "debut": 27.7, "fin": 32.0, "seg": "foumban3", "in": 0.2, "vitesse": 0.96, "fondu": 0.25 },
+        { "id": "p11", "plan": "P11", "nom": "Les artisans au travail", "debut": 32.0, "fin": 35.75, "seg": "foumban2", "in": 0.2, "vitesse": 0.96 },
+        { "id": "p12", "plan": "P12", "nom": "Accueil au palais en tenue bamoun", "debut": 35.75, "fin": 39.0, "seg": "foumban1", "in": 0, "vitesse": 0.96 }
+      ],
+      "carte": { "duree": 1.25, "de": "foumban", "vers": "ekom", "vus": ["rhumsiki", "waza"], "label": "Chutes d'Ekom-Nkam", "region": "Littoral" } },
+    { "id": "s05", "nom": "Chutes d'Ekom-Nkam", "hote": 39.7, "debut": 40, "fin": 50,
+      "titre": { "nom": "Chutes d'Ekom-Nkam", "ligne": "Littoral", "debut": 40.5, "tenue": 2.8 },
+      "plans": [
+        { "id": "p13", "plan": "P13", "nom": "Les marcheurs approchent dans la brume", "debut": 39.7, "fin": 41.4, "seg": "ekom1-marche", "in": 0, "vitesse": 0.82, "fondu": 0.25 },
+        { "id": "p14a", "plan": "P14", "nom": "Les chutes au cœur de la forêt", "debut": 41.4, "fin": 42.45, "seg": "ekom1-aerien", "in": 0, "vitesse": 0.71 },
+        { "id": "p14b", "plan": "P14", "nom": "Révélation des deux chutes", "debut": 42.45, "fin": 43.5, "seg": "ekom2-chutes", "in": 0, "vitesse": 0.72 },
+        { "id": "p15", "plan": "P15", "nom": "L'avatar présente les chutes", "debut": 43.5, "fin": 49.0, "seg": "ekom3", "in": 0, "vitesse": 0.91 }
+      ],
+      "carte": { "duree": 1.25, "de": "ekom", "vers": "fako", "vus": ["rhumsiki", "waza", "foumban"], "label": "Mont Cameroun", "region": "Sud-Ouest" } },
+    { "id": "s06", "nom": "Mont Cameroun", "hote": 49.7, "debut": 50, "fin": 60,
+      "titre": { "nom": "Mont Cameroun", "ligne": "Sud-Ouest", "debut": 50.6, "tenue": 3.2 },
+      "plans": [
+        { "id": "p16", "plan": "P16+P17", "nom": "L'ascension, une main sur l'épaule", "debut": 49.7, "fin": 54.75, "seg": "mont1", "in": 0, "vitesse": 0.98, "fondu": 0.25 },
+        { "id": "p17", "plan": "P17", "nom": "Le guide montre la voie", "debut": 54.75, "fin": 56.0, "seg": "mont2-pente", "in": 0.35, "vitesse": 0.95 },
+        { "id": "p18", "plan": "P18", "nom": "Au-dessus des nuages", "debut": 56.0, "fin": 59.0, "seg": "mont0", "in": 0.55, "vitesse": 1.0 }
+      ],
+      "carte": { "duree": 1.25, "de": "fako", "vers": "kribi", "vus": ["rhumsiki", "waza", "foumban", "ekom"], "label": "Kribi", "region": "Sud" } },
+    { "id": "s07", "nom": "Kribi et les chutes de la Lobé", "hote": 59.7, "debut": 60, "fin": 72,
+      "titre": { "nom": "Kribi et les chutes de la Lobé", "ligne": "Sud", "debut": 60.6, "tenue": 3.4 },
+      "plans": [
+        { "id": "p19a", "plan": "P19", "nom": "Accueil sur la plage", "debut": 59.7, "fin": 61.75, "seg": "kribi1-accueil", "in": 0, "vitesse": 0.94, "fondu": 0.25 },
+        { "id": "p19b", "plan": "P19", "nom": "Marche sur la plage, pirogue et enfants", "debut": 61.75, "fin": 64.5, "seg": "kribi1-marche", "in": 0, "vitesse": 0.94 },
+        { "id": "p20", "plan": "P20", "nom": "La Lobé se jette dans l'Atlantique", "debut": 64.5, "fin": 68.3, "seg": "kribi2", "in": 0, "vitesse": 0.96, "fondu": 0.2 },
+        { "id": "p21", "plan": "P21", "nom": "Les pêcheurs, le filet, le poisson frais", "debut": 68.3, "fin": 72.0, "seg": "kribi3", "in": 1.4, "vitesse": 0.97 }
+      ] },
+    { "id": "s08", "nom": "Gastronomie", "hote": 71.75, "debut": 72, "fin": 82,
+      "titre": { "nom": "Les saveurs du Cameroun", "ligne": "Ndolé · Poulet DG · Poisson braisé · Plantains", "debut": 72.5, "tenue": 3.4 },
+      "plans": [
+        { "id": "p22a", "plan": "P22", "nom": "Du poisson frais au poisson braisé (match cut)", "debut": 71.75, "fin": 74.0, "seg": "gastro1-braise", "in": 0, "vitesse": 1.0, "fondu": 0.25 },
+        { "id": "p22b", "plan": "P22", "nom": "Ndolé, poulet DG, poisson braisé", "debut": 74.0, "fin": 76.25, "seg": "gastro1-plats", "in": 0, "vitesse": 1.0 },
+        { "id": "p23a", "plan": "P23", "nom": "Dégustation du ndolé", "debut": 76.25, "fin": 78.25, "seg": "gastro2-bouchee", "in": 0.95, "vitesse": 1.0 },
+        { "id": "p23b", "plan": "P23", "nom": "Réaction satisfaite", "debut": 78.25, "fin": 79.45, "seg": "gastro2-reaction", "in": 0.95, "vitesse": 0.82 },
+        { "id": "p24", "plan": "P24", "nom": "Le partage autour de la table", "debut": 79.45, "fin": 82.0, "seg": "gastro3-table", "in": 0, "vitesse": 0.97 }
+      ] },
+    { "id": "s09", "nom": "Conclusion", "hote": 82, "debut": 82, "fin": 90,
+      "plans": [
+        { "id": "p25a", "plan": "P25", "nom": "Rappel : Waza", "debut": 82.0, "fin": 82.5, "seg": "waza2", "in": 2.6, "vitesse": 1.0 },
+        { "id": "p25b", "plan": "P25", "nom": "Rappel : Foumban", "debut": 82.5, "fin": 83.0, "seg": "foumban1", "in": 4.1, "vitesse": 1.0 },
+        { "id": "p25c", "plan": "P25", "nom": "Rappel : les chutes", "debut": 83.0, "fin": 83.5, "seg": "conclusion1-chutes", "in": 0.15, "vitesse": 1.0 },
+        { "id": "p25d", "plan": "P25", "nom": "Rappel : mont Cameroun", "debut": 83.5, "fin": 84.0, "seg": "mont0", "in": 4.2, "vitesse": 1.0 },
+        { "id": "p25e", "plan": "P25", "nom": "Rappel : la Lobé", "debut": 84.0, "fin": 84.5, "seg": "kribi2", "in": 4.2, "vitesse": 1.0 },
+        { "id": "p25f", "plan": "P25", "nom": "Rappel : la plage, ensemble", "debut": 84.5, "fin": 85.0, "seg": "conclusion1-plage", "in": 0.2, "vitesse": 1.0 },
+        { "id": "p26", "plan": "P26+P27", "nom": "Le salut, la caméra s'élève sur la baie", "debut": 85.0, "fin": 90.0, "seg": "conclusion3", "in": 0, "vitesse": 1.0 }
+      ],
+      "final": { "nom": "CAMEROUN", "slogan": "UN CONTINENT DANS UN PAYS", "appel": "À VOUS DE LE DÉCOUVRIR.", "voile": 86.8, "nomA": 87.05, "filet": 87.25, "sloganA": 87.4, "appelA": 87.8 } }
+  ],
+  "narration": [
+    { "id": "n01", "debut": 2.4 }, { "id": "n02", "debut": 8.7 }, { "id": "n03", "debut": 17.4 },
+    { "id": "n04", "debut": 29 }, { "id": "n05", "debut": 43.6 }, { "id": "n06", "debut": 51 },
+    { "id": "n07", "debut": 61 }, { "id": "n08", "debut": 74 }, { "id": "n09", "debut": 83 }
+  ]
+}

@@ -1,0 +1,56 @@
+<!--
+  m6a — Du style du documentaire au making-of · référence 5 prolongée · V3 : hôte à 43,875 s (locaux = global − 43,875),
+  coupe franche depuis m5 0,31 s avant « J'ai demandé » ; coupe vers l'extrait du documentaire (m6b) à 4,5833 s local
+  (48,4583 s), juste après la fin de la ligne.
+  Plan parlant régénéré pour la V3 (assets/presenter/m6a3.mp4, généré depuis pA sur la ligne v6a entière, narration V2
+  de 49,958 s à 54,625 s) ; V4 : bureau sans moniteurs (m6a3-clean.mp4, scripts/remove-screens.py). Le personnage est au
+  repos à la coupe, lève le bras (1,75 s) et désigne la carte (2,0 → 3,75 s), puis revient à la caméra.
+  La demande réelle (echange_claude_production.md, ligne 5921) surgit en grand, à droite, là où il désigne,
+  réduite au passage utile (17 mots), « tu m'extrais des caractéristiques » puis « les mêmes effets visuels » surlignés :
+  2,6 s de lecture avant la coupe.
+  Voix v6a (44,1667 s global) : début de parole 0,31 · « Claude » 1,23 · fin de parole 4,43 (locaux).
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #e9c46a; }
+    #m6a-cam { transform-origin: 0 0; }
+    #m6a-card { position: absolute; left: 1030px; top: 170px; width: 840px; padding: 30px 36px 34px; border-radius: 22px; background: rgba(10,16,28,.95); border: 1.5px solid rgba(255,255,255,.14); box-shadow: 0 26px 64px rgba(0,0,0,.55); transform-origin: 30% 60%; }
+    #m6a-card .k { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 0.2em; text-transform: uppercase; color: #e9c46a; }
+    #m6a-card .src { font-family: "Inter", sans-serif; font-size: 28px; color: rgba(255,255,255,.72); margin-top: 8px; }
+    #m6a-card .q { font-family: "Inter", sans-serif; font-weight: 500; font-size: 48px; line-height: 1.3; color: #fff; margin-top: 22px; isolation: isolate; }
+    #m6a-card .hl-bar { top: 6%; bottom: 0; }
+  </style>
+  <div id="root" data-composition-id="m6a" data-layout-allow-overlap data-width="1920" data-height="1080" data-duration="4.625">
+    <div id="m6a-x" class="fx">
+      <div id="m6a-cam" class="cam">
+        <video id="m6a-v" class="clip plate" src="assets/presenter/m6a3-v5.mp4" muted playsinline data-start="0" data-duration="4.625" data-track-index="1"></video>
+      </div>
+      <div class="card-wrap" id="m6a-cw">
+        <div id="m6a-card" class="clip" data-start="0" data-duration="4.625" data-track-index="4">
+          <div class="k">Demande à Claude</div>
+          <div class="src">echange_claude_production.md · ligne 5921</div>
+          <div class="q">« …<span class="hl">tu m'extrais des caractéristiques<span class="hl-bar" id="m6a-b1"></span></span> qui me permettront de reproduire, dans les mêmes formats, <span class="hl">les mêmes effets visuels<span class="hl-bar" id="m6a-b2"></span></span>… »</div>
+        </div>
+      </div>
+      <div class="chip clip" id="m6a-cl" style="left:1030px; top:60px; --brand:#d97757" data-start="0" data-duration="4.625" data-track-index="2">
+        <div class="chip-in"><div class="chip-logo"><img src="assets/brand/claude.svg" alt="" style="width:52px;height:52px" /></div><div class="chip-name">Claude</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("m6a-x");
+      const tl = gsap.timeline({ paused: true });
+      // coupe franche depuis m5 (même bureau) ; cadre légèrement resserré, le visage reste libre
+      tl.set("#m6a-x", { opacity: 1 }, 0);
+      const at = (px, py, k) => ({ x: 960 - k * px, y: 540 - k * py, scale: k });
+      tl.fromTo("#m6a-cam", at(960, 520, 1.06), { ...at(930, 520, 1.1), duration: 4.625, ease: "sine.inOut" }, 0);
+      MO.chip(tl, R.querySelector("#m6a-cl"), 1.0, { float: false });
+      // le passage utile surgit là où il désigne, en grand, et reste lisible jusqu'à la coupe
+      tl.fromTo("#m6a-card", { opacity: 0, scale: 0.45, x: -60, y: 120 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.55, ease: "power3.out" }, 1.4);
+      tl.fromTo("#m6a-b1", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 2.05);
+      tl.fromTo("#m6a-b2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 2.7);
+      window.__timelines["m6a"] = tl;
+    })();
+  </script>
+</template>

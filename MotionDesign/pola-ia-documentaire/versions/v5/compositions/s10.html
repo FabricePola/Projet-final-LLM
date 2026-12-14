@@ -1,0 +1,92 @@
+<!-- V5 — Canada. CV Québec gets one readable example: one criterion, two clearly fictitious profiles and the
+     difference that explains the selection (labelled « Exemple fictif »). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050b16; --accent: #5b8fd9; }
+    #s10-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, #10284a 0%, #071222 55%, #03070e 100%); }
+    #s10-cvx { position: absolute; inset: 0; }
+    #s10-cvx .hd { position: absolute; left: 112px; top: 64px; }
+    #s10-crit { position: absolute; left: 112px; top: 270px; right: 112px; padding: 24px 34px; border-radius: 20px; background: rgba(255,209,102,0.12); border: 3px solid #ffd166; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 52px; color: #fff; }
+    #s10-crit span { color: #ffd166; }
+    .s10-p { position: absolute; top: 430px; width: 790px; height: 360px; border-radius: 26px; background: #f4f6f9; padding: 30px 40px; font-family: "Inter", sans-serif; color: #1d2633; border: 6px solid transparent; }
+    .s10-p .nm { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 54px; }
+    .s10-p .nm small { font-family: "Inter"; font-weight: 600; font-size: 34px; color: #6a7685; margin-left: 12px; }
+    .s10-p .xp { margin-top: 26px; font-size: 48px; font-weight: 600; }
+    .s10-p .xp b { font-family: "Montserrat"; font-weight: 900; font-size: 64px; }
+    .s10-p .vd { margin-top: 30px; display: inline-block; padding: 12px 28px; border-radius: 40px; font-family: "Montserrat"; font-weight: 800; font-size: 44px; }
+    #s10-pa .vd { background: #3fae6a; color: #fff; }
+    #s10-pb .vd { background: #c9d0d9; color: #3a4552; }
+    #s10-why { position: absolute; left: 112px; top: 840px; right: 112px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 48px; color: #fff; }
+    #s10-why b { color: #ffd166; }
+    #s10-fict { position: absolute; right: 112px; top: 90px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080" data-duration="16.5">
+    <div id="s10-x" class="fx">
+      <div id="s10-sky" class="clip" data-start="0" data-duration="5.0" data-track-index="0"></div>
+      <canvas id="s10-cv" class="clip fx" width="1920" height="1080" data-start="0" data-duration="5.0" data-track-index="1"></canvas>
+      <div class="shotwrap" id="s10a-w"><video id="s10a" class="clip" src="assets/shots/s10a.mp4" muted playsinline data-start="5.0" data-duration="2.4" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s10b-w"><video id="s10b" class="clip" src="assets/shots/s10b.mp4" muted playsinline data-start="7.4" data-duration="2.2" data-track-index="1"></video></div>
+      <div id="s10-cvx" class="clip" data-start="9.6" data-duration="6.9" data-track-index="2">
+        <div class="v5-bg"></div>
+        <div class="hd"><div class="v5-kick">Projet CV Québec</div><div class="v5-title">Sélectionner des candidatures</div></div>
+        <div id="s10-fict" class="v5-tag">Exemple fictif</div>
+        <div id="s10-crit">Critère du poste : <span>au moins 5 ans d'expérience en .NET</span></div>
+        <div class="s10-p" id="s10-pa" style="left:112px"><div class="nm">Profil A <small>(fictif)</small></div><div class="xp"><b>6 ans</b> d'expérience .NET</div><div class="vd">✓ Retenu</div></div>
+        <div class="s10-p" id="s10-pb" style="left:1018px"><div class="nm">Profil B <small>(fictif)</small></div><div class="xp"><b>2 ans</b> d'expérience .NET</div><div class="vd">Non retenu</div></div>
+        <div id="s10-why">La différence : <b>seul le profil A atteint les 5 ans exigés.</b></div>
+      </div>
+
+      <div id="s10-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="3.8" data-track-index="3"></div>
+      <div id="s10-act" class="act clip" data-start="0.8" data-duration="3.6" data-track-index="4">
+        <div class="act-num">Acte V</div>
+        <div class="act-rule"></div>
+        <div class="act-title">La maturité professionnelle</div>
+      </div>
+      <div id="s10-co" class="v5-cap clip" data-start="5.6" data-duration="3.9" data-track-index="5">
+        <b>Fujitsu Consulting Canada</b>
+        <span>Québec · depuis août 2023</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s10-x");
+      const tl = gsap.timeline({ paused: true });
+      const g = FX.view(document.getElementById("s10-cv"), () =>
+        FX.globe({
+          highlight: ["480", "124"],
+          pal: { ocean: "#0a1d36", land: "#27405f", border: "#46668f", hi: "#5b8fd9" },
+          cam: [
+            [0, [-19, 55, 2.3]],
+            [2.3, [10, -5, 3.3]],
+            [5.0, [45.5, -70.5, 1.85]],
+          ],
+          arcs: [{ from: "maurice", to: "quebec", t0: 0.6, t1: 4.2, color: "#ffd28a", h: 0.42 }],
+          pins: [
+            { city: "maurice", t: 0.1, label: "Île Maurice" },
+            { city: "quebec", t: 4.1, label: "Québec, Canada" },
+          ],
+        }),
+      );
+      tl.fromTo("#s10-cv", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 0);
+      tl.fromTo("#s10-sky", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 0);
+      DOC.drive(tl, g, 0, 5.0);
+      DOC.shot(tl, R, "s10a", 5.0, 2.4, { fadeIn: 0, scale: [1.0, 1.05] });
+      DOC.shot(tl, R, "s10b", 7.4, 2.2, { fadeIn: 0, scale: [1.0, 1.04] });
+      tl.fromTo("#s10-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s10-scrimt", { opacity: 0, duration: 0.4 }, 4.0);
+      DOC.act(tl, R, "#s10-act", 0.8, 3.1);
+      DOC.show(tl, R, "#s10-co", 5.6, { y: 14, out: 9.1 });
+      // example (voice: 9.2 « application de sélection de curriculum vitae »)
+      tl.fromTo("#s10-cvx .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 9.65);
+      DOC.show(tl, R, "#s10-fict", 9.8, { y: 0 });
+      tl.fromTo("#s10-crit", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 10.3);
+      tl.fromTo(["#s10-pa", "#s10-pb"], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.25 }, 11.2);
+      tl.fromTo(".s10-p .vd", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 12.6);
+      tl.fromTo("#s10-pa", { borderColor: "rgba(63,174,106,0)" }, { borderColor: "rgba(63,174,106,1)", duration: 0.3 }, 12.6);
+      tl.to("#s10-pb", { opacity: 0.55, duration: 0.4 }, 12.8);
+      tl.fromTo("#s10-why", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 13.4);
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

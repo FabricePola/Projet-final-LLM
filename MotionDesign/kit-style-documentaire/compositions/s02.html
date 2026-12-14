@@ -1,0 +1,69 @@
+<!--
+  MODÈLE 2 — « GLOBE » (changement de pays / d'acte géographique)
+  Globe 3D (Natural Earth) : pays surlignés, caméra en 1 seul mouvement lent, arc lumineux entre deux
+  villes avec épingles et étiquettes, puis fondu vers le plan d'arrivée + bloc « lieu / dates ».
+  À adapter : highlight (codes pays ISO numériques : 120 Cameroun, 250 France, 480 Maurice,
+  124 Canada, 840 États-Unis…), villes (clé de FX.CITIES ou [lat, lon]), cam [[t, [lat, lon, distance]]].
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050b16; --accent: #4c8df6; }
+    #s02-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, #10284a 0%, #071222 55%, #03070e 100%); }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="12.5">
+    <div id="s02-x" class="fx">
+      <div id="s02-sky" class="clip" data-start="0" data-duration="6.6" data-track-index="0"></div>
+      <canvas id="s02-cv" class="clip fx" width="1920" height="1080" data-start="0" data-duration="6.6" data-track-index="1"></canvas>
+      <div class="shotwrap" id="s02a-w"><video id="s02a" class="clip" src="assets/exemple/plan-paysage.mp4" muted playsinline data-start="6.2" data-duration="6.3" data-track-index="2"></video></div>
+
+      <div id="s02-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.4" data-track-index="3"></div>
+      <div id="s02-act" class="act clip" data-start="0.8" data-duration="4.2" data-track-index="4">
+        <div class="act-num">Acte II</div>
+        <div class="act-rule"></div>
+        <div class="act-title">L'international</div>
+      </div>
+      <div id="s02-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="6.4" data-duration="5.6" data-track-index="3"></div>
+      <div id="s02-co" class="info clip" data-start="6.6" data-duration="5.4" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Nom de l'entreprise</div>
+        <div class="info-line reveal">Paris, France · 2021–2023</div>
+        <div class="info-tech reveal" data-at="7.6">Projet pour un client</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s02-x");
+      const tl = gsap.timeline({ paused: true });
+      const PARIS = [48.857, 2.352];
+      const g = FX.view(document.getElementById("s02-cv"), () =>
+        FX.globe({
+          highlight: ["120", "250"],
+          pal: { ocean: "#0a1d36", land: "#27405f", border: "#46668f", hi: "#e8a951" },
+          // temps en secondes depuis le début du canvas : [lat, lon, distance caméra]
+          cam: [
+            [0, [8, 14, 2.55]],
+            [3.0, [28, 9, 3.05]],
+            [6.6, [44, 4, 1.9]],
+          ],
+          arcs: [{ from: "douala", to: PARIS, t0: 1.0, t1: 4.6, color: "#ffd28a" }],
+          pins: [
+            { city: "douala", t: 0.3, label: "Cameroun" },
+            { city: PARIS, t: 4.5, label: "France" },
+          ],
+        }),
+      );
+      tl.fromTo("#s02-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      tl.fromTo("#s02-sky", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      DOC.drive(tl, g, 0, 6.6); // la 3D n'est calculée que pendant [0 ; 6,6 s]
+      DOC.shot(tl, R, "s02a", 6.2, 6.3, { fadeIn: 0.5, scale: [1.0, 1.06], x: [0, 1] });
+      tl.fromTo("#s02-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s02-scrimt", { opacity: 0, duration: 0.5 }, 4.5);
+      DOC.act(tl, R, "#s02-act", 0.8, 3.3);
+      tl.fromTo("#s02-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.4);
+      tl.to("#s02-scrim", { opacity: 0, duration: 0.4 }, 11.6);
+      DOC.info(tl, R, "#s02-co", 6.7, 4.8); // sort à 11,5 s, avant le fondu vers la scène suivante
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

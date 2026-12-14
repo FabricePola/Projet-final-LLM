@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050b16; --accent: #4c8df6; }
+    #s08-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, #10284a 0%, #071222 55%, #03070e 100%); }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080" data-duration="12.0">
+    <div id="s08-x" class="fx">
+      <div id="s08-sky" class="clip" data-start="0" data-duration="5.2" data-track-index="0"></div>
+      <canvas id="s08-cv" class="clip fx" width="1920" height="1080" data-start="0" data-duration="5.2" data-track-index="1"></canvas>
+      <div class="shotwrap" id="s08a-w"><video id="s08a" class="clip" src="assets/shots/s08a.mp4" muted playsinline data-start="5.2" data-duration="2.2" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s08b-w"><video id="s08b" class="clip" src="assets/shots/s08b.mp4" muted playsinline data-start="7.4" data-duration="4.6" data-track-index="1"></video></div>
+
+      <div id="s08-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="3.9" data-track-index="3"></div>
+      <div id="s08-act" class="act clip" data-start="0.8" data-duration="3.7" data-track-index="4">
+        <div class="act-num">Acte IV</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Une expertise sans frontières</div>
+      </div>
+      <div id="s08-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="5.2" data-duration="6.8" data-track-index="3"></div>
+      <div id="s08-co" class="info clip" data-start="5.3" data-duration="6.7" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Accenture</div>
+        <div class="info-line reveal">Île Maurice · 2021–2023</div>
+        <div class="info-tech reveal" data-at="6.3">Projet pour AXA France</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s08-x");
+      const tl = gsap.timeline({ paused: true });
+      const g = FX.view(document.getElementById("s08-cv"), () =>
+        FX.globe({
+          highlight: ["120", "480"],
+          pal: { ocean: "#0a1d36", land: "#27405f", border: "#46668f", hi: "#e8a951" },
+          cam: [
+            [0, [8, 14, 2.55]],
+            [2.6, [-8, 38, 3.05]],
+            [5.2, [-19.5, 56.5, 1.85]],
+          ],
+          arcs: [{ from: "douala", to: "maurice", t0: 1.0, t1: 4.4, color: "#ffd28a" }],
+          pins: [
+            { city: "douala", t: 0.3, label: "Cameroun" },
+            { city: "maurice", t: 4.3, label: "Île Maurice" },
+          ],
+        }),
+      );
+      tl.fromTo("#s08-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      tl.fromTo("#s08-sky", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      DOC.drive(tl, g, 0, 5.2);
+      DOC.shot(tl, R, "s08a", 5.2, 2.2, { fadeIn: 0, scale: [1.0, 1.08] });
+      DOC.shot(tl, R, "s08b", 7.4, 4.6, { fadeIn: 0, scale: [1.0, 1.06], x: [0, 1] });
+      tl.fromTo("#s08-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s08-scrimt", { opacity: 0, duration: 0.4 }, 4.1);
+      DOC.act(tl, R, "#s08-act", 0.8, 3.1);
+      tl.fromTo("#s08-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.2);
+      DOC.info(tl, R, "#s08-co", 5.3, 6.1);
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

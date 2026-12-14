@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .vue { position: absolute; inset: 0; background: #000; }
+    .la { position: absolute; left: 0; top: 0; width: 1080px; height: 728px; transform-origin: 0 0; background: #f6f7fa; color: #1b2431; font: 400 32px/1 Inter, sans-serif; overflow: hidden; }
+    .la .barre { position: absolute; left: 0; top: 0; right: 0; height: 96px; background: #202c3b; }
+    .la .barre b { position: absolute; left: 38px; top: 32px; font: 700 36px/36px Montserrat, sans-serif; color: #fff; }
+    .la .onglet { position: absolute; top: 28px; height: 56px; font-weight: 700; font-size: 32px; line-height: 40px; color: #a3adba; } .la .onglet span { position: relative; color: #fff; }
+    .la .onglet i { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #eeb368; }
+    .la .onglet .on { position: absolute; inset: 0; }
+    .la .page { position: absolute; left: 44px; right: 44px; top: 96px; bottom: 0; }
+    .la h3 { position: absolute; left: 0; top: 36px; font: 700 40px/48px Montserrat, sans-serif; }
+    .la .rang { position: absolute; left: 0; right: 0; height: 80px; border-bottom: 2px solid #e2e3e6; line-height: 78px; padding-left: 8px; font-size: 34px; }
+    .la .rang span { position: absolute; right: 226px; font-weight: 700; } .la .rang span + span { right: 76px; } .la .rang em { position: absolute; right: 36px; top: 30px; width: 19px; height: 19px; border-radius: 50%; background: #3fab67; } .la .rang em.bas { background: #e05334; }
+    .la .tete { height: 60px; line-height: 58px; color: #5f6b7a; font-weight: 700; font-size: 28px; }
+    .la .cout { position: absolute; left: 0; right: 0; height: 72px; line-height: 72px; font-weight: 700; font-size: 34px; } .la .cout div { position: absolute; left: 270px; top: 8px; height: 56px; display: flex; transform-origin: 0 50%; } .la .cout s { display: block; height: 56px; }
+    .la .leg { position: absolute; left: 0; top: 440px; display: flex; gap: 38px; font-size: 28px; color: #4a5563; } .la .leg span::before { content: ""; display: inline-block; width: 22px; height: 22px; border-radius: 4px; background: var(--c); margin-right: 12px; vertical-align: -2px; }
+    .la .part { position: absolute; left: 30px; top: 222px; width: 260px; text-align: center; font: 700 62px/64px Montserrat, sans-serif; } .la .sous { position: absolute; left: 0; top: 428px; width: 320px; text-align: center; font-size: 30px; line-height: 40px; white-space: nowrap; color: #4a5563; }
+    .la .droite { position: absolute; left: 396px; right: 0; top: 120px; } .la .droite h4 { font: 700 32px/44px Inter, sans-serif; color: #c23f22; margin-bottom: 12px; }
+    .la .art { border-top: 2px solid #e2e3e6; padding: 22px 0; font-size: 34px; line-height: 44px; } .la .art b { display: block; } .la .art small { font-size: 29px; color: #4a5563; }
+    .la .verre { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,.14), rgba(255,255,255,0) 30%); box-shadow: inset 0 0 70px rgba(40,50,70,.16); }
+  </style>
+  <div id="root" data-composition-id="laptop" data-width="1920" data-height="1080">
+    <div id="laptop-vue" class="vue"><div class="cam" id="laptop-cam" data-layout-allow-overflow><img id="laptop-plaque" src="assets/plates/laptop.png" alt="" />
+      <div class="la" style="transform:matrix3d(0.99537037,0,0,0,-0.0405758579,0.960540136,0,-0.0000421129817,0,0,1,0,426,209,0,1)"><div class="barre"><b>MATRIIX</b><div class="onglet" style="left:278px">Stocks<div class="on" id="la-o1"><span>Stocks</span><i></i></div></div><div class="onglet" style="left:426px">Coûts<div class="on" id="la-o2"><span>Coûts</span><i></i></div></div><div class="onglet" style="left:560px">Rapports<div class="on" id="la-o3"><span>Rapports</span><i></i></div></div></div>
+        <div class="page" id="la-stocks"><h3>État des stocks</h3><div class="rang tete" style="top:108px">Article<span>Quantité</span><span>Seuil</span></div><div class="rang" style="top:168px">Matière première A<span>1 240</span><span>400</span><em></em></div><div class="rang" style="top:248px">Matière première B<span>310</span><span>350</span><em class="bas"></em></div><div class="rang" style="top:328px">Emballage carton<span>2 860</span><span>900</span><em></em></div><div class="rang" style="top:408px">Produit fini X<span>645</span><span>200</span><em></em></div><div class="rang" style="top:488px">Produit fini Y<span>128</span><span>150</span><em class="bas"></em></div></div>
+        <div class="page" id="la-couts"><h3>Coûts de fabrication</h3><div class="cout" style="top:132px">Produit fini X<div id="la-cout0"><s style="width:338px;background:#2f6ed6"></s><s style="width:178px;background:#f2b26a"></s><s style="width:86px;background:#40ab6a"></s><s style="width:75px;background:#9aa6b5"></s></div></div><div class="cout" style="top:224px">Produit fini Y<div id="la-cout1"><s style="width:278px;background:#2f6ed6"></s><s style="width:221px;background:#f2b26a"></s><s style="width:66px;background:#40ab6a"></s><s style="width:96px;background:#9aa6b5"></s></div></div><div class="cout" style="top:316px">Produit fini Z<div id="la-cout2"><s style="width:381px;background:#2f6ed6"></s><s style="width:134px;background:#f2b26a"></s><s style="width:101px;background:#40ab6a"></s><s style="width:59px;background:#9aa6b5"></s></div></div><div class="leg"><span style="--c:#2f6ed6">Matières</span><span style="--c:#f2b26a">Main-d'œuvre</span><span style="--c:#40ab6a">Énergie</span><span style="--c:#9aa6b5">Frais généraux</span></div></div>
+        <div class="page" id="la-rapports"><h3>Rapport personnalisé</h3><svg style="position:absolute;left:20px;top:114px" width="280" height="280" viewBox="-140 -140 280 280"><circle r="110" fill="none" stroke="#e0e4ea" stroke-width="44"/><circle id="la-anneau" r="110" fill="none" stroke="#2f6ed6" stroke-width="44" transform="rotate(-90)" stroke-dasharray="414.7 691.2"/></svg><div class="part">60 %</div><div class="sous">des articles<br>au-dessus du seuil</div><div class="droite"><h4>À réapprovisionner</h4><div class="art"><b>Matière première B</b><small>310 en stock, seuil 350</small></div><div class="art"><b>Produit fini Y</b><small>128 en stock, seuil 150</small></div></div></div>
+        <div class="verre"></div></div>
+    </div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#laptop-vue", { opacity: 0 }, { opacity: 1, duration: 0.416667, ease: "none" }, 0);
+      const montre = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, t);
+      const cache = (s, t) => tl.fromTo(s, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      cache("#la-o1, #la-stocks", 2.905); montre("#la-o2, #la-couts", 2.905); cache("#la-o2, #la-couts", 4.075); montre("#la-o3, #la-rapports", 4.075);
+      [0, 1, 2].forEach((i) => tl.fromTo("#la-cout" + i, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 2.905 + 0.04 + i * 0.07));
+      tl.fromTo("#la-anneau", { strokeDasharray: "0 691.2" }, { strokeDasharray: "414.7 691.2", duration: 0.6, ease: "power3.out" }, 4.075 + 0.05);
+      tl.fromTo("#laptop-cam", { x: -57.6, y: -53.6, scale: 1.06 }, { x: -194.4, y: -127.2, scale: 1.2, duration: 6.333333, ease: "sine.inOut" }, 0);
+      window.__timelines["laptop"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .ra-mx { position: absolute; left: 0; top: 0; width: 1080px; height: 728px; transform-origin: 0 0; background: #eef1f5; font-family: Inter, sans-serif; color: #1c2736; font-size: 28px; overflow: hidden; }
+    .ra-mx .barre { position: absolute; left: 0; top: 0; right: 0; height: 58px; background: #1f5fa8; color: #fff; font-weight: 700; line-height: 58px; padding-left: 24px; font-size: 28px; }
+    .ra-mx .cote { position: absolute; left: 0; top: 58px; bottom: 0; width: 212px; background: #dbe2eb; padding-top: 18px; }
+    .ra-mx .cote div { height: 62px; line-height: 62px; padding-left: 24px; }
+    .ra-mx .cote .on { background: #fff; font-weight: 700; color: #1f5fa8; }
+    .ra-mx .page { position: absolute; left: 212px; top: 58px; right: 0; bottom: 0; background: #fff; padding: 20px 32px; }
+    .ra-mx h3 { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
+    .ra-mx .rang { display: grid; grid-template-columns: 1fr 138px 138px 138px; height: 56px; line-height: 56px; border-bottom: 2px solid #e3e8ee; padding: 0 14px; }
+    .ra-mx .rang span + span { text-align: right; } .ra-mx .tete { color: #52616f; font-weight: 700; font-size: 26px; border-bottom-color: #aeb9c6; }
+    .ra-mx .reste { font-weight: 700; }
+    .ra-mx .cout { margin-top: 20px; } .ra-mx .cout .lig { display: flex; justify-content: space-between; height: 46px; line-height: 46px; padding: 0 14px; }
+    .ra-mx .cout .tot { font-weight: 700; background: #eef3fa; height: 54px; line-height: 54px; }
+    .ra-mx .note { position: absolute; right: 32px; bottom: 10px; font-size: 26px; color: #52616f; }
+    .ra-mx .tuile { height: 130px; line-height: 130px; margin-top: 18px; padding-left: 36px; font-size: 40px; font-weight: 700; background: #e7eef7; border-left: 10px solid #1f5fa8; }
+    .ra-mx .sur { position: relative; } .ra-mx .fond { position: absolute; inset: 0; background: #ffe0a6; } .ra-mx .sur > span { position: relative; }
+    .ra-mx .verre { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,.16), rgba(255,255,255,0) 30%); box-shadow: inset 0 0 60px rgba(40,50,70,.16); }
+    #ra-souris { position: absolute; left: 0; top: 0; width: 44px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="rapport" data-width="1920" data-height="1080">
+<div class="cam" id="rapport-cam" data-layout-allow-overflow><img id="rapport-plaque" src="assets/plates/laptop.png" alt="" />
+      <div class="ra-mx" style="transform:matrix3d(0.993518519,0,0,0,-0.0406491656,0.957763781,0,-0.0000421890666,0,0,1,0,427,210,0,1)">
+        <div class="barre">MATRIIX</div>
+        <div class="cote"><div>Saisie</div><div>Stock</div><div>Fabrication</div><div class="" id="ra-menu">Rapport</div></div>
+        <div class="page" id="ra-page"><h3>Rapport de l'atelier</h3>
+          <div class="rang tete"><span>Article</span><span>Entrées</span><span>Sorties</span><span>Reste</span></div>
+          <div class="rang sur" id="ra-r0"><i class="fond" id="ra-fond"></i><span>Cartons</span><span>40</span><span>15</span><span class="reste">25</span></div>
+          <div class="rang" id="ra-r1"><span>Étiquettes</span><span>500</span><span>180</span><span class="reste">320</span></div>
+          <div class="rang" id="ra-r2"><span>Ruban adhésif</span><span>60</span><span>22</span><span class="reste">38</span></div>
+          <div class="rang" id="ra-r3"><span>Caisses en bois</span><span>24</span><span>9</span><span class="reste">15</span></div>
+          <div class="cout" id="ra-cout"><h3>Coût de fabrication</h3><div class="lig"><span>Matières</span><span>96 000 FCFA</span></div><div class="lig"><span>Main-d'œuvre</span><span>42 000 FCFA</span></div><div class="lig tot sur"><i class="fond" id="ra-fond2"></i><span>Total</span><span>138 000 FCFA</span></div></div>
+          <div class="note">Données d'illustration</div>
+        </div>
+        <div class="page" id="ra-accueil"><h3>Modules installés</h3><div class="tuile">Saisie</div><div class="tuile">Stock</div><div class="tuile">Fabrication</div></div>
+        <div class="verre"></div>
+      </div>
+      <svg id="ra-souris" viewBox="0 0 22 30"><path d="M1 1v22l6-5 4 10 4-2-4-9h8z" fill="#fff" stroke="#111" stroke-width="1.6"/></svg>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ra-souris", { x: 900, y: 760 }, { x: 492, y: 474, duration: 0.75, ease: "power2.inOut" }, 0.1);
+      tl.fromTo("#ra-menu", { backgroundColor: "rgba(255,255,255,0)", color: "#1c2736" }, { backgroundColor: "rgba(255,255,255,1)", color: "#1f5fa8", duration: 0.05 }, 0.95);
+      tl.fromTo("#ra-accueil", { opacity: 1 }, { opacity: 0, duration: 0.001 }, 1.05);
+      tl.fromTo("#ra-page", { opacity: 0 }, { opacity: 1, duration: 0.001 }, 1.05);
+      ["#ra-r0", "#ra-r1", "#ra-r2", "#ra-r3"].forEach((s, i) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.15 + i * 0.1));
+      tl.fromTo("#ra-cout", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.6);
+      tl.fromTo("#ra-fond", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 2.05);
+      tl.fromTo("#ra-fond2", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 3.5);
+      tl.fromTo("#ra-souris", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 1.9);
+      tl.fromTo("#rapport-cam", { x: -98.2, y: -89.2, scale: 1.1 }, { ...{ x: -332.8, y: -176.8, scale: 1.28 }, duration: 7.2083, ease: "sine.inOut" }, 0);
+      window.__timelines["rapport"] = tl;
+    })();
+  </script>
+</template>

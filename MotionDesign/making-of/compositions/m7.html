@@ -1,0 +1,103 @@
+<!--
+  m7 — Contrôle qualité · référence 6 · V3 : hôte à 55,5417 s (locaux = global − 55,5417) ; fondu d'entrée depuis le
+  titre de 0,5583 à 0,8917 s local (56,1 → 56,433 s) ; coupe vers le premier extrait plein écran à 7,875 s local
+  (63,4167 s), 0,53 s après « Et voici le résultat » : plus d'attente, plus de passage par le moniteur.
+  Le personnage, face caméra au même bureau que m1, lève l'index sur le problème puis présente les cartes.
+  V4 : bureau sans moniteurs (assets/presenter/m7-clean.mp4 = m7.mp4 dont scripts/remove-screens.py a retiré les
+  deux écrans ; généré depuis pA, lèvres synchronisées sur v7). Le contenu des anciens écrans est retiré.
+  V3 : avant/après en grand, lisible d'un coup d'œil : trois images consécutives 02:13:01–02:13:03 (24 i/s) du premier
+  rendu v1 (renders/creer-l-intangible-pola-ia-1080p.mp4 : image noire au milieu = le flash) sur « flashs », puis la
+  demande réelle (echange_claude_production.md, ligne 3737), puis les mêmes images du rendu corrigé v2
+  (renders/creer-l-intangible-pola-ia-v2-1080p.mp4) sur « Et voici le résultat ».
+  Voix v7 (56,4917 s global) : début de parole 0,97 · « flashs » 3,00 · « Claude » 4,87 · « corriger » 5,47 ·
+  « Et voici le résultat » 6,41 · fin de parole 7,34 (locaux).
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #7ccf9b; }
+    #m7-req { left: 690px; top: 40px; width: 1190px; padding: 22px 30px; }
+    #m7-req .hd { display: flex; align-items: center; gap: 16px; }
+    #m7-req .hd img { width: 44px; height: 44px; }
+    #m7-req .card-k { color: #f0a487; font-size: 26px; }
+    #m7-req .q { font-family: "Inter", sans-serif; font-size: 32px; line-height: 1.35; color: #fff; margin-top: 12px; }
+    #m7-req .card-src { font-size: 24px; }
+    #m7-sent { position: absolute; right: 26px; top: 22px; padding: 8px 18px; border-radius: 12px; background: #1f6b3e; font-family: "Inter", sans-serif; font-weight: 700; font-size: 26px; color: #fff; }
+    #m7-cmp { left: 690px; top: 268px; width: 1190px; height: 748px; padding: 0; background: none; border: none; box-shadow: none; }
+    /* V3 : chaque rangée est sa propre carte ; « APRÈS » n'occupe pas d'espace vide avant d'apparaître */
+    .m7-row { position: absolute; left: 0; width: 1190px; height: 364px; box-sizing: border-box; padding: 20px 22px; border-radius: 20px;
+      background: rgba(10, 16, 28, 0.92); border: 1.5px solid rgba(255, 255, 255, 0.12); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5); }
+    #m7-r1 { top: 0; }
+    #m7-r2 { top: 384px; }
+    .m7-row .m7-fr { top: 82px; margin-left: 22px; }
+    .m7-lab { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 38px; color: #fff; display: flex; align-items: center; gap: 16px; letter-spacing: 0.04em; }
+    .m7-lab small { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); letter-spacing: 0; }
+    .m7-dot { width: 22px; height: 22px; border-radius: 50%; }
+    .m7-fr { position: absolute; top: 62px; width: 370px; }
+    .m7-fr .im { width: 370px; height: 208px; border-radius: 12px; overflow: hidden; border: 4px solid rgba(255,255,255,.2); }
+    .m7-fr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m7-fr .tc { font-family: "JetBrains Mono", monospace; font-size: 26px; color: rgba(255,255,255,.8); margin-top: 10px; }
+    .m7-fr .tc b { font-family: "Inter", sans-serif; font-weight: 800; font-size: 28px; }
+    #m7-bad .im { border: 6px solid #e5484d; }
+    #m7-bad .tc b { color: #ff7b7f; }
+    .m7-good .im { border-color: #3fae6a; }
+    #m7-fix .im { border-width: 6px; }
+    .m7-good .tc b { color: #6fdc98; }
+  </style>
+  <div id="root" data-composition-id="m7" data-layout-allow-overlap data-width="1920" data-height="1080" data-duration="8.0">
+    <div id="m7-x" class="fx">
+      <video id="m7-v" class="clip plate" src="assets/presenter/m7-v5.mp4" muted playsinline data-start="0" data-duration="8.0" data-track-index="2"></video>
+      <div class="scrim-tl clip" id="m7-scrim" data-start="0" data-duration="8.0" data-track-index="3"></div>
+
+      <div class="card clip" id="m7-req" data-start="0" data-duration="8.0" data-track-index="5">
+        <div class="hd"><img src="assets/brand/claude.svg" alt="" /><div class="card-k">Demande de correction à Claude</div></div>
+        <div class="q">« J'ai lu la vidéo. Elle flash à plusieurs endroits ex: de la 42e seconde à 46e; de la 22e seconde à 29e; … »</div>
+        <div class="card-src">echange_claude_production.md · ligne 3737</div>
+        <div id="m7-sent">Envoyé à Claude ✓</div>
+      </div>
+
+      <div class="card clip" id="m7-cmp" data-start="0" data-duration="8.0" data-track-index="6">
+        <div class="m7-row" id="m7-r1">
+          <div class="m7-lab"><span class="m7-dot" style="background:#e5484d"></span>AVANT <small>· premier rendu : une image noire = un flash</small></div>
+          <div class="m7-fr" style="left:0"><div class="im"><img src="assets/captures/v1-f1.jpg" alt="" /></div><div class="tc">02:13:01</div></div>
+          <div class="m7-fr" id="m7-bad" style="left:388px"><div class="im"><img src="assets/captures/v1-f2.jpg" alt="" /></div><div class="tc">02:13:02 · <b>image noire</b></div></div>
+          <div class="m7-fr" style="left:776px"><div class="im"><img src="assets/captures/v1-f3.jpg" alt="" /></div><div class="tc">02:13:03</div></div>
+        </div>
+        <div class="m7-row" id="m7-r2">
+          <div class="m7-lab"><span class="m7-dot" style="background:#3fae6a"></span>APRÈS <small>· rendu corrigé : les mêmes images</small></div>
+          <div class="m7-fr m7-good" style="left:0"><div class="im"><img src="assets/captures/v2-f1.jpg" alt="" /></div><div class="tc">02:13:01</div></div>
+          <div class="m7-fr m7-good" id="m7-fix" style="left:388px"><div class="im"><img src="assets/captures/v2-f2.jpg" alt="" /></div><div class="tc">02:13:02 · <b>corrigée</b></div></div>
+          <div class="m7-fr m7-good" style="left:776px"><div class="im"><img src="assets/captures/v2-f3.jpg" alt="" /></div><div class="tc">02:13:03</div></div>
+        </div>
+      </div>
+
+      <div class="act clip" id="m7-act" data-start="0" data-duration="8.0" data-track-index="7">
+        <div class="act-num">Étape 6</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Le contrôle qualité</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("m7-x");
+      const $ = (s) => R.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      // V3 : fondu court depuis le titre (0,5583 → 0,8917 s local), juste avant « Après visionnage » (0,97)
+      tl.fromTo("#m7-x", { opacity: 0 }, { opacity: 1, duration: 0.3334, ease: "sine.inOut", immediateRender: true }, 0.5583);
+      DOC.act(tl, R, "#m7-act", 0.95, 1.8);
+
+      // « je repère des flashs (3,00) indésirables » : le défaut, en grand
+      tl.set("#m7-r2", { opacity: 0 }, 0);
+      MO.card(tl, $("#m7-cmp"), 2.85, { y: 30 });
+      tl.fromTo("#m7-bad .im", { scale: 1 }, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.35);
+      // « je demande à Claude (4,87) de les corriger (5,47) »
+      tl.set("#m7-sent", { opacity: 0 }, 0);
+      MO.card(tl, $("#m7-req"), 4.65, { x: 30, y: 0 });
+      tl.fromTo("#m7-sent", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 5.5);
+      // « Et voici le résultat (6,41) » : les mêmes images, corrigées, sous le défaut
+      tl.fromTo("#m7-r2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.3);
+      tl.fromTo("#m7-fix .im", { scale: 1 }, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.85);
+      window.__timelines["m7"] = tl;
+    })();
+  </script>
+</template>

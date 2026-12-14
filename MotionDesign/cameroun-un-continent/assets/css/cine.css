@@ -1,0 +1,166 @@
+/* cine.css — plans en couches (2,5D), carte animée, titres aux couleurs nationales.
+   Complète doc.css (kit documentaire) : mêmes polices, mêmes marges, même bloc d'information.
+   Couleurs nationales du Cameroun : vert #007A5E, rouge #CE1126, jaune #FCD116. */
+:root {
+  --cm-vert: #007a5e;
+  --cm-vert-clair: #2fbf71;
+  --cm-rouge: #ce1126;
+  --cm-jaune: #fcd116;
+}
+
+/* ---------- plan : .shot (clip minuté) > .vis (opacité, iris) > .rot (orbite) > .cam (caméra) ---------- */
+.shot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+.shot .vis,
+.shot .rot,
+.shot .cam,
+.shot .par {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+.shot .rot { transform-origin: 960px 540px; }
+.shot .cam { transform-origin: 0 0; }
+.shot .cam img.bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+.shot .par img.fg { position: absolute; }
+.shot canvas.atmo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+/* léger vignettage d'étalonnage, commun à tous les plans (élément graphique, pas un filtre média) */
+.shot .vig {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.34) 100%);
+  pointer-events: none;
+}
+
+/* ---------- carte animée ---------- */
+.carte {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+.carte .in {
+  position: absolute;
+  inset: 0;
+  background: #06101f;
+}
+.carte .tilt {
+  position: absolute;
+  left: -160px;
+  top: -150px;
+  width: 2240px;
+  height: 1380px;
+  transform: perspective(2200px) rotateX(17deg);
+  transform-origin: 50% 50%;
+}
+.carte canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2240px;
+  height: 1380px;
+}
+.carte .halo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(6, 16, 31, 0) 52%, rgba(3, 8, 18, 0.78) 100%),
+    linear-gradient(180deg, rgba(3, 8, 18, 0.55) 0%, rgba(3, 8, 18, 0) 22%);
+  pointer-events: none;
+}
+
+/* ---------- bloc d'information : barre tricolore ---------- */
+.info .info-bar.tri {
+  background: linear-gradient(180deg, var(--cm-vert-clair) 0 33.4%, var(--cm-rouge) 33.4% 66.7%, var(--cm-jaune) 66.7% 100%);
+  width: 6px;
+}
+.info .info-name.up {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.info .info-line .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 14px 5px 0;
+  border-radius: 50%;
+  background: var(--cm-jaune);
+  vertical-align: middle;
+}
+
+/* ---------- titre final ---------- */
+.final {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  text-align: center;
+}
+.final-name {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 900;
+  font-size: 196px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em;
+  background: linear-gradient(90deg, var(--cm-vert-clair) 0 33.4%, #e8343f 33.4% 66.7%, var(--cm-jaune) 66.7% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 30px rgba(0, 0, 0, 0.55));
+}
+.final-rule {
+  width: 360px;
+  height: 6px;
+  margin: 30px 0 30px;
+  background: linear-gradient(90deg, var(--cm-vert-clair) 0 33.4%, #e8343f 33.4% 66.7%, var(--cm-jaune) 66.7% 100%);
+  transform-origin: 50% 50%;
+}
+.final-tag {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 60px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-shadow: 0 3px 26px rgba(0, 0, 0, 0.6);
+}
+.final-cta {
+  margin-top: 26px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 46px;
+  letter-spacing: 0.14em;
+  color: var(--cm-jaune);
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.6);
+}
+.voile {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(4, 8, 16, 0.55) 0%, rgba(4, 8, 16, 0.86) 100%);
+}

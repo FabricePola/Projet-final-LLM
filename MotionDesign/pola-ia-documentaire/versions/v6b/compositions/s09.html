@@ -1,0 +1,89 @@
+<!-- V5 — Accenture: the team, then the ecosystem diagram on its own (systems named in the original brief),
+     a modification checked against every connected system; then « 90 % » with its scope, shown directly and held.
+     The deployment chain is no longer mixed into this diagram (it has its own diagram in s07). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #4c8df6; }
+    #s09-eco { position: absolute; inset: 0; }
+    #s09-eco .hd { position: absolute; left: 112px; top: 70px; }
+    #s09-eco svg { position: absolute; left: 0; top: 0; }
+    .s09-n { position: absolute; width: 560px; padding: 22px 28px; border-radius: 22px; background: rgba(255,255,255,0.08); border: 3px solid rgba(255,255,255,0.28); font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.1; color: #fff; text-align: center; }
+    .s09-n small { display: block; margin-top: 6px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px; color: rgba(255,255,255,.94); }
+    .s09-n .ok { position: absolute; right: -24px; top: -24px; width: 68px; height: 68px; border-radius: 50%; background: #3fae6a; color: #fff; font-size: 44px; line-height: 68px; text-align: center; font-style: normal; }
+    #s09-c { left: 680px; top: 410px; width: 560px; background: #2f6fd6; border-color: #9cc0ff; font-size: 60px; }
+    #s09-mod { position: absolute; left: 112px; top: 812px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 48px; color: #fff; white-space: nowrap; }
+    #s09-mod b { color: #ffd166; }
+    #s09-90 { position: absolute; inset: 0; }
+    #s09-90 .num { position: absolute; left: 160px; top: 250px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 300px; line-height: 1; letter-spacing: -0.03em; color: #fff; }
+    #s09-90 .t1 { position: absolute; left: 170px; top: 590px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 80px; color: #8fb8ff; }
+    #s09-90 .t2 { position: absolute; left: 170px; top: 700px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 64px; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080" data-duration="17.6">
+    <div id="s09-x" class="fx">
+      <div class="shotwrap" id="s09a-w"><video id="s09a" class="clip" src="assets/shots/s09a.mp4" muted playsinline data-start="0" data-duration="2.6" data-track-index="1"></video></div>
+      <div id="s09-eco" class="clip" data-start="2.6" data-duration="8.4" data-track-index="2">
+        <div class="v5-bg"></div>
+        <div class="hd"><div class="v5-kick">Projet pour AXA France</div><div class="v5-title">Des applications interconnectées</div></div>
+        <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="s09-svg"></svg>
+        <div class="s09-n" id="s09-c">Règlement des prestations<small style="color:#fff">assurance vie</small></div>
+        <div class="s09-n" id="s09-n1" style="left:112px;top:250px">Salesforce<small>relation client</small><i class="ok">✓</i></div>
+        <div class="s09-n" id="s09-n2" style="left:1248px;top:250px">Gestion des identités<i class="ok">✓</i></div>
+        <div class="s09-n" id="s09-n3" style="left:112px;top:570px">API<small>échanges entre systèmes</small><i class="ok">✓</i></div>
+        <div class="s09-n" id="s09-n4" style="left:1248px;top:570px">Systèmes internes<i class="ok">✓</i></div>
+        <div id="s09-mod">Chaque <b>modification</b> doit rester compatible avec tous les systèmes</div>
+      </div>
+      <div id="s09-90" data-hold class="clip" data-start="11.0" data-duration="6.6" data-track-index="1">
+        <div class="v5-bg"></div>
+        <div class="num">90 %</div>
+        <div class="t1">de couverture de tests</div>
+        <div class="t2">sur les modules développés par Fabrice</div>
+      </div>
+
+      <div id="s09-t" class="v5-cap clip" data-start="0.3" data-duration="2.2" data-track-index="4">
+        <b>Accenture · île Maurice</b>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s09-x");
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = R.querySelector("#s09-svg");
+      // links from the centre box (960, 524) to each system
+      const ends = [[672, 360], [1248, 360], [672, 680], [1248, 680]];
+      const links = ends.map(([x, y], i) => {
+        const l = document.createElementNS(NS, "line");
+        Object.entries({ x1: 960, y1: 524, x2: x, y2: y, stroke: "#6f9fe8", "stroke-width": 6, opacity: 0, id: "s09-l" + i }).forEach(([k, v]) => l.setAttribute(k, v));
+        svg.appendChild(l);
+        return l;
+      });
+      const pulses = ends.map(([x, y], i) => {
+        const c = document.createElementNS(NS, "circle");
+        Object.entries({ cx: 960, cy: 524, r: 18, fill: "#ffd166", opacity: 0 }).forEach(([k, v]) => c.setAttribute(k, v));
+        svg.appendChild(c);
+        return { c, x, y };
+      });
+      DOC.shot(tl, R, "s09a", 0, 2.6, { fadeIn: 0, scale: [1.0, 1.04] });
+      DOC.show(tl, R, "#s09-t", 0.3, { y: 12, out: 2.1 });
+      // diagram (voice: 1.6 « écosystème », 4.8 « interconnectées », 6.3 « Chaque modification », 9.5 « l'ensemble »)
+      tl.fromTo("#s09-eco .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.65);
+      tl.fromTo("#s09-c", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 2.9);
+      ["#s09-n1", "#s09-n2", "#s09-n3", "#s09-n4"].forEach((s, i) => {
+        tl.fromTo(links[i], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.4 + i * 0.3);
+        tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.5 + i * 0.3);
+      });
+      tl.set(R.querySelectorAll(".s09-n .ok"), { opacity: 0 }, 2.6);
+      tl.fromTo("#s09-mod", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.6);
+      pulses.forEach((p, i) => {
+        tl.set(p.c, { attr: { cx: 960, cy: 524 }, opacity: 1 }, 7.0 + i * 0.25);
+        tl.to(p.c, { attr: { cx: p.x, cy: p.y }, duration: 0.8, ease: "power1.inOut" }, 7.0 + i * 0.25);
+        tl.to(p.c, { opacity: 0, duration: 0.2 }, 7.8 + i * 0.25);
+        tl.fromTo(R.querySelectorAll(".s09-n .ok")[i], { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 7.85 + i * 0.25);
+      });
+      // 90 %: shown at once with its scope (voice: 11.3 « Les modules… », 14.1 « 90 % »), held to the end
+      tl.fromTo(["#s09-90 .num", "#s09-90 .t1", "#s09-90 .t2"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 11.05);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

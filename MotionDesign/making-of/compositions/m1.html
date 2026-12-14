@@ -1,0 +1,71 @@
+<!--
+  m1 — Introduction (00:00–00:04) · référence 1
+  Le personnage, face caméra, ouvre la main et lance le récit (plan parlant HeyGen Avatar 6, lèvres
+  synchronisées sur la voix v1) ; avance vers lui ; un panneau flottant apparaît à sa droite, devant le mur de lattes,
+  avec les photos de départ (Photo_initial-1 à 4) ; la caméra entre dans le panneau (2,25 → 3,05 s) et s'y arrête.
+  Voix v1 « Tout commence par une idée, quelques images. » (0,40 → 3,09 s).
+  V4 : bureau sans moniteurs (assets/presenter/m1-clean.mp4 = m1.mp4 dont scripts/remove-screens.py a retiré les deux
+  écrans). Le panneau est une carte à plat (MO.SCREENS.m1p), devant le mur : m2 en repart à l'identique.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #e8a951; }
+    #m1-cam { transform-origin: 0 0; }
+    #m1-sl { background: transparent; overflow: visible; }
+    #m1-pin { position: absolute; inset: 0; border-radius: 34px; overflow: hidden; background: #0b1424; border: 3px solid rgba(255,255,255,.16); box-shadow: 0 40px 110px rgba(0,0,0,.55), 0 0 60px rgba(232,169,81,.18); transform-origin: 50% 50%; }
+    .m1-head { position: absolute; left: 90px; top: 70px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 46px; letter-spacing: 0.18em; text-transform: uppercase; color: #e8a951; }
+    .m1-ph { position: absolute; top: 190px; width: 300px; height: 450px; border-radius: 18px; overflow: hidden; background: #c9c7d9; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .m1-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m1-cap { position: absolute; top: 676px; width: 300px; text-align: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 34px; color: rgba(255,255,255,.9); }
+    #m1-black { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="m1" data-width="1920" data-height="1080" data-duration="4.0">
+    <div id="m1-cam" class="cam">
+      <video id="m1-v" class="clip plate" src="assets/presenter/m1-v5.mp4" muted playsinline data-start="0" data-duration="4.0" data-track-index="1"></video>
+      <!-- panneau flottant, à plat, devant le mur de lattes : les photos de départ -->
+      <div id="m1-sl" class="scr" data-layout-ignore>
+        <div id="m1-pin">
+        <div class="scr-ui"></div>
+        <div class="m1-head" id="m1-head">Photos de départ</div>
+        <div class="m1-ph" id="m1-p1" style="left:90px"><img src="assets/src/photo-1.jpg" alt="Photo_initial-1" /></div>
+        <div class="m1-ph" id="m1-p2" style="left:450px"><img src="assets/src/photo-2.jpg" alt="Photo_initial-2" /></div>
+        <div class="m1-ph" id="m1-p3" style="left:810px"><img src="assets/src/photo-3.jpg" alt="Photo_initial-3" /></div>
+        <div class="m1-ph" id="m1-p4" style="left:1170px"><img src="assets/src/photo-4.jpg" alt="Photo_initial-4" /></div>
+        <div class="m1-cap" id="m1-c1" style="left:90px">Photo_initial-1</div>
+        <div class="m1-cap" id="m1-c2" style="left:450px">Photo_initial-2</div>
+        <div class="m1-cap" id="m1-c3" style="left:810px">Photo_initial-3</div>
+        <div class="m1-cap" id="m1-c4" style="left:1170px">Photo_initial-4</div>
+        </div>
+      </div>
+    </div>
+    <div id="m1-black" class="clip" data-start="0" data-duration="0.8" data-track-index="2"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      MO.screen(document.getElementById("m1-sl"), "m1p", 0);
+
+      // ouverture au noir
+      tl.fromTo("#m1-black", { opacity: 0.75 }, { opacity: 0, duration: 0.7, ease: "sine.out" }, 0);
+
+      // caméra : poussée lente vers l'avatar et son bureau, puis entrée dans le panneau
+      const S = MO.screenBox("m1p", 0);
+      const at = (px, py, s) => ({ x: 960 - s * px, y: 540 - s * py, scale: s });
+      const zEnd = 1920 / S.w; // le panneau remplit la largeur : même taille que l'interface plein cadre de m2
+      // V3 : une seule entrée dans le panneau, plus courte (2,25 → 3,05 s), puis cadre fixe sur les photos jusqu'à la coupe
+      // vers le présentateur (m2, 4,54 s) : le spectateur compare les quatre photos pendant la pause de la voix.
+      tl.fromTo("#m1-cam", at(960, 540, 1.0), { ...at(930, 500, 1.1), duration: 2.25, ease: "sine.inOut" }, 0);
+      tl.to("#m1-cam", { ...at(S.cx, S.cy, zEnd), duration: 0.8, ease: "power3.inOut" }, 2.25); // pose finale reprise telle quelle par m2 à 3,6 s
+
+      // le panneau apparaît devant le mur, puis les photos de départ arrivent avec « quelques images » (1,98 s)
+      tl.fromTo("#m1-pin", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.75);
+      tl.to("#m1-pin", { borderColor: "rgba(255,255,255,0)", duration: 0.5, ease: "sine.inOut" }, 2.4); // bord effacé avant le plein cadre (raccord m2)
+      tl.fromTo("#m1-head", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.9);
+      ["#m1-p1", "#m1-p2", "#m1-p3", "#m1-p4"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 1.55 + i * 0.12);
+        tl.fromTo("#m1-c" + (i + 1), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 1.75 + i * 0.12);
+      });
+      window.__timelines["m1"] = tl;
+    })();
+  </script>
+</template>

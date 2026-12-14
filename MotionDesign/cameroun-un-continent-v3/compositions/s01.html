@@ -1,0 +1,38 @@
+<!--
+  S01 — Introduction · 0–8 s (hôte à 0 s, durée 8 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080" data-duration="8">
+    <div id="s01-x" class="fx">
+      <!-- P01 · Survol d'ouverture (chutes et forêt, substitution) · 0–1 s · assets/kling/scene-05-ekom-nkam/Ekom-Nkam-Part1.mp4 -->
+      <div id="p01-w" class="shotwrap">
+        <video id="p01" class="clip" src="assets/kling-normalises/ekom1-aerien.mp4" data-start="0" data-duration="1" data-media-start="0" data-playback-rate="0.72" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P02+P03 · L'avatar se tourne vers nous et lance l'invitation · 1–6.7 s · assets/kling/scene-09-conclusion/Conclusion-Part2.mp4 -->
+      <div id="p02-w" class="shotwrap">
+        <video id="p02" class="clip" src="assets/kling-parole/p02.mp4" data-start="1" data-duration="5.7" data-media-start="0" data-playback-rate="1" data-track-index="2" muted playsinline></video>
+      </div>
+      <!-- carte animée : rhumsiki → rhumsiki · 6.35–8 s -->
+      <div id="s01-m" class="carte clip" data-start="6.35" data-duration="1.65" data-track-index="5" data-layout-allow-overflow>
+        <div class="in" id="s01-m-i">
+          <div class="tilt"><canvas id="s01-m-cv" width="2" height="2"></canvas></div>
+          <div class="halo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s01-x");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p01-w", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, 0);
+      // p02 : coupe franche
+      CINE.carte(tl, "s01-m", 6.35, 1.65, {"from":"rhumsiki","to":"rhumsiki","visited":[],"label":"Rhumsiki","region":"Extrême-Nord"});
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

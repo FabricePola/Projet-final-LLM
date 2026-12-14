@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .vue { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="r-terrasse" data-width="1920" data-height="1080">
+    <div id="r-terrasse-vue" class="vue">
+      <div class="cam" id="r-terrasse-cam" data-layout-allow-overflow><video id="r-terrasse-video" class="clip" data-start="0" data-duration="1.583333" data-track-index="0" src="assets/film/r-terrasse.mp4" muted playsinline></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#r-terrasse-cam", { x: -19.2, y: -10.8, scale: 1.02 }, { x: -37.5, y: -18.6, scale: 1.05, duration: 1.583333, ease: "none" }, 0);
+      tl.fromTo("#r-terrasse-cam", { opacity: 0 }, { opacity: 1, duration: 0.541667, ease: "none" }, 0);
+      window.__timelines["r-terrasse"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,54 @@
+<!--
+  S08 — Gastronomie · 72–82 s (hôte à 71.75 s, durée 10.25 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080" data-duration="10.25">
+    <div id="s08-x" class="fx">
+      <!-- P22 · Du poisson frais au poisson braisé (match cut) · 71.75–73.1 s · assets/kling/scene-08-gastronomie/Gastronomie-Part1.mp4 -->
+      <div id="p22a-w" class="shotwrap">
+        <video id="p22a" class="clip" src="assets/kling-normalises/gastro1-braise.mp4" data-start="0" data-duration="1.35" data-media-start="0" data-playback-rate="1" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P22 · L'avatar présente ndolé, poulet DG, poisson braisé · 73.1–75.65 s · assets/kling/scene-08-gastronomie/Gastronomie-Part1.mp4 -->
+      <div id="p22b-w" class="shotwrap">
+        <video id="p22b" class="clip" src="assets/kling-parole/p22b.mp4" data-start="1.35" data-duration="2.55" data-media-start="0" data-playback-rate="1" data-track-index="2" muted playsinline></video>
+      </div>
+      <!-- P23 · Dégustation du ndolé · 75.65–77.65 s · assets/kling/scene-08-gastronomie/Gastronomie-Part2.mp4 -->
+      <div id="p23a-w" class="shotwrap">
+        <video id="p23a" class="clip" src="assets/kling-normalises/gastro2-bouchee.mp4" data-start="3.9" data-duration="2" data-media-start="0.95" data-playback-rate="1" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P23 · Réaction satisfaite · 77.65–79.1 s · assets/kling/scene-08-gastronomie/Gastronomie-Part2.mp4 -->
+      <div id="p23b-w" class="shotwrap">
+        <video id="p23b" class="clip" src="assets/kling-normalises/gastro2-reaction.mp4" data-start="5.9" data-duration="1.45" data-media-start="0.75" data-playback-rate="0.82" data-track-index="2" muted playsinline></video>
+      </div>
+      <!-- P24 · À table, il parle du partage · 79.1–82 s · assets/kling/scene-08-gastronomie/Gastronomie-Part3.mp4 -->
+      <div id="p24-w" class="shotwrap">
+        <video id="p24" class="clip" src="assets/kling-parole/p24.mp4" data-start="7.35" data-duration="2.9" data-media-start="0" data-playback-rate="1" data-track-index="1" muted playsinline></video>
+      </div>
+      <div id="s08-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.35" data-duration="4.9" data-track-index="3"></div>
+      <div id="s08-t" class="info clip" data-start="0.65" data-duration="4.15" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Les saveurs du Cameroun</div>
+        <div class="info-line reveal"><span class="dot"></span>Ndolé · Poulet DG · Poisson braisé · Plantains</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s08-x");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p22a-w", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 0);
+      // p22b : coupe franche
+      // p23a : coupe franche
+      // p23b : coupe franche
+      // p24 : coupe franche
+      tl.fromTo("#s08-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.35);
+      tl.to("#s08-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.15);
+      DOC.info(tl, R, "#s08-t", 0.65, 3.4);
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Créer l'intangible</title>
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      .clip { position: absolute; inset: 0; }
+      .plan { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      #textes { z-index: 5; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="251.9167" data-width="1920" data-height="1080" data-fps="24">
+      <video id="village" class="clip plan" data-start="0" data-duration="2.75" data-track-index="0" src="assets/film/village.mp4" muted playsinline></video>
+      <video id="terrasse-a" class="clip plan" data-start="2.75" data-duration="5.25" data-track-index="0" src="assets/film/terrasse-a.mp4" muted playsinline></video>
+      <video id="terrasse-cu" class="clip plan" data-start="8" data-duration="4.25" data-track-index="0" src="assets/film/terrasse-cu.mp4" muted playsinline></video>
+      <video id="terrasse-b" class="clip plan" data-start="12.25" data-duration="2" data-track-index="0" src="assets/film/terrasse-b.mp4" muted playsinline></video>
+      <div id="carnet-1" class="clip" data-composition-id="carnet-1" data-composition-src="compositions/carnet-1.html" data-start="14.25" data-duration="4.5" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cousin-a" class="clip" data-composition-id="cousin-a" data-composition-src="compositions/cousin-a.html" data-start="18.75" data-duration="4.25" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="ecran" class="clip" data-composition-id="ecran" data-composition-src="compositions/ecran.html" data-start="23" data-duration="9.5" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="cousin-cu" class="clip plan" data-start="32.5" data-duration="5.5" data-track-index="0" src="assets/film/cousin-cu.mp4" muted playsinline></video>
+      <div id="cousin-b" class="clip" data-composition-id="cousin-b" data-composition-src="compositions/cousin-b.html" data-start="38" data-duration="3" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="universite" class="clip plan" data-start="41" data-duration="4.5833" data-track-index="0" src="assets/film/universite.mp4" muted playsinline></video>
+      <video id="labo" class="clip plan" data-start="45.5833" data-duration="5.3333" data-track-index="0" src="assets/film/labo.mp4" muted playsinline></video>
+      <video id="master" class="clip plan" data-start="50.9167" data-duration="2.375" data-track-index="0" src="assets/film/master.mp4" muted playsinline></video>
+      <video id="stegano" class="clip plan" data-start="53.2917" data-duration="3" data-track-index="0" src="assets/film/stegano.mp4" muted playsinline></video>
+      <video id="arrivee" class="clip plan" data-start="56.2917" data-duration="5.7083" data-track-index="0" src="assets/film/arrivee.mp4" muted playsinline></video>
+      <video id="bureau" class="clip plan" data-start="62" data-duration="7.5833" data-track-index="0" src="assets/film/bureau.mp4" muted playsinline></video>
+      <div id="installe" class="clip" data-composition-id="installe" data-composition-src="compositions/installe.html" data-start="69.5833" data-duration="5.7083" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cliente-a" class="clip" data-composition-id="cliente-a" data-composition-src="compositions/cliente-a.html" data-start="75.2917" data-duration="7" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="rapport" class="clip" data-composition-id="rapport" data-composition-src="compositions/rapport.html" data-start="82.2917" data-duration="7.2083" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="cliente-face" class="clip plan" data-start="89.5" data-duration="5.7083" data-track-index="0" src="assets/film/cliente-face.mp4" muted playsinline></video>
+      <div id="carnet-2" class="clip" data-composition-id="carnet-2" data-composition-src="compositions/carnet-2.html" data-start="95.2083" data-duration="4.375" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="carte" class="clip plan" data-start="99.5833" data-duration="2.625" data-track-index="0" src="assets/film/carte.mp4" muted playsinline></video>
+      <video id="interface" class="clip plan" data-start="102.2083" data-duration="7.7917" data-track-index="0" src="assets/film/interface.mp4" muted playsinline></video>
+      <video id="reunion" class="clip plan" data-start="110" data-duration="3.5" data-track-index="0" src="assets/film/reunion.mp4" muted playsinline></video>
+      <video id="nuit" class="clip plan" data-start="113.5" data-duration="4.2083" data-track-index="0" src="assets/film/nuit.mp4" muted playsinline></video>
+      <video id="globe-1" class="clip plan" data-start="117.7083" data-duration="4.5" data-track-index="0" src="assets/film/globe-1.mp4" muted playsinline></video>
+      <video id="ile" class="clip plan" data-start="122.2083" data-duration="1.7917" data-track-index="0" src="assets/film/ile.mp4" muted playsinline></video>
+      <video id="accenture" class="clip plan" data-start="124" data-duration="3.7083" data-track-index="0" src="assets/film/accenture.mp4" muted playsinline></video>
+      <video id="equipe" class="clip plan" data-start="127.7083" data-duration="3.5833" data-track-index="0" src="assets/film/equipe.mp4" muted playsinline></video>
+      <div id="anneau" class="clip" data-composition-id="anneau" data-composition-src="compositions/anneau.html" data-start="131.2917" data-duration="3.125" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="globe-2" class="clip plan" data-start="134.4167" data-duration="4" data-track-index="0" src="assets/film/globe-2.mp4" muted playsinline></video>
+      <video id="quebec" class="clip plan" data-start="138.4167" data-duration="2" data-track-index="0" src="assets/film/quebec.mp4" muted playsinline></video>
+      <video id="cv" class="clip plan" data-start="140.4167" data-duration="2.6667" data-track-index="0" src="assets/film/cv.mp4" muted playsinline></video>
+      <video id="sirf" class="clip plan" data-start="143.0833" data-duration="2.125" data-track-index="0" src="assets/film/sirf.mp4" muted playsinline></video>
+      <video id="compteurs" class="clip plan" data-start="145.2083" data-duration="4.2917" data-track-index="0" src="assets/film/compteurs.mp4" muted playsinline></video>
+      <video id="architectes" class="clip plan" data-start="149.5" data-duration="3.5" data-track-index="0" src="assets/film/architectes.mp4" muted playsinline></video>
+      <video id="bureau-hiver" class="clip plan" data-start="153" data-duration="5.7917" data-track-index="0" src="assets/film/bureau-hiver.mp4" muted playsinline></video>
+      <div id="ministere" class="clip" data-composition-id="ministere" data-composition-src="compositions/ministere.html" data-start="158.7917" data-duration="16.625" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="carnet-3" class="clip" data-composition-id="carnet-3" data-composition-src="compositions/carnet-3.html" data-start="175.4167" data-duration="4.0833" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="certifs" class="clip plan" data-start="179.5" data-duration="5.2917" data-track-index="0" src="assets/film/certifs.mp4" muted playsinline></video>
+      <video id="classe" class="clip plan" data-start="184.7917" data-duration="6.7917" data-track-index="0" src="assets/film/classe.mp4" muted playsinline></video>
+      <video id="poste-ia" class="clip plan" data-start="191.5833" data-duration="6.9167" data-track-index="0" src="assets/film/poste-ia.mp4" muted playsinline></video>
+      <video id="vision" class="clip plan" data-start="198.5" data-duration="5.7917" data-track-index="0" src="assets/film/vision.mp4" muted playsinline></video>
+      <video id="strategie" class="clip plan" data-start="204.2917" data-duration="6.125" data-track-index="0" src="assets/film/strategie.mp4" muted playsinline></video>
+      <video id="terrasse-c" class="clip plan" data-start="210.4167" data-duration="4.0833" data-track-index="0" src="assets/film/terrasse-c.mp4" muted playsinline></video>
+      <div id="cliente-b" class="clip" data-composition-id="cliente-b" data-composition-src="compositions/cliente-b.html" data-start="214.5" data-duration="2.7917" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="cliente-face-b" class="clip plan" data-start="217.2917" data-duration="1.7917" data-track-index="0" src="assets/film/cliente-face-b.mp4" muted playsinline></video>
+      <div id="rapport-b" class="clip" data-composition-id="rapport-b" data-composition-src="compositions/rapport-b.html" data-start="219.0833" data-duration="2.5" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="carnet-4" class="clip" data-composition-id="carnet-4" data-composition-src="compositions/carnet-4.html" data-start="221.5833" data-duration="6.4167" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <video id="aube" class="clip plan" data-start="228" data-duration="5.2083" data-track-index="0" src="assets/film/aube.mp4" muted playsinline></video>
+      <video id="revelation" class="clip plan" data-start="233.2083" data-duration="18.7083" data-track-index="0" src="assets/film/revelation.mp4" muted playsinline></video>
+      <div id="textes" class="clip" data-composition-id="textes" data-composition-src="compositions/textes.html" data-start="0" data-duration="251.9167" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <audio id="voix-n01a" src="assets/mix/n01a.wav" data-start="1" data-duration="10.449" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n01b" src="assets/mix/n01b.wav" data-start="12" data-duration="4.937" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n02a" src="assets/mix/n02a.wav" data-start="19.1" data-duration="6.347" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n02c" src="assets/mix/n02c.wav" data-start="32.9" data-duration="7.366" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n03" src="assets/mix/n03.wav" data-start="41.3" data-duration="14.759" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n04" src="assets/mix/n04.wav" data-start="56.6" data-duration="13.844" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n05a" src="assets/mix/n05a.wav" data-start="70.5" data-duration="7.105" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n05b" src="assets/mix/n05b.wav" data-start="77.8" data-duration="9.377" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n05c" src="assets/mix/n05c.wav" data-start="90" data-duration="5.329" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n06" src="assets/mix/n06.wav" data-start="100" data-duration="17.475" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n08" src="assets/mix/n08.wav" data-start="118.1" data-duration="15.96" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n10" src="assets/mix/n10.wav" data-start="134.9" data-duration="18.076" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n12a" src="assets/mix/n12a.wav" data-start="153.4" data-duration="6.086" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n12b" src="assets/mix/n12b.wav" data-start="159.4" data-duration="8.019" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n12c" src="assets/mix/n12c.wav" data-start="170" data-duration="2.351" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n14" src="assets/mix/n14.wav" data-start="179.8" data-duration="18.86" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n17" src="assets/mix/n17.wav" data-start="199" data-duration="11.258" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n18a" src="assets/mix/n18a.wav" data-start="210.6" data-duration="4.101" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n18b" src="assets/mix/n18b.wav" data-start="214.9" data-duration="6.138" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n18c" src="assets/mix/n18c.wav" data-start="222" data-duration="5.72" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n18d" src="assets/mix/n18d.wav" data-start="228.5" data-duration="4.31" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n18e" src="assets/mix/n18e.wav" data-start="237.2" data-duration="1.097" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n18f" src="assets/mix/n18f.wav" data-start="239.7" data-duration="3.918" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+      <audio id="voix-n18g" src="assets/mix/n18g.wav" data-start="244.9" data-duration="2.56" data-track-index="8" data-volume="0.85" data-audio-group="voix"></audio>
+
+      <audio id="mus-origines" src="assets/music/a-origines.mp3" data-start="0" data-duration="99.9" data-media-start="0" data-track-index="10" data-fade-in="0.3" data-fade-out="3.2" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.52},{&quot;t&quot;:0.71,&quot;v&quot;:0.52},{&quot;t&quot;:1.21,&quot;v&quot;:0.135},{&quot;t&quot;:16.74,&quot;v&quot;:0.135},{&quot;t&quot;:17.59,&quot;v&quot;:0.52},{&quot;t&quot;:18.85,&quot;v&quot;:0.52},{&quot;t&quot;:19.35,&quot;v&quot;:0.135},{&quot;t&quot;:25.26,&quot;v&quot;:0.135},{&quot;t&quot;:26.11,&quot;v&quot;:0.52},{&quot;t&quot;:32.65,&quot;v&quot;:0.52},{&quot;t&quot;:33.15,&quot;v&quot;:0.135},{&quot;t&quot;:40.08,&quot;v&quot;:0.135},{&quot;t&quot;:40.93,&quot;v&quot;:0.52},{&quot;t&quot;:41.01,&quot;v&quot;:0.52},{&quot;t&quot;:41.51,&quot;v&quot;:0.135},{&quot;t&quot;:86.98,&quot;v&quot;:0.135},{&quot;t&quot;:87.83,&quot;v&quot;:0.52},{&quot;t&quot;:89.75,&quot;v&quot;:0.52},{&quot;t&quot;:90.25,&quot;v&quot;:0.135},{&quot;t&quot;:95.14,&quot;v&quot;:0.135},{&quot;t&quot;:95.99,&quot;v&quot;:0.52}]}]}" data-audio-group="musique"></audio>
+      <audio id="mus-voyage" src="assets/music/b-voyage.mp3" data-start="99.4" data-duration="81.6" data-media-start="0" data-track-index="11" data-fade-in="0.6" data-fade-out="3" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.46},{&quot;t&quot;:0.35,&quot;v&quot;:0.46},{&quot;t&quot;:0.85,&quot;v&quot;:0.115},{&quot;t&quot;:67.82,&quot;v&quot;:0.115},{&quot;t&quot;:68.67,&quot;v&quot;:0.46},{&quot;t&quot;:70.35,&quot;v&quot;:0.46},{&quot;t&quot;:70.85,&quot;v&quot;:0.115},{&quot;t&quot;:72.76,&quot;v&quot;:0.115},{&quot;t&quot;:73.61,&quot;v&quot;:0.46},{&quot;t&quot;:80.11,&quot;v&quot;:0.46},{&quot;t&quot;:80.61,&quot;v&quot;:0.115}]}]}" data-audio-group="musique"></audio>
+      <audio id="mus-finale" src="assets/music/c-finale.mp3" data-start="178.6" data-duration="67" data-media-start="5.7" data-track-index="10" data-fade-in="2.4" data-fade-out="2.2" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.55},{&quot;t&quot;:0.91,&quot;v&quot;:0.55},{&quot;t&quot;:1.41,&quot;v&quot;:0.17},{&quot;t&quot;:54.02,&quot;v&quot;:0.17},{&quot;t&quot;:54.87,&quot;v&quot;:0.55},{&quot;t&quot;:58.31,&quot;v&quot;:0.55},{&quot;t&quot;:58.81,&quot;v&quot;:0.17},{&quot;t&quot;:59.7,&quot;v&quot;:0.17},{&quot;t&quot;:60.55,&quot;v&quot;:0.55},{&quot;t&quot;:60.81,&quot;v&quot;:0.55},{&quot;t&quot;:61.31,&quot;v&quot;:0.17},{&quot;t&quot;:64.84,&quot;v&quot;:0.17},{&quot;t&quot;:65.69,&quot;v&quot;:0.55},{&quot;t&quot;:66.05,&quot;v&quot;:0.55},{&quot;t&quot;:66.55,&quot;v&quot;:0.17}]}]}" data-audio-group="musique"></audio>
+      <audio id="mus-fin" src="assets/music/c-finale.mp3" data-start="243.4" data-duration="8.5167" data-media-start="92.6" data-track-index="11" data-fade-in="1.8" data-fade-out="2.6" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.62},{&quot;t&quot;:1.25,&quot;v&quot;:0.62},{&quot;t&quot;:1.75,&quot;v&quot;:0.4},{&quot;t&quot;:3.87,&quot;v&quot;:0.4},{&quot;t&quot;:4.72,&quot;v&quot;:0.62}]}]}" data-audio-group="musique"></audio>
+
+      <audio id="sfx-ecrit-1" src="assets/mix/ecriture.wav" data-start="14.45" data-duration="2.1" data-media-start="0" data-track-index="9" data-volume="0.8" data-audio-group="bruitages"></audio>
+      <audio id="sfx-frappes" src="assets/mix/frappes.wav" data-start="23" data-duration="8" data-media-start="0" data-track-index="9" data-volume="0.75" data-audio-group="bruitages"></audio>
+      <audio id="sfx-resultat" src="assets/sfx/carillon.mp3" data-start="29.45" data-duration="2.5" data-media-start="0" data-track-index="9" data-volume="0.22" data-audio-group="bruitages"></audio>
+      <audio id="sfx-clic" src="assets/sfx/souris.mp3" data-start="83.2217" data-duration="0.3" data-media-start="0.9" data-track-index="9" data-volume="0.9" data-audio-group="bruitages"></audio>
+      <audio id="sfx-ecrit-2" src="assets/mix/ecriture.wav" data-start="95.4083" data-duration="2" data-media-start="0" data-track-index="9" data-volume="0.8" data-audio-group="bruitages"></audio>
+      <audio id="sfx-ecrit-3" src="assets/mix/ecriture.wav" data-start="175.7667" data-duration="2" data-media-start="0" data-track-index="9" data-volume="0.8" data-audio-group="bruitages"></audio>
+      <audio id="sfx-trait" src="assets/mix/ecriture.wav" data-start="226.05" data-duration="0.9" data-media-start="0" data-track-index="9" data-volume="0.5" data-audio-group="bruitages"></audio>
+      <audio id="sfx-impact" src="assets/sfx/impact.mp3" data-start="236.45" data-duration="2.59" data-media-start="0" data-track-index="9" data-volume="0.4" data-audio-group="bruitages"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

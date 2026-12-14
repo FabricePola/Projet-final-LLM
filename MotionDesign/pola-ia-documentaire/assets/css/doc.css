@@ -1,0 +1,192 @@
+/* Shared look of the documentary. Scene roots are styled inline in each scene as #root. */
+.shotwrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.shotwrap video,
+.shotwrap img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+}
+.fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+.scrim-bl {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 1500px 760px at 0% 100%, rgba(6, 8, 12, 0.9) 0%, rgba(6, 8, 12, 0.62) 42%, rgba(6, 8, 12, 0) 75%);
+}
+.scrim-tl {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 1400px 640px at 0% 0%, rgba(6, 8, 12, 0.86) 0%, rgba(6, 8, 12, 0.5) 45%, rgba(6, 8, 12, 0) 76%);
+}
+
+/* Act title, upper left */
+.act {
+  position: absolute;
+  left: 112px;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.act-num {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent, #e8a951);
+}
+.act-title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 62px;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+.act-rule {
+  width: 120px;
+  height: 3px;
+  background: var(--accent, #e8a951);
+  transform-origin: 0 50%;
+}
+
+/* Information block, lower left */
+.info {
+  position: absolute;
+  left: 112px;
+  bottom: 104px;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.info-bar {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 4px;
+  background: var(--accent, #e8a951);
+  transform-origin: 50% 0;
+}
+.info-name {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 74px;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  color: #fff;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5);
+}
+.info-line {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 42px;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+.info-tech {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  color: var(--accent, #e8a951);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+.info-note {
+  font-family: "Inter", sans-serif;
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.78);
+  font-style: normal;
+}
+.reveal {
+  display: block;
+}
+
+/* Big statistic */
+.stat {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-num {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 900;
+  font-size: 176px;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.stat-label {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--accent, #e8a951);
+}
+
+/* Labels placed over 3D */
+.lbl {
+  position: absolute;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+.lbl small {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- V5: legible full-frame graphics (checked at 360 px wide) ---------- */
+.v5-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #142a4a 0%, #0a1628 58%, #050b16 100%); }
+.v5-bg.warm { background: radial-gradient(ellipse at 50% 42%, #3a2614 0%, #1e140b 60%, #0d0905 100%); }
+.v5-bg.violet { background: radial-gradient(ellipse at 50% 42%, #23204a 0%, #120f2a 58%, #080716 100%); }
+.v5-kick { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #e8a951); }
+.v5-title { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 76px; line-height: 1.05; letter-spacing: -0.015em; color: #fff; }
+.v5-text { font-family: "Inter", sans-serif; font-weight: 500; font-size: 46px; line-height: 1.25; color: rgba(255,255,255,0.95); }
+.v5-big { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 200px; line-height: 0.9; letter-spacing: -0.03em; color: #fff; }
+.v5-tag { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.06em; color: #fff; padding: 10px 26px; border: 3px solid var(--accent, #e8a951); border-radius: 40px; background: rgba(5, 10, 20, 0.72); }
+.v5-box { position: absolute; border-radius: 28px; background: rgba(255,255,255,0.07); border: 3px solid rgba(255,255,255,0.22); padding: 34px 40px; }
+.v5-arrow { position: absolute; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 90px; color: var(--accent, #e8a951); line-height: 1; }
+/* caption on a live shot: big, high contrast, on its own dark band */
+.v5-cap { position: absolute; left: 112px; bottom: 96px; max-width: 1200px; padding: 22px 34px 24px 34px; background: rgba(5, 8, 14, 0.82); border-left: 8px solid var(--accent, #e8a951); border-radius: 6px; }
+.v5-cap b { display: block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.1; color: #fff; }
+.v5-cap span { display: block; margin-top: 8px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; color: rgba(255,255,255,0.92); }
+.v5-cap.top { bottom: auto; top: 96px; }
+.v5-cap.right { left: auto; right: 112px; border-left: none; border-right: 8px solid var(--accent, #e8a951); text-align: right; }
+
+/* ---------- V6: larger essential captions, checked at 360 px wide; the bottom 190 px stay free for the
+   optional French subtitle track, so a subtitle never covers a caption or a diagram ---------- */
+.info { bottom: 196px; }
+.info-name { font-size: 80px; }
+.info-line { font-size: 50px; font-weight: 600; }
+.info-tech { font-size: 46px; }
+.v5-cap { bottom: 196px; max-width: 1280px; padding: 24px 38px 26px 38px; background: rgba(5, 8, 14, 0.86); }
+.v5-cap b { font-size: 68px; line-height: 1.08; }
+.v5-cap span { font-size: 50px; font-weight: 600; line-height: 1.15; color: #fff; }
+.v5-cap.top { top: 84px; }
+.v5-tag { font-size: 46px; padding: 10px 28px; background: rgba(5, 10, 20, 0.9); }
+.v5-kick { font-size: 40px; }
+.v5-title { font-size: 84px; }
+.v6-k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #e8a951); }
+.v6-h { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 66px; line-height: 1.08; color: #fff; }
+.v6-d { font-family: "Inter", sans-serif; font-weight: 600; font-size: 50px; line-height: 1.18; color: rgba(255,255,255,.95); }

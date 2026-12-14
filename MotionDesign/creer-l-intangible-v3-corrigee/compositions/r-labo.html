@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .vue { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="r-labo" data-width="1920" data-height="1080">
+    <div id="r-labo-vue" class="vue"><div class="cam"><img id="r-labo-debut" src="assets/raccords/labo-debut.png" alt="" /><video id="r-labo-video" class="clip" data-start="0.333333" data-duration="0.875" data-track-index="0" src="assets/raccords/labo.mp4" muted playsinline></video><img id="r-labo-fin" src="assets/raccords/labo-fin.png" alt="" /></div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#r-labo-vue", { opacity: 0 }, { opacity: 1, duration: 0.333333, ease: "none" }, 0);
+      tl.fromTo("#r-labo-fin", { opacity: 0 }, { opacity: 1, duration: 0.001 }, 1.2063);
+      window.__timelines["r-labo"] = tl;
+    })();
+  </script>
+</template>

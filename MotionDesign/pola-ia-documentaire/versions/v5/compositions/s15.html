@@ -1,0 +1,93 @@
+<!-- V5 — AI built around one understandable request: the whole sentence, the essential processing (the language
+     model turns it into a query), the destination (the stock table), then the result. Pedagogical example, labelled. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #8b7cf6; }
+    #s15-k { position: absolute; inset: 0; }
+    #s15-k .hd { position: absolute; left: 112px; top: 80px; }
+    .s15-row { position: absolute; left: 112px; right: 112px; padding: 30px 40px; border-radius: 24px; background: rgba(255,255,255,0.07); border: 3px solid rgba(255,255,255,0.2); }
+    .s15-row .k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; letter-spacing: .1em; text-transform: uppercase; color: #a99cff; }
+    .s15-row .v { margin-top: 10px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 50px; line-height: 1.2; color: #fff; }
+    #s15-d { position: absolute; inset: 0; }
+    #s15-d .hd { position: absolute; left: 112px; top: 56px; }
+    .s15-b { position: absolute; border-radius: 24px; padding: 24px 32px; background: rgba(255,255,255,0.07); border: 3px solid rgba(255,255,255,0.24); }
+    .s15-b .k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 32px; letter-spacing: .1em; text-transform: uppercase; color: #a99cff; }
+    .s15-b .v { margin-top: 12px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.22; color: #fff; }
+    .s15-b code { display: block; margin-top: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 34px; line-height: 1.3; color: #ffe07a; white-space: pre; }
+    #s15-q { left: 112px; top: 210px; width: 1696px; border-color: #a99cff; }
+    #s15-q .v { font-size: 62px; font-weight: 700; }
+    #s15-llm { left: 112px; top: 450px; width: 1000px; height: 330px; }
+    #s15-tab { left: 1170px; top: 450px; width: 638px; height: 330px; }
+    #s15-tab table { margin-top: 10px; width: 100%; border-collapse: collapse; font-family: "Inter", sans-serif; font-size: 36px; color: #fff; }
+    #s15-tab td { padding: 6px 4px; border-bottom: 2px solid rgba(255,255,255,0.14); }
+    #s15-tab td.n { text-align: right; font-weight: 700; }
+    #s15-tab tr.y td { color: #ffd166; font-weight: 800; }
+    #s15-ans { left: 112px; top: 820px; width: 1696px; background: rgba(63,174,106,0.18); border-color: #3fae6a; }
+    #s15-ans .k { color: #7fe0a4; }
+    #s15-ans .v { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 58px; }
+    .s15-ar { position: absolute; font-family: "Montserrat"; font-weight: 900; font-size: 60px; color: #a99cff; }
+    #s15-ped { position: absolute; right: 112px; top: 76px; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1920" data-height="1080" data-duration="27.0">
+    <div id="s15-x" class="fx">
+      <div class="shotwrap" id="s16b-w"><video id="s16b" class="clip" src="assets/shots/s16b.mp4" muted playsinline data-start="0" data-duration="6.4" data-track-index="1"></video></div>
+      <div id="s15-k" class="clip" data-start="6.4" data-duration="6.6" data-track-index="2">
+        <div class="v5-bg violet"></div>
+        <div class="hd"><div class="v5-kick">L'intelligence artificielle</div><div class="v5-title">Un niveau d'automatisation de plus</div></div>
+        <div class="s15-row" id="s15-r1" style="top:340px"><div class="k">Logiciel classique</div><div class="v">Le développeur écrit chaque règle dans le code</div></div>
+        <div class="s15-row" id="s15-r2" style="top:600px"><div class="k">Avec un modèle de langage</div><div class="v">Le système comprend aussi une demande écrite en langage naturel</div></div>
+      </div>
+      <div id="s15-d" class="clip" data-start="13.0" data-duration="14.0" data-track-index="1">
+        <div class="v5-bg violet"></div>
+        <div class="hd"><div class="v5-title" style="font-size:64px">Une demande en langage naturel</div></div>
+        <div id="s15-ped" class="v5-tag" style="border-color:#a99cff">Exemple pédagogique</div>
+        <div class="s15-b" id="s15-q"><div class="k">1 · La demande</div><div class="v" id="s15-qt">« Quels produits sont sous leur seuil de stock ? »</div></div>
+        <div class="s15-b" id="s15-llm"><div class="k">2 · Le modèle de langage (LLM) la traduit en requête</div><code>SELECT produit, quantite, seuil
+FROM stocks
+WHERE quantite &lt; seuil;</code></div>
+        <div class="s15-ar" id="s15-a1" style="left:1118px;top:575px">→</div>
+        <div class="s15-b" id="s15-tab"><div class="k">3 · Table des stocks</div>
+          <table>
+            <tr><td>Produit fini X</td><td class="n">645 / 200</td></tr>
+            <tr class="y"><td>Produit fini Y</td><td class="n">128 / 150</td></tr>
+            <tr><td>Emballage</td><td class="n">2 860 / 900</td></tr>
+          </table>
+        </div>
+        <div class="s15-b" id="s15-ans"><div class="k">4 · La réponse</div><div class="v">Produit fini Y : 128 unités, sous le seuil de 150</div></div>
+      </div>
+
+      <div id="s15-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.4" data-duration="5.6" data-track-index="3"></div>
+      <div id="s15-act" class="act clip" data-start="0.6" data-duration="5.4" data-track-index="4">
+        <div class="act-num">Acte VII</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Un nouveau niveau d'automatisation</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s15-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s16b", 0, 6.4, { fadeIn: 0, scale: [1.0, 1.05] });
+      tl.fromTo("#s15-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.4);
+      tl.to("#s15-scrimt", { opacity: 0, duration: 0.4 }, 5.6);
+      DOC.act(tl, R, "#s15-act", 0.6, 4.9);
+      // concept (voice: 5.5 « niveau supplémentaire d'automatisation », 9.8 « interpréter le langage naturel »)
+      tl.fromTo("#s15-k .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 6.45);
+      tl.fromTo("#s15-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 7.0);
+      tl.fromTo("#s15-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.6);
+      // demo (voice: 14.4 « On demande simplement », 16.7 « quels produits… », 18.8 « traduit… en requête », 21.4 « interroge la table », 23.2 « et répond »)
+      tl.fromTo("#s15-d .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 13.05);
+      DOC.show(tl, R, "#s15-ped", 13.3, { y: 0 });
+      tl.fromTo("#s15-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 14.3);
+      tl.fromTo("#s15-qt", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.4, ease: "none" }, 16.4);
+      tl.fromTo("#s15-llm", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 18.7);
+      tl.fromTo("#s15-llm code", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.9, ease: "none" }, 19.3);
+      tl.fromTo("#s15-a1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3 }, 21.2);
+      tl.fromTo("#s15-tab", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 21.4);
+      tl.fromTo("#s15-tab tr.y td", { backgroundColor: "rgba(255,209,102,0)" }, { backgroundColor: "rgba(255,209,102,0.18)", duration: 0.3 }, 22.4);
+      tl.fromTo("#s15-ans", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)" }, 23.3);
+      window.__timelines["s15"] = tl;
+    })();
+  </script>
+</template>

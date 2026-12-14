@@ -1,0 +1,57 @@
+<!--
+  S02 — Rhumsiki · 8–16 s (hôte à 7.8 s, durée 8.2 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="8.2">
+    <div id="s02-x" class="fx">
+      <!-- P06 · Village et habitantes (ouverture de la scène) · 7.8–8.5 s · assets/kling/scene-09-conclusion/Conclusion-Part1.mp4 -->
+      <div id="p06-w" class="shotwrap">
+        <video id="p06" class="clip" src="assets/kling-normalises/conclusion1-village.mp4" data-start="0" data-duration="0.7" data-media-start="0" data-playback-rate="0.8" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P04 · L'avatar présente Rhumsiki, bras ouverts : « À Rhumsiki, » · 8.5–9.6 s · assets/kling/scene-09-conclusion/Conclusion-Part1.mp4 -->
+      <div id="p04b-w" class="shotwrap">
+        <video id="p04b" class="clip" src="assets/kling-parole/p04b.mp4" data-start="0.7" data-duration="1.1" data-media-start="0" data-playback-rate="1" data-track-index="2" muted playsinline></video>
+      </div>
+      <!-- P04 · Les montagnes de Rhumsiki, sur « les montagnes semblent toucher le ciel » (plan Kling ralenti ×0,38 par interpolation) · 9.6–11.5 s · assets/kling/scene-09-conclusion/Conclusion-Part1.mp4 -->
+      <div id="p04a-w" class="shotwrap">
+        <video id="p04a" class="clip" src="assets/kling-normalises/conclusion1-rochers-ralenti.mp4" data-start="1.8" data-duration="1.9" data-media-start="0" data-playback-rate="0.98" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P05 · À table, devant le pic et le village : « au cœur de paysages façonnés par le temps » · 11.5–14.6 s · assets/kling/scene-08-gastronomie/Gastronomie-Part3.mp4 -->
+      <div id="p05-w" class="shotwrap">
+        <video id="p05" class="clip" src="assets/kling-parole/p05.mp4" data-start="3.7" data-duration="3.1" data-media-start="0" data-playback-rate="1" data-track-index="2" muted playsinline></video>
+      </div>
+      <div id="s02-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.9" data-track-index="3"></div>
+      <div id="s02-t" class="info clip" data-start="0.9" data-duration="4.15" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Rhumsiki</div>
+        <div class="info-line reveal"><span class="dot"></span>Extrême-Nord</div>
+      </div>
+      <!-- carte animée : rhumsiki → waza · 14.4–16 s -->
+      <div id="s02-m" class="carte clip" data-start="6.6" data-duration="1.6" data-track-index="5" data-layout-allow-overflow>
+        <div class="in" id="s02-m-i">
+          <div class="tilt"><canvas id="s02-m-cv" width="2" height="2"></canvas></div>
+          <div class="halo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s02-x");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p06-w", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0);
+      // p04b : coupe franche
+      // p04a : coupe franche
+      // p05 : coupe franche
+      tl.fromTo("#s02-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.6);
+      tl.to("#s02-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.4);
+      DOC.info(tl, R, "#s02-t", 0.9, 3.4);
+      CINE.carte(tl, "s02-m", 6.6, 1.6, {"from":"rhumsiki","to":"waza","visited":[],"label":"Waza","region":"Extrême-Nord"});
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,15 @@
+{
+  "name": "kit-style-documentaire",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "timing": "node scripts/timing.mjs && node scripts/build-index.mjs",
+    "shots": "node scripts/generate-shots.mjs",
+    "timeline": "node scripts/timeline.mjs",
+    "dev": "npx --yes hyperframes@0.10.4 preview",
+    "check": "npx --yes hyperframes@0.10.4 check",
+    "render": "npx --yes hyperframes@0.10.4 render --fps 24",
+    "render:segments": "bash scripts/render-segments.sh",
+    "publish": "npx --yes hyperframes@0.10.4 publish"
+  }
+}

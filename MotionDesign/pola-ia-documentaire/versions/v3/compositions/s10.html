@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050b16; --accent: #5b8fd9; }
+    #s10-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, #10284a 0%, #071222 55%, #03070e 100%); }
+    #s10-cv2 { position: absolute; inset: 0; }
+    #s10-cvbg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s10-cvdim { position: absolute; inset: 0; background: rgba(9,16,28,0.84); }
+    #s10-cvhead { position: absolute; left: 112px; top: 120px; }
+    #s10-crit { position: absolute; left: 112px; top: 330px; display: flex; flex-direction: column; gap: 26px; }
+    #s10-crit .c { font-family: "Inter", sans-serif; font-size: 30px; color: #fff; display: flex; align-items: center; gap: 16px; }
+    #s10-crit .c i { width: 30px; height: 30px; border-radius: 6px; border: 3px solid #5b8fd9; display: inline-block; position: relative; }
+    #s10-crit .c i b { position: absolute; inset: 4px; background: #5b8fd9; border-radius: 2px; }
+    #s10-grid { position: absolute; left: 780px; top: 150px; width: 1030px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+    .s10-card { height: 330px; background: #f4f6f9; border-radius: 14px; padding: 24px; border: 4px solid transparent; }
+    .s10-card .av { width: 78px; height: 78px; border-radius: 50%; background: #c9d3df; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; font-family: "Montserrat"; font-weight: 700; font-size: 28px; color: #51606f; }
+    .s10-card .nm { font-family: "Montserrat"; font-weight: 700; font-size: 24px; color: #1d2633; margin-bottom: 18px; }
+    .s10-card .ln { height: 12px; border-radius: 6px; background: #d6dde6; margin: 12px 0; }
+    .s10-card.ok { border-color: #5b8fd9; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080" data-duration="12.65">
+    <div id="s10-x" class="fx">
+      <div id="s10-sky" class="clip" data-start="0" data-duration="5.2" data-track-index="0"></div>
+      <canvas id="s10-cv" class="clip fx" width="1920" height="1080" data-start="0" data-duration="5.2" data-track-index="1"></canvas>
+      <div class="shotwrap" id="s10a-w"><video id="s10a" class="clip" src="assets/shots/s10a.mp4" muted playsinline data-start="4.8" data-duration="2.4" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s10b-w"><video id="s10b" class="clip" src="assets/shots/s10b.mp4" muted playsinline data-start="7.0" data-duration="3.0" data-track-index="1"></video></div>
+
+      <div id="s10-cv2" class="clip" data-start="9.4" data-duration="3.25" data-track-index="2">
+        <img id="s10-cvbg" src="assets/shots/s10b.png" alt="" />
+        <div id="s10-cvdim"></div>
+        <div id="s10-cvhead" class="info" style="bottom:auto;top:120px">
+          <div class="info-bar"></div>
+          <div class="info-name reveal">Projet CV Québec</div>
+          <div class="info-line reveal">Sélection de curriculum vitæ</div>
+        </div>
+        <div id="s10-crit">
+          <div class="c"><i><b></b></i>Expérience requise</div>
+          <div class="c"><i><b></b></i>Compétences techniques</div>
+          <div class="c"><i><b></b></i>Langues</div>
+        </div>
+        <div id="s10-grid" data-layout-ignore>
+          <div class="s10-card"><div class="av">A</div><div class="nm">Profil 01</div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:75%"></div></div>
+          <div class="s10-card ok"><div class="av">B</div><div class="nm">Profil 02</div><div class="ln" style="width:80%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:55%"></div></div>
+          <div class="s10-card"><div class="av">C</div><div class="nm">Profil 03</div><div class="ln" style="width:65%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:50%"></div></div>
+          <div class="s10-card"><div class="av">D</div><div class="nm">Profil 04</div><div class="ln" style="width:70%"></div><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div></div>
+          <div class="s10-card"><div class="av">E</div><div class="nm">Profil 05</div><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:60%"></div></div>
+          <div class="s10-card"><div class="av">F</div><div class="nm">Profil 06</div><div class="ln" style="width:60%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:70%"></div></div>
+          <div class="s10-card ok"><div class="av">G</div><div class="nm">Profil 07</div><div class="ln" style="width:75%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:65%"></div></div>
+          <div class="s10-card ok"><div class="av">H</div><div class="nm">Profil 08</div><div class="ln" style="width:88%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:72%"></div></div>
+        </div>
+      </div>
+
+      <div id="s10-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.2" data-track-index="3"></div>
+      <div id="s10-act" class="act clip" data-start="0.8" data-duration="4.0" data-track-index="4">
+        <div class="act-num">Acte V</div>
+        <div class="act-rule"></div>
+        <div class="act-title">La maturité professionnelle</div>
+      </div>
+      <div id="s10-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="5.6" data-duration="3.9" data-track-index="3"></div>
+      <div id="s10-co" class="info clip" data-start="5.7" data-duration="3.8" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Fujitsu Consulting Canada</div>
+        <div class="info-line reveal">Québec, Canada · Depuis 2023</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s10-x");
+      const tl = gsap.timeline({ paused: true });
+      const g = FX.view(document.getElementById("s10-cv"), () =>
+        FX.globe({
+          highlight: ["480", "124"],
+          pal: { ocean: "#0a1d36", land: "#27405f", border: "#46668f", hi: "#5b8fd9" },
+          cam: [
+            [0, [-19, 55, 2.3]],
+            [2.4, [10, -5, 3.3]],
+            [5.2, [45.5, -70.5, 1.85]],
+          ],
+          arcs: [{ from: "maurice", to: "quebec", t0: 0.7, t1: 4.4, color: "#ffd28a", h: 0.42 }],
+          pins: [
+            { city: "maurice", t: 0.1, label: "Île Maurice" },
+            { city: "quebec", t: 4.3, label: "Québec, Canada" },
+          ],
+        }),
+      );
+      tl.fromTo("#s10-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      tl.fromTo("#s10-sky", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      DOC.drive(tl, g, 0, 5.2);
+      DOC.shot(tl, R, "s10a", 4.8, 2.4, { fadeIn: 0.5, scale: [1.0, 1.06] });
+      DOC.shot(tl, R, "s10b", 7.0, 3.0, { fadeIn: 0.5, scale: [1.0, 1.05] }); // stays under the CV panel until it is opaque (9.9)
+      tl.fromTo("#s10-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s10-scrimt", { opacity: 0, duration: 0.5 }, 4.2);
+      DOC.act(tl, R, "#s10-act", 0.8, 3.3);
+      tl.fromTo("#s10-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.6);
+      tl.to("#s10-scrim", { opacity: 0, duration: 0.5 }, 9.0); // fade out instead of cutting at 9.5
+      DOC.info(tl, R, "#s10-co", 5.9, 3.2);
+      // CV selection interface
+      tl.fromTo("#s10-cv2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 9.4);
+      DOC.info(tl, R, "#s10-cvhead", 9.6, 0);
+      tl.fromTo("#s10-crit .c", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", stagger: 0.15 }, 9.8);
+      tl.fromTo("#s10-grid .s10-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.04 }, 9.7);
+      tl.fromTo("#s10-crit .c b", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.2 }, 10.5);
+      tl.to("#s10-grid .s10-card:not(.ok)", { opacity: 0.22, scale: 0.95, duration: 0.5, ease: "power2.inOut", stagger: 0.03 }, 11.1);
+      tl.fromTo("#s10-grid .s10-card.ok", { borderColor: "rgba(91,143,217,0)" }, { borderColor: "rgba(91,143,217,1)", duration: 0.4 }, 11.3);
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

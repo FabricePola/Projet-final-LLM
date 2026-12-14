@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .in-mx { position: absolute; left: 0; top: 0; width: 1080px; height: 728px; transform-origin: 0 0; background: #eef1f5; font-family: Inter, sans-serif; color: #1c2736; font-size: 28px; overflow: hidden; }
+    .in-mx .barre { position: absolute; left: 0; top: 0; right: 0; height: 58px; background: #1f5fa8; color: #fff; font-weight: 700; line-height: 58px; padding-left: 24px; font-size: 28px; }
+    .in-mx .cote { position: absolute; left: 0; top: 58px; bottom: 0; width: 212px; background: #dbe2eb; padding-top: 18px; }
+    .in-mx .cote div { height: 62px; line-height: 62px; padding-left: 24px; }
+    .in-mx .cote .on { background: #fff; font-weight: 700; color: #1f5fa8; }
+    .in-mx .page { position: absolute; left: 212px; top: 58px; right: 0; bottom: 0; background: #fff; padding: 20px 32px; }
+    .in-mx h3 { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
+    .in-mx .rang { display: grid; grid-template-columns: 1fr 138px 138px 138px; height: 56px; line-height: 56px; border-bottom: 2px solid #e3e8ee; padding: 0 14px; }
+    .in-mx .rang span + span { text-align: right; } .in-mx .tete { color: #52616f; font-weight: 700; font-size: 26px; border-bottom-color: #aeb9c6; }
+    .in-mx .reste { font-weight: 700; }
+    .in-mx .cout { margin-top: 20px; } .in-mx .cout .lig { display: flex; justify-content: space-between; height: 46px; line-height: 46px; padding: 0 14px; }
+    .in-mx .cout .tot { font-weight: 700; background: #eef3fa; height: 54px; line-height: 54px; }
+    .in-mx .note { position: absolute; right: 32px; bottom: 10px; font-size: 26px; color: #52616f; }
+    .in-mx .tuile { height: 130px; line-height: 130px; margin-top: 18px; padding-left: 36px; font-size: 40px; font-weight: 700; background: #e7eef7; border-left: 10px solid #1f5fa8; }
+    .in-mx .sur { position: relative; } .in-mx .fond { position: absolute; inset: 0; background: #ffe0a6; } .in-mx .sur > span { position: relative; }
+    .in-mx .verre { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,.16), rgba(255,255,255,0) 30%); box-shadow: inset 0 0 60px rgba(40,50,70,.16); }
+    .in-mx .boite { position: absolute; left: 130px; top: 118px; width: 820px; height: 500px; background: #fff; border: 2px solid #b9c4d1; box-shadow: 0 18px 50px rgba(30,45,70,.22); padding: 38px 48px; }
+    .in-mx .boite h3 { font-size: 42px; margin-bottom: 26px; } .in-mx .mod { display: flex; align-items: center; height: 70px; font-size: 36px; }
+    .in-mx .case { position: relative; width: 38px; height: 38px; border: 3px solid #8795a6; margin-right: 24px; border-radius: 4px; }
+    .in-mx .case svg { position: absolute; left: -3px; top: -3px; width: 38px; height: 38px; background: #2a8a55; border-radius: 4px; }
+    .in-mx .piste { margin-top: 30px; height: 26px; background: #dfe5ec; overflow: hidden; } .in-mx .jauge { height: 100%; background: #1f5fa8; transform-origin: 0 50%; }
+    .in-mx .fini { position: absolute; left: 48px; bottom: 34px; font-size: 30px; font-weight: 700; color: #1d6b40; }
+  </style>
+  <div id="root" data-composition-id="installe" data-width="1920" data-height="1080">
+<div class="cam" id="installe-cam" data-layout-allow-overflow><img id="installe-plaque" src="assets/plates/laptop.png" alt="" />
+      <div class="in-mx" style="transform:matrix3d(0.993518519,0,0,0,-0.0406491656,0.957763781,0,-0.0000421890666,0,0,1,0,427,210,0,1)"><div class="barre">Installation de MATRIIX</div>
+        <div class="boite"><h3>Modules</h3><div class="mod"><div class="case"><svg id="in-v0" viewBox="0 0 38 38"><path d="M9 20l7 7 13-16" fill="none" stroke="#fff" stroke-width="5"/></svg></div>Saisie</div><div class="mod"><div class="case"><svg id="in-v1" viewBox="0 0 38 38"><path d="M9 20l7 7 13-16" fill="none" stroke="#fff" stroke-width="5"/></svg></div>Stock</div><div class="mod"><div class="case"><svg id="in-v2" viewBox="0 0 38 38"><path d="M9 20l7 7 13-16" fill="none" stroke="#fff" stroke-width="5"/></svg></div>Fabrication</div>
+          <div class="piste"><div class="jauge" id="in-jauge"></div></div><div class="fini" id="in-fini">Installation terminée</div></div>
+        <div class="verre"></div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      [0.7, 2.05, 2.95].forEach((t, i) => tl.fromTo("#in-v" + i, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out" }, t));
+      tl.fromTo("#in-jauge", { scaleX: 0.04 }, { scaleX: 1, duration: 3.6, ease: "none" }, 0.3);
+      tl.fromTo("#in-fini", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.0);
+      tl.fromTo("#installe-cam", { x: -98.2, y: -76, scale: 1.1 }, { ...{ x: -213.64, y: -143.2, scale: 1.22 }, duration: 5.7083, ease: "sine.inOut" }, 0);
+      window.__timelines["installe"] = tl;
+    })();
+  </script>
+</template>

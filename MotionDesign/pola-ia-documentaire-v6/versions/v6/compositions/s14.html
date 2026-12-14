@@ -1,0 +1,45 @@
+<!-- V5 — certifications, announced explicitly as a look back at 2022–2024; the four titles sit together on one
+     stable screen long enough to read (official names, no drawn badges). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #8b7cf6; }
+    #s14-c { position: absolute; inset: 0; }
+    #s14-c .hd { position: absolute; left: 112px; top: 70px; }
+    #s14-list { position: absolute; left: 112px; top: 300px; right: 112px; display: flex; flex-direction: column; gap: 26px; }
+    .s14-r { display: flex; align-items: baseline; gap: 40px; padding: 22px 34px; border-radius: 20px; background: rgba(255,255,255,0.07); border: 3px solid rgba(255,255,255,0.18); }
+    .s14-r .code { width: 300px; flex: none; white-space: nowrap; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 64px; color: #fff; }
+    .s14-r .nm { flex: 1; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 56px; color: #fff; }
+    .s14-r .dt { flex: none; font-family: "Inter", sans-serif; font-weight: 600; font-size: 48px; color: #d6cfff; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1920" data-height="1080" data-duration="13.0">
+    <div id="s14-x" class="fx">
+      <div class="shotwrap" id="s14a-w"><video id="s14a" class="clip" src="assets/shots/s14a.mp4" muted playsinline data-start="0" data-duration="3.6" data-track-index="1"></video></div>
+      <div id="s14-c" data-hold class="clip" data-start="3.6" data-duration="9.4" data-track-index="2">
+        <div class="v5-bg violet"></div>
+        <div class="hd"><div class="v5-kick">Retour sur 2022–2024</div><div class="v5-title">Quatre certifications Microsoft</div></div>
+        <div id="s14-list">
+          <div class="s14-r"><span class="code">AZ-900</span><span class="nm">Azure Fundamentals</span><span class="dt">2022</span></div>
+          <div class="s14-r"><span class="code">AZ-204</span><span class="nm">Azure Developer Associate</span><span class="dt">2022</span></div>
+          <div class="s14-r"><span class="code">AZ-104</span><span class="nm">Azure Administrator Associate</span><span class="dt">janvier 2024</span></div>
+          <div class="s14-r"><span class="code">AZ-400</span><span class="nm">DevOps Engineer Expert</span><span class="dt">avril 2024</span></div>
+        </div>
+      </div>
+      <div id="s14-k" class="v5-cap top clip" data-start="0.3" data-duration="3.1" data-track-index="4">
+        <b>Retour sur 2022–2024</b>
+        <span>il continue d'apprendre en parallèle de son travail</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s14-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s14a", 0, 3.6, { fadeIn: 0, scale: [1.0, 1.05] });
+      DOC.show(tl, R, "#s14-k", 0.3, { y: 14, out: 3.2 });
+      // the whole list lands within 0.6 s, then stays still (voice: 7.2 « quatre certifications Microsoft »)
+      tl.fromTo("#s14-c .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.65);
+      tl.fromTo("#s14-list .s14-r", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.08 }, 3.9);
+      window.__timelines["s14"] = tl;
+    })();
+  </script>
+</template>

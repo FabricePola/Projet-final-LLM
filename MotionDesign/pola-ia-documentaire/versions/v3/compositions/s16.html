@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; --accent: #a99cff; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-duration="15.63">
+    <div id="s16-x" class="fx">
+      <div class="shotwrap" id="s16a-w"><video id="s16a" class="clip" src="assets/shots/s16a.mp4" muted playsinline data-start="0" data-duration="8.0" data-playback-rate="0.92" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s16b-w"><video id="s16b" class="clip" src="assets/shots/s16b.mp4" muted playsinline data-start="7.8" data-duration="7.83" data-playback-rate="0.94" data-track-index="2"></video></div>
+      <div id="s16-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="1.0" data-duration="7.0" data-track-index="3"></div>
+      <div id="s16-info" class="info clip" data-start="1.1" data-duration="6.8" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Automne 2026</div>
+        <div class="info-line reveal" data-at="4.7">Intelligence artificielle</div>
+        <div class="info-tech reveal" data-at="5.6">Machine Learning • LLM • Automatisation</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s16-x");
+      const tl = gsap.timeline({ paused: true });
+      DOC.shot(tl, R, "s16a", 0, 8.0, { fadeIn: 0.5, scale: [1.0, 1.07] });
+      DOC.shot(tl, R, "s16b", 7.8, 7.83, { fadeIn: 0.5, scale: [1.02, 1.09], x: [0, -1] });
+      tl.fromTo("#s16-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.0);
+      tl.to("#s16-scrim", { opacity: 0, duration: 0.5 }, 7.6);
+      DOC.info(tl, R, "#s16-info", 1.4, 6.0);
+      window.__timelines["s16"] = tl;
+    })();
+  </script>
+</template>

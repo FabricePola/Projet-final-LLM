@@ -1,0 +1,148 @@
+<!-- V6 — university (larger legend and labels; plot and message kept above the subtitle band): face, then a readable GRAPHE.PAS screen with the exact curve of f(x) = (x² − 1)/(x − 2);
+     graduation; then a title card on the master's thesis topic (steganography) with its definition only: the
+     V6 demonstration (carrier image, hidden bits, example message) was removed with the other examples. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #e8a951; }
+    /* ---- GRAPHE.PAS ---- */
+    #s03-g { position: absolute; inset: 0; background: #070b1e; }
+    #s03-g .win { position: absolute; left: 40px; top: 30px; width: 1840px; height: 1020px; background: #000; border: 6px solid #b9bec7; border-radius: 10px; overflow: hidden; }
+    #s03-g .bar { height: 70px; background: #b9bec7; display: flex; align-items: center; padding-left: 28px; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 42px; color: #10208a; }
+    #s03-plot { position: absolute; left: 30px; top: 92px; }
+    #s03-side { position: absolute; left: 1210px; top: 110px; width: 600px; }
+    #s03-side .f { display: flex; align-items: center; gap: 22px; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 66px; line-height: 1.15; color: #ffe07a; }
+    #s03-side .fr { display: inline-flex; flex-direction: column; align-items: center; }
+    #s03-side .fr span:first-child { border-bottom: 5px solid #ffe07a; padding: 0 12px 6px; }
+    #s03-side .fr span:last-child { padding-top: 6px; }
+    #s03-side .row { margin-top: 30px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.2; color: #fff; display: flex; gap: 18px; align-items: flex-start; }
+    #s03-side .row i { flex: none; width: 48px; height: 0; margin-top: 26px; border-top: 5px dashed #ff8a8a; }
+    #s03-side .row i.ob { border-top-color: #7fd6ff; }
+    #s03-side .row i.pt { width: 24px; height: 24px; margin: 8px 12px 0 12px; border: none; border-radius: 50%; background: #7dff9a; }
+    #s03-side .row i.cv { border-top: 6px solid #fff; }
+    #s03-plot text { font-family: "Inter", sans-serif; font-weight: 700; }
+    /* ---- thesis card ---- */
+    #s03-st { position: absolute; inset: 0; }
+    #s03-st .hd { position: absolute; left: 112px; top: 250px; }
+    #s03-st .rule { position: absolute; left: 112px; top: 470px; width: 160px; height: 10px; background: #ffd166; transform-origin: 0 50%; }
+    #s03-def { position: absolute; left: 112px; top: 530px; width: 1560px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 72px; line-height: 1.15; color: #fff; }
+    #s03-def span { display: block; }
+    #s03-def em { font-style: normal; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="22.3">
+    <div id="s03-x" class="fx">
+      <div class="shotwrap" id="s03a-w"><video id="s03a" class="clip" src="assets/shots/s03a.mp4" muted playsinline data-start="0" data-duration="4.8" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s03b-w"><video id="s03b" class="clip" src="assets/shots/s03b.mp4" muted playsinline data-start="4.8" data-duration="2.0" data-track-index="2"></video></div>
+
+      <div id="s03-g" class="clip" data-start="6.8" data-duration="4.8" data-track-index="1">
+        <div class="win">
+          <div class="bar">GRAPHE.PAS</div>
+          <svg id="s03-plot" width="1160" height="740" viewBox="0 0 1160 740"></svg>
+          <div id="s03-side">
+            <div class="f" id="s03-f"><span>f(x) =</span><span class="fr"><span>x² − 1</span><span>x − 2</span></span></div>
+            <div class="row" id="s03-r1"><i class="cv"></i>Deux branches, séparées par x = 2</div>
+            <div class="row" id="s03-r2"><i></i>Asymptote : x = 2</div>
+            <div class="row" id="s03-r3"><i class="ob"></i>Asymptote : y = x + 2</div>
+            <div class="row" id="s03-r4"><i class="pt"></i>(−1 ; 0) · (1 ; 0) · (0 ; 0,5)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shotwrap" id="s03c-w"><video id="s03c" class="clip" src="assets/shots/s03c.mp4" muted playsinline data-start="11.6" data-duration="3.0" data-track-index="2"></video></div>
+
+      <div id="s03-st" class="clip" data-start="14.6" data-duration="7.7" data-track-index="1">
+        <div class="v5-bg warm"></div>
+        <div class="hd"><div class="v5-kick">Mémoire de master · 2015</div><div class="v5-title">La stéganographie</div></div>
+        <div class="rule"></div>
+        <div id="s03-def"><span id="s03-d1">L'art de <em>cacher un message</em></span><span id="s03-d2">dans les pixels d'une image</span></div>
+      </div>
+
+      <div id="s03-uni" class="v5-cap clip" data-start="1.4" data-duration="3.3" data-track-index="4">
+        <b>Université de Yaoundé I</b>
+        <span>Études d'informatique</span>
+      </div>
+      <div id="s03-msc" class="v5-cap clip" data-start="11.8" data-duration="2.7" data-track-index="4">
+        <b>Master en informatique · 2015</b>
+        <span>Mémoire : la stéganographie</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s03-x");
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+
+      // ---------- exact plot of f(x) = (x² − 1)/(x − 2) = x + 2 + 3/(x − 2) ----------
+      const W = 1160, H = 740, X0 = -4, X1 = 8, Y0 = -8, Y1 = 14; // bottom of the plot at y 868, above the subtitle band
+      const sx = (x) => ((x - X0) / (X1 - X0)) * W;
+      const sy = (y) => H - ((y - Y0) / (Y1 - Y0)) * H;
+      const f = (x) => (x * x - 1) / (x - 2);
+      const svg = R.querySelector("#s03-plot");
+      const el = (n, a, parent = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+      const grid = el("g", { opacity: 0, id: "s03-grid" });
+      for (let x = X0; x <= X1; x++) el("line", { x1: sx(x), y1: 0, x2: sx(x), y2: H, stroke: "#1b2a5a", "stroke-width": 2 }, grid);
+      for (let y = Y0; y <= Y1; y += 2) el("line", { x1: 0, y1: sy(y), x2: W, y2: sy(y), stroke: "#1b2a5a", "stroke-width": 2 }, grid);
+      el("line", { x1: 0, y1: sy(0), x2: W, y2: sy(0), stroke: "#c8d0ff", "stroke-width": 4 }, grid);
+      el("line", { x1: sx(0), y1: 0, x2: sx(0), y2: H, stroke: "#c8d0ff", "stroke-width": 4 }, grid);
+      [-2, 4, 6].forEach((x) => { const t = el("text", { x: sx(x), y: x < 0 ? sy(0) - 14 : sy(0) + 42, fill: "#c8d0ff", "font-size": 36, "text-anchor": "middle" }, grid); t.textContent = String(x).replace("-", "−"); });
+      // the « 4 » label sits right of the axis so the label of (0 ; 0,5) keeps its own zone
+      [-6, -4, 4, 8, 12].forEach((y) => { const t = el("text", { x: y === 4 ? sx(0) + 14 : sx(0) - 14, y: sy(y) + 10, fill: "#c8d0ff", "font-size": 36, "text-anchor": y === 4 ? "start" : "end" }, grid); t.textContent = String(y).replace("-", "−"); });
+      // asymptotes
+      const va = el("line", { x1: sx(2), y1: 0, x2: sx(2), y2: H, stroke: "#ff8a8a", "stroke-width": 5, "stroke-dasharray": "18 14", opacity: 0, id: "s03-va" });
+      const ob = el("line", { x1: sx(X0), y1: sy(X0 + 2), x2: sx(X1), y2: sy(X1 + 2), stroke: "#7fd6ff", "stroke-width": 5, "stroke-dasharray": "18 14", opacity: 0, id: "s03-ob" });
+      // branches: left of 2 descends to −∞, right of 2 rises to +∞ (clipped to the window)
+      function branch(a, b) {
+        let d = "";
+        const n = 420;
+        for (let i = 0; i <= n; i++) {
+          const x = a + ((b - a) * i) / n;
+          const y = Math.max(Y0 - 1, Math.min(Y1 + 1, f(x)));
+          d += (i ? "L" : "M") + sx(x).toFixed(1) + "," + sy(y).toFixed(1);
+        }
+        return el("path", { d, fill: "none", stroke: "#ffffff", "stroke-width": 7, "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1 });
+      }
+      // the branches leave the window: f(1.77) ≈ −9.3 (< Y0) and f(2.275) ≈ 15.2 (> Y1); values are clamped just outside
+      const left = branch(X0, 1.77), right = branch(2.275, X1);
+      left.id = "s03-bl"; right.id = "s03-br";
+      // control points
+      const pts = [[-1, 0, "(−1 ; 0)", -270, -62], [1, 0, "(1 ; 0)", -33, -39], [0, 0.5, "(0 ; 0,5)", -174, -84]].map(([x, y, s, dx, dy], i) => {
+        const g = el("g", { opacity: 0, id: "s03-p" + i });
+        el("circle", { cx: sx(x), cy: sy(y), r: 13, fill: "#7dff9a", stroke: "#000", "stroke-width": 3 }, g);
+        const t = el("text", { x: sx(x) + dx, y: sy(y) + dy, fill: "#7dff9a", "font-size": 44, stroke: "#000", "stroke-width": 10, "paint-order": "stroke" }, g);
+        t.textContent = s;
+        return g;
+      });
+      const lab = (x, y, s, c) => { const t = el("text", { x, y, fill: c, "font-size": 44, opacity: 0, stroke: "#000", "stroke-width": 10, "paint-order": "stroke" }); t.textContent = s; return t; };
+      const lva = lab(sx(2) + 16, 56, "x = 2", "#ff8a8a");
+      const lob = lab(sx(5.2), sy(7.2) + 62, "y = x + 2", "#7fd6ff");
+
+      // ---------- timeline ----------
+      DOC.shot(tl, R, "s03a", 0, 4.8, { fadeIn: 0, scale: [1.0, 1.05] });
+      DOC.shot(tl, R, "s03b", 4.8, 2.0, { fadeIn: 0, scale: [1.0, 1.04] });
+      DOC.shot(tl, R, "s03c", 11.6, 3.0, { fadeIn: 0, scale: [1.0, 1.04] });
+      DOC.show(tl, R, "#s03-uni", 1.4, { y: 14, out: 4.3 });
+      DOC.show(tl, R, "#s03-msc", 11.8, { y: 14, out: 14.1 });
+      // GRAPHE.PAS (scene time 6.8 → 11.6)
+      const g0 = 6.8;
+      tl.fromTo(grid, { opacity: 0 }, { opacity: 1, duration: 0.25 }, g0 + 0.05);
+      tl.fromTo("#s03-f", { opacity: 0 }, { opacity: 1, duration: 0.3 }, g0 + 0.15);
+      tl.fromTo([va, lva], { opacity: 0 }, { opacity: 1, duration: 0.3 }, g0 + 0.5);
+      tl.fromTo("#s03-r2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, g0 + 0.5);
+      tl.fromTo([ob, lob], { opacity: 0 }, { opacity: 1, duration: 0.3 }, g0 + 0.9);
+      tl.fromTo("#s03-r3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, g0 + 0.9);
+      tl.fromTo(left, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.in" }, g0 + 1.0);
+      tl.fromTo(right, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.out" }, g0 + 1.8);
+      tl.fromTo("#s03-r1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, g0 + 1.0);
+      pts.forEach((p, i) => tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.2 }, g0 + 2.6 + i * 0.12));
+      tl.fromTo("#s03-r4", { opacity: 0 }, { opacity: 1, duration: 0.3 }, g0 + 2.6);
+      // thesis card (scene time 14.6 → 22.3; voice from 16.6: 18.35 « l'art », 18.69 « cacher un message », 19.8 « dans les pixels d'une image »)
+      const s0 = 14.6;
+      tl.fromTo("#s03-st .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, s0 + 0.05);
+      tl.fromTo("#s03-st .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, s0 + 0.4);
+      tl.fromTo("#s03-d1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, s0 + 3.6);
+      tl.fromTo("#s03-def em", { color: "#ffffff" }, { color: "#ffd166", duration: 0.35 }, s0 + 4.1);
+      tl.fromTo("#s03-d2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, s0 + 5.1);
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

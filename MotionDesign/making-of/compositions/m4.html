@@ -1,0 +1,77 @@
+<!--
+  m4 — Organisation des ressources · référence 4 · V3 : hôte à 25,0833 s (locaux = global − 25,0833), visible de
+  0,25 s (coupe depuis m3 à 25,3333 s) à 4,79 s local (coupe vers m5 à 29,875 s).
+  Le personnage, face caméra au même bureau à deux écrans que m1, rassemble les mains comme on range des fichiers (assets/presenter/m4.mp4, généré depuis pA,
+  lèvres synchronisées sur v4) ; l'avatar (avartar.mp4) et les images, avec leurs vrais noms de fichiers
+  (capture contenu_transmis_claude.png), convergent dans « Références » ; la capture réelle de
+  l'Explorateur apparaît en douceur, recadrée sur les vignettes des 9 fichiers (ni panneau latéral ni compte).
+  Voix v4 (25,6833 s global) : « l'avatar » 1,54 · « images » 2,31 · « dossier » 3,33 · fin 4,60 (locaux).
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #e8a951; }
+    #m4-folder { position: absolute; left: 968px; top: 150px; width: 190px; height: 160px; }
+    #m4-folder .back { position: absolute; left: 0; top: 18px; width: 190px; height: 142px; border-radius: 14px; background: #c98d2c; }
+    #m4-folder .tab { position: absolute; left: 0; top: 0; width: 84px; height: 34px; border-radius: 12px 12px 0 0; background: #c98d2c; }
+    #m4-folder .front { position: absolute; left: 0; top: 44px; width: 190px; height: 116px; border-radius: 14px; background: linear-gradient(180deg, #f5c25e, #e8a951); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+    #m4-flabel { position: absolute; left: 1176px; top: 196px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+    #m4-flabel small { display: block; font-family: "Inter", sans-serif; font-weight: 400; font-size: 22px; color: rgba(255,255,255,.75); }
+    /* capture recadrée sur la grille des vignettes (x 450 → 1270, y 192 → 582 de la capture d'origine) */
+    #m4-cap { position: absolute; left: 1040px; top: 380px; width: 820px; height: 390px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,.2); box-shadow: 0 26px 64px rgba(0,0,0,.55); transform-origin: 50% 50%; }
+    #m4-cap img { position: absolute; left: -450px; top: -192px; width: 1270px; height: 1002px; display: block; }
+  </style>
+  <div id="root" data-layout-allow-overlap data-composition-id="m4" data-width="1920" data-height="1080" data-duration="5.0">
+    <div id="m4-x" class="fx">
+      <video id="m4-v" class="clip plate" src="assets/presenter/m4-v5.mp4" muted playsinline data-start="0" data-duration="5.0" data-track-index="1"></video>
+
+      <div id="m4-folder" class="clip" data-start="0" data-duration="5.0" data-track-index="2"><div class="tab"></div><div class="back"></div><div class="front"></div></div>
+      <div id="m4-flabel" class="clip" data-start="0" data-duration="5.0" data-track-index="3">Références<small>9 éléments</small></div>
+
+      <div class="file clip" id="m4-f0" style="left:90px; top:560px" data-start="0" data-duration="5.0" data-track-index="4"><div class="file-th"><img src="assets/src/avatar-th.jpg" alt="" /></div><div class="file-n">avartar.mp4</div></div>
+      <div class="file clip" id="m4-f1" style="left:90px; top:300px" data-start="0" data-duration="5.0" data-track-index="5"><div class="file-th"><img src="assets/src/refs/r1.jpg" alt="" /></div><div class="file-n">01 — Les origines.jpg</div></div>
+      <div class="file clip" id="m4-f2" style="left:660px; top:24px" data-start="0" data-duration="5.0" data-track-index="6"><div class="file-th"><img src="assets/src/refs/r2.jpg" alt="" /></div><div class="file-n">02 — Les premières expériences.jpg</div></div>
+      <div class="file clip" id="m4-f3" style="left:1440px; top:24px" data-start="0" data-duration="5.0" data-track-index="7"><div class="file-th"><img src="assets/src/refs/r3.jpg" alt="" /></div><div class="file-n">03 — L'international.jpg</div></div>
+      <div class="file clip" id="m4-f4" style="left:1660px; top:250px" data-start="0" data-duration="5.0" data-track-index="8"><div class="file-th"><img src="assets/src/refs/r4.jpg" alt="" /></div><div class="file-n">04 — La maturité.jpg</div></div>
+      <div class="file clip" id="m4-f5" style="left:1640px; top:520px" data-start="0" data-duration="5.0" data-track-index="9"><div class="file-th"><img src="assets/src/refs/r5.jpg" alt="" /></div><div class="file-n">05 — L'intelligence artificielle.jpg</div></div>
+      <div class="file clip" id="m4-f6" style="left:1330px; top:720px" data-start="0" data-duration="5.0" data-track-index="10"><div class="file-th"><img src="assets/src/refs/r6.jpg" alt="" /></div><div class="file-n">06 — L'entrepreneuriat.jpg</div></div>
+      <div class="file clip" id="m4-f7" style="left:900px; top:760px" data-start="0" data-duration="5.0" data-track-index="11"><div class="file-th"><img src="assets/src/refs/r7.jpg" alt="" /></div><div class="file-n">Bureau moderne de développement logiciel.png</div></div>
+      <div class="file clip" id="m4-f8" style="left:90px; top:40px" data-start="0" data-duration="5.0" data-track-index="12"><div class="file-th" style="background:#fff"><img src="assets/brand/pola-ia-logo.png" alt="" style="object-fit:contain" /></div><div class="file-n">Pola ia.png</div></div>
+
+      <div id="m4-cap" class="clip" data-start="0" data-duration="5.0" data-track-index="13"><img src="assets/captures/contenu_transmis_claude-masque.png" alt="Dossier Références (capture, compte personnel masqué)" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("m4-x");
+      const tl = gsap.timeline({ paused: true });
+      // coupe franche (même bureau, même cadre : un fondu superposerait deux visages) ; voix muette à la coupe
+      tl.set("#m4-x", { opacity: 0 }, 0);
+      tl.set("#m4-x", { opacity: 1 }, 0.25); // V3 : coupe depuis m3 à 0,25 s local
+
+      // cadre légèrement resserré sur le personnage : la coupe depuis m3 et vers m5 change de cadre
+      tl.fromTo("#m4-v", { scale: 1.08, transformOrigin: "38% 34%" }, { scale: 1.12, transformOrigin: "38% 34%", duration: 5.5, ease: "none" }, 0);
+      // le dossier, à côté du personnage
+      tl.fromTo("#m4-folder", { opacity: 0, scale: 0.8, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.8);
+      tl.fromTo("#m4-flabel", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 1.0);
+
+      // « l'avatar » puis « les images » : les fichiers apparaissent avec leur nom
+      const ids = ["#m4-f0", "#m4-f1", "#m4-f2", "#m4-f3", "#m4-f4", "#m4-f5", "#m4-f6", "#m4-f7", "#m4-f8"];
+      const appear = [1.4, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5];
+      // centre du dossier (1063, 230) : chaque fichier y converge (« dossier », 3,33 s)
+      ids.forEach((s, i) => {
+        const el = R.querySelector(s);
+        const cx = parseFloat(el.style.left) + 110,
+          cy = parseFloat(el.style.top) + 62;
+        tl.fromTo(s, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, appear[i]);
+        tl.to(s, { x: 1063 - cx, y: 230 - cy, scale: 0.18, duration: 0.5, ease: "power2.in" }, 2.85 + i * 0.04);
+        tl.to(s, { opacity: 0, duration: 0.12, ease: "none" }, 3.25 + i * 0.04);
+      });
+      tl.to("#m4-folder", { scale: 1.08, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 3.4);
+
+      // V3 : la capture réelle du dossier (vignettes) apparaît en fondu, sans rectangle blanc qui jaillit
+      tl.fromTo("#m4-cap", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.5, ease: "sine.out" }, 3.45);
+      MO.out(tl, ["#m4-flabel"], 5.0);
+      window.__timelines["m4"] = tl;
+    })();
+  </script>
+</template>

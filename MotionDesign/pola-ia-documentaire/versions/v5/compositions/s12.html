@@ -1,0 +1,80 @@
+<!-- V5 — independence. MAMH spelled out. The financial-tracking chart keeps « données fictives » and says what
+     its axes measure (no unexplained percentages). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #5b8fd9; }
+    #s12-ch { position: absolute; inset: 0; }
+    #s12-ch .hd { position: absolute; left: 112px; top: 64px; }
+    #s12-ch svg { position: absolute; left: 112px; top: 250px; }
+    #s12-ch svg text { font-family: "Inter", sans-serif; font-weight: 600; }
+    #s12-leg { position: absolute; left: 1420px; top: 330px; display: flex; flex-direction: column; gap: 26px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 42px; color: #fff; }
+    #s12-leg i { display: inline-block; width: 40px; height: 40px; border-radius: 6px; margin-right: 18px; vertical-align: -6px; }
+    #s12-fict { position: absolute; left: 1420px; top: 560px; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080" data-duration="13.54">
+    <div id="s12-x" class="fx">
+      <div class="shotwrap" id="s12a-w"><video id="s12a" class="clip" src="assets/shots/s12a.mp4" muted playsinline data-start="0" data-duration="9.4" data-playback-rate="0.86" data-track-index="1"></video></div>
+      <div id="s12-ch" class="clip" data-start="9.4" data-duration="4.14" data-track-index="2">
+        <div class="v5-bg"></div>
+        <div class="hd"><div class="v5-kick">Application de suivi financier</div><div class="v5-title">Budget et dépenses par trimestre</div></div>
+        <svg width="1260" height="760" viewBox="0 0 1260 760" id="s12-svg"></svg>
+        <div id="s12-leg"><span><i style="background:#8fb8ff"></i>Budget prévu</span><span><i style="background:#ffd166"></i>Dépenses</span></div>
+        <div id="s12-fict" class="v5-tag">Données fictives</div>
+      </div>
+
+      <div id="s12-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="3.8" data-track-index="3"></div>
+      <div id="s12-act" class="act clip" data-start="0.8" data-duration="3.6" data-track-index="4">
+        <div class="act-num">Acte VI</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Le choix de l'indépendance</div>
+      </div>
+      <div id="s12-c1" class="v5-cap clip" data-start="2.6" data-duration="4.4" data-track-index="5">
+        <b>Consultant .NET indépendant</b>
+        <span>depuis octobre 2024, en parallèle de Fujitsu</span>
+      </div>
+      <div id="s12-c2" class="v5-cap clip" data-start="7.0" data-duration="2.4" data-track-index="5">
+        <b>MAMH</b>
+        <span>ministère des Affaires municipales et de l'Habitation</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s12-x");
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = R.querySelector("#s12-svg");
+      const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+      // axes: y = millions de dollars (0 to 10), x = quarters
+      const X0 = 150, Y0 = 640, HH = 560, WW = 1060, ymax = 10;
+      const yv = (v) => Y0 - (v / ymax) * HH;
+      for (let v = 0; v <= 10; v += 2) {
+        mk("line", { x1: X0, y1: yv(v), x2: X0 + WW, y2: yv(v), stroke: v ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.6)", "stroke-width": v ? 2 : 4 });
+        mk("text", { x: X0 - 20, y: yv(v) + 14, fill: "#c9d6ea", "font-size": 38, "text-anchor": "end" }).textContent = v;
+      }
+      const yl = mk("text", { x: 40, y: yv(5), fill: "#fff", "font-size": 40, "text-anchor": "middle", transform: `rotate(-90 40 ${yv(5)})` });
+      yl.textContent = "Millions de $";
+      const budget = [6, 8, 7, 9], spent = [5, 7.5, 7.2, 8.1];
+      const bars = [];
+      ["T1", "T2", "T3", "T4"].forEach((q, i) => {
+        const cx = X0 + 140 + i * 260;
+        mk("text", { x: cx, y: Y0 + 60, fill: "#fff", "font-size": 44, "text-anchor": "middle" }).textContent = q;
+        bars.push(mk("rect", { x: cx - 92, y: yv(budget[i]), width: 84, height: Y0 - yv(budget[i]), fill: "#8fb8ff", rx: 6 }));
+        bars.push(mk("rect", { x: cx + 8, y: yv(spent[i]), width: 84, height: Y0 - yv(spent[i]), fill: "#ffd166", rx: 6 }));
+      });
+      mk("text", { x: X0 + WW / 2, y: Y0 + 116, fill: "#c9d6ea", "font-size": 38, "text-anchor": "middle" }).textContent = "Trimestres de l'exercice";
+
+      DOC.shot(tl, R, "s12a", 0, 9.4, { fadeIn: 0, scale: [1.0, 1.06] });
+      tl.fromTo("#s12-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s12-scrimt", { opacity: 0, duration: 0.4 }, 4.0);
+      DOC.act(tl, R, "#s12-act", 0.8, 3.1);
+      // voice: 2.7 « octobre 2024 », 7.1 « ministère des Affaires municipales », 10.1 « application de suivi financier »
+      DOC.show(tl, R, "#s12-c1", 2.6, { y: 14, out: 6.6 });
+      DOC.show(tl, R, "#s12-c2", 7.0, { y: 14, out: 9.0 });
+      tl.fromTo("#s12-ch .hd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 9.45);
+      tl.fromTo(bars, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.06 }, 9.7);
+      tl.fromTo(["#s12-leg", "#s12-fict"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.8);
+      window.__timelines["s12"] = tl;
+    })();
+  </script>
+</template>

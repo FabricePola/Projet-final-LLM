@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; --accent: #e8a951; }
+    #s03-graph { position: absolute; right: 120px; top: 150px; width: 600px; height: 400px; background: #0b1f8a; border-radius: 10px; box-shadow: 0 18px 48px rgba(0,0,0,.45); overflow: hidden; border: 2px solid rgba(255,255,255,.25); }
+    #s03-graph .bar { height: 44px; background: #b8bec9; color: #0b1f8a; font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 700; display: flex; align-items: center; padding-left: 18px; }
+    #s03-graph svg { position: absolute; left: 0; top: 44px; }
+    #s03-graph .fx-eq { position: absolute; left: 22px; bottom: 16px; font-family: "IBM Plex Mono", monospace; font-size: 30px; color: #ffe07a; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="17.01">
+    <div id="s03-x" class="fx">
+      <div class="shotwrap" id="s03a-w"><video id="s03a" class="clip" src="assets/shots/s03a.mp4" muted playsinline data-start="0" data-duration="5.6" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s03b-w"><video id="s03b" class="clip" src="assets/shots/s03b.mp4" muted playsinline data-start="5.4" data-duration="5.0" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s03c-w"><video id="s03c" class="clip" src="assets/shots/s03c.mp4" muted playsinline data-start="10.2" data-duration="3.4" data-track-index="1"></video></div>
+      <canvas id="s03-cv" class="clip fx" width="1920" height="1080" data-start="13.2" data-duration="3.81" data-track-index="2"></canvas>
+
+      <div id="s03-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="3.9" data-duration="13.1" data-track-index="3"></div>
+      <div id="s03-uni" class="info clip" data-start="4.0" data-duration="4.4" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Université de Yaoundé I</div>
+        <div class="info-line reveal">Cameroun · Informatique</div>
+      </div>
+
+      <div id="s03-graph" class="clip" data-start="6.6" data-duration="3.8" data-track-index="5">
+        <div class="bar">GRAPHE.PAS</div>
+        <svg width="600" height="356" viewBox="0 0 600 356">
+          <line x1="20" y1="190" x2="580" y2="190" stroke="#8fa0ff" stroke-width="2" />
+          <line x1="230" y1="10" x2="230" y2="346" stroke="#8fa0ff" stroke-width="2" />
+          <line x1="370" y1="10" x2="370" y2="346" stroke="#ffe07a" stroke-width="2" stroke-dasharray="8 8" opacity="0.8" />
+          <path id="s03-c1" pathLength="100" d="M20,205 C120,200 200,192 250,176 C300,160 335,120 352,20" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+          <path id="s03-c2" pathLength="100" d="M388,346 C405,260 430,220 470,206 C510,194 550,190 580,189" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+        </svg>
+        <div class="fx-eq">f(x) = (x² − 1) / (x − 2)</div>
+      </div>
+
+      <div id="s03-msc" class="info clip" data-start="10.9" data-duration="2.6" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Master en informatique — 2015</div>
+      </div>
+      <div id="s03-tags" class="info clip" data-start="13.7" data-duration="3.31" data-track-index="4">
+        <div class="info-bar"></div>
+        <div class="info-tech reveal">Pascal • Stéganographie</div>
+        <div class="info-line reveal">Un message caché dans les pixels d'une image</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s03-x");
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- 3D: steganography, bits hidden inside image pixels ----
+      const SRC = "assets/shots/s01a.png";
+      FX.preload(SRC);
+      function build() {
+        if (!FX.ready(SRC)) return null;
+        const { scene, camera } = FX.stage(38);
+        const GW = 64, GH = 36, S = 0.1;
+        const c = document.createElement("canvas");
+        c.width = GW; c.height = GH;
+        const g = c.getContext("2d");
+        g.drawImage(FX.preload(SRC).im, 0, 0, GW, GH);
+        const px = g.getImageData(0, 0, GW, GH).data;
+        const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S * 0.92, S * 0.92, S * 0.4), new THREE.MeshBasicMaterial({ toneMapped: false }), GW * GH);
+        scene.add(mesh);
+        const base = [], m4 = new THREE.Matrix4(), col = new THREE.Color();
+        const r = FX.rng(33);
+        const chosen = new Set();
+        while (chosen.size < 70) chosen.add(Math.floor(r() * GW * GH));
+        const chosenArr = [...chosen];
+        for (let i = 0; i < GW * GH; i++) {
+          col.setRGB(px[i * 4] / 255, px[i * 4 + 1] / 255, px[i * 4 + 2] / 255, THREE.SRGBColorSpace);
+          base.push(col.clone());
+          mesh.setColorAt(i, col);
+        }
+        // bits flying into chosen pixels
+        const bitTex = ["0", "1"].map((d) => FX.textSprite(d, { px: 90, weight: 700, font: "IBM Plex Mono", h: 0.12, color: "#9fe3ff" }).material.map);
+        const bits = chosenArr.map((idx, k) => {
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: bitTex[k % 2], transparent: true, depthWrite: false, toneMapped: false }));
+          sp.scale.set(0.07, 0.1, 1);
+          scene.add(sp);
+          const x = (idx % GW - GW / 2 + 0.5) * S, y = -(Math.floor(idx / GW) - GH / 2 + 0.5) * S;
+          return { sp, idx, x, y, t0: 0.5 + k * 0.03, sx: -4.2 + r() * 1.2, sy: (r() - 0.5) * 3 };
+        });
+        const cam = [[0, [0, 0, 5.3, 0, 0, 0]], [3.81, [0.9, 0.35, 1.9, 0.95, 0.38, 0]]];
+        const hidden = new THREE.Color("#9fe3ff");
+        return {
+          scene, camera,
+          update(t) {
+            const k = FX.keys(cam, t, FX.ease.io);
+            camera.position.set(k[0], k[1], k[2]);
+            camera.lookAt(k[3], k[4], k[5]);
+            const gap = 1 - 0.18 * FX.ease.io(FX.seg(t, 0.2, 2.0));
+            for (let i = 0; i < GW * GH; i++) {
+              const x = (i % GW - GW / 2 + 0.5) * S, y = -(Math.floor(i / GW) - GH / 2 + 0.5) * S;
+              m4.makeScale(gap, gap, 1).setPosition(x, y, 0);
+              mesh.setMatrixAt(i, m4);
+            }
+            for (const b of bits) {
+              const kk = FX.ease.io(FX.seg(t, b.t0, b.t0 + 1.1));
+              b.sp.position.set(FX.lerp(b.sx, b.x, kk), FX.lerp(b.sy, b.y, kk), 0.25 * (1 - kk) + 0.06);
+              b.sp.material.opacity = t < b.t0 ? 0 : kk < 1 ? 1 : 0;
+              const hit = FX.seg(t, b.t0 + 1.1, b.t0 + 1.5);
+              const glow = hit * (1 - FX.seg(t, b.t0 + 1.5, b.t0 + 2.4));
+              col.copy(base[b.idx]).lerp(hidden, glow * 0.85);
+              mesh.setColorAt(b.idx, col);
+              m4.makeScale(gap, gap, 1 + glow * 3).setPosition(b.x, b.y, glow * 0.05);
+              mesh.setMatrixAt(b.idx, m4);
+            }
+            mesh.instanceMatrix.needsUpdate = true;
+            mesh.instanceColor.needsUpdate = true;
+          },
+        };
+      }
+      const v = FX.view(document.getElementById("s03-cv"), build);
+
+      DOC.shot(tl, R, "s03a", 0, 5.6, { fadeIn: 0.5, scale: [1.0, 1.05] });
+      DOC.shot(tl, R, "s03b", 5.4, 5.0, { fadeIn: 0.5, scale: [1.0, 1.06], x: [0, -1] });
+      DOC.shot(tl, R, "s03c", 10.2, 3.4, { fadeIn: 0.5, scale: [1.0, 1.05] });
+      tl.fromTo("#s03-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 13.2);
+      DOC.drive(tl, v, 13.2, 3.81);
+      tl.fromTo("#s03-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.9);
+      DOC.info(tl, R, "#s03-uni", 4.1, 3.8);
+      tl.fromTo("#s03-graph", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 6.6);
+      tl.fromTo("#s03-c1", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, 7.1);
+      tl.fromTo("#s03-c2", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, 8.0);
+      tl.to("#s03-graph", { opacity: 0, duration: 0.4, ease: "power2.in" }, 9.9);
+      DOC.info(tl, R, "#s03-msc", 11.0, 2.2);
+      DOC.info(tl, R, "#s03-tags", 13.8, 2.8);
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

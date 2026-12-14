@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a1020; --accent: #f6b26b; }
+    #s17-sizes { position: absolute; left: 112px; bottom: 104px; display: flex; gap: 26px; align-items: baseline; }
+    #s17-sizes span { font-family: "Montserrat"; font-weight: 700; font-size: 52px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
+    #s17-sizes em { font-style: normal; color: #f6b26b; font-size: 52px; font-family: "Montserrat"; font-weight: 700; }
+    #s17-path { position: absolute; inset: 0; }
+    #s17-path img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s17-path .dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,20,30,0.72) 0%, rgba(20,12,24,0.86) 100%); }
+    #s17-ptitle { position: absolute; left: 160px; top: 120px; font-family: "Montserrat"; font-weight: 700; font-size: 54px; color: #fff; }
+    #s17-ptitle small { display: block; font-weight: 600; font-size: 24px; letter-spacing: .2em; text-transform: uppercase; color: #f6b26b; margin-bottom: 12px; }
+    .s17-wp { position: absolute; font-family: "Montserrat"; font-weight: 700; font-size: 40px; color: #fff; }
+    .s17-wp small { display: block; font-family: "Inter"; font-weight: 400; font-size: 26px; color: rgba(255,255,255,.75); margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080" data-duration="22.06">
+    <div id="s17-x" class="fx">
+      <div class="shotwrap" id="s17a-w"><video id="s17a" class="clip" src="assets/shots/s17a.mp4" muted playsinline data-start="0" data-duration="9.6" data-playback-rate="0.84" data-track-index="1"></video></div>
+      <canvas id="s17-cv" class="clip fx" width="1920" height="1080" data-start="9.4" data-duration="6.0" data-track-index="2"></canvas>
+      <div id="s17-path" class="clip" data-start="15.2" data-duration="6.86" data-track-index="1">
+        <img src="assets/shots/s17a.png" alt="" />
+        <div class="dim"></div>
+        <div id="s17-ptitle"><small>Vision en construction</small>Une stratégie progressive</div>
+        <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0">
+          <path id="s17-line1" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M260,860 C520,840 640,760 820,640 C960,550 1080,520 1220,470" fill="none" stroke="#f6b26b" stroke-width="8" stroke-linecap="round" />
+          <path id="s17-line2" d="M1220,470 C1380,420 1500,340 1640,250" fill="none" stroke="#f6b26b" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 22" />
+          <circle id="s17-c1" cx="260" cy="860" r="22" fill="#f6b26b" />
+          <circle id="s17-c2" cx="820" cy="640" r="22" fill="#f6b26b" />
+          <circle id="s17-c3" cx="1640" cy="250" r="22" fill="none" stroke="#f6b26b" stroke-width="6" />
+        </svg>
+        <div class="s17-wp" id="s17-w1" style="left:230px;top:900px">Consultation<small>Accompagner les entreprises</small></div>
+        <div class="s17-wp" id="s17-w2" style="left:860px;top:660px">Besoins du terrain<small>Identifier les besoins récurrents</small></div>
+        <div class="s17-wp" id="s17-w3" style="left:1340px;top:290px;text-align:right;width:400px">Produits<small>Concevoir ses propres solutions</small></div>
+      </div>
+
+      <div id="s17-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.4" data-track-index="3"></div>
+      <div id="s17-act" class="act clip" data-start="0.8" data-duration="4.2" data-track-index="4">
+        <div class="act-num">Acte VIII</div>
+        <div class="act-rule"></div>
+        <div class="act-title">La liberté de créer</div>
+      </div>
+      <div id="s17-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="7.4" data-duration="2.2" data-track-index="3"></div>
+      <div id="s17-sizes" class="clip" data-start="7.6" data-duration="2.0" data-track-index="4">
+        <span id="s17-z1">Petites</span><em id="s17-d1">·</em><span id="s17-z2">moyennes</span><em id="s17-d2">·</em><span id="s17-z3">grandes entreprises</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s17-x");
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- 3D: software engineering, cloud & DevOps, and AI converge ----
+      const BG = "assets/shots/s17a.png";
+      FX.preload(BG);
+      function build() {
+        if (!FX.ready(BG)) return null;
+        const { scene, camera } = FX.stage(40);
+        FX.backdrop(scene, BG, { z: -10, h: 16, dim: "rgba(30,14,10,0.7)" });
+        FX.lights(scene, 0xffd2a0, 0xffe6c8, 0.5);
+        camera.position.set(0, 0.2, 7.2);
+        camera.lookAt(0, 0, 0);
+        const defs = [["Génie logiciel", "#e8a951", Math.PI / 2], ["Cloud & DevOps", "#4c8df6", Math.PI / 2 + (2 * Math.PI) / 3], ["Intelligence artificielle", "#8b7cf6", Math.PI / 2 + (4 * Math.PI) / 3]];
+        const orbs = defs.map(([l, c, a]) => ({ n: FX.makeNode(scene, { r: 0.42, color: c, ei: 0.5, label: l, lh: 0.26, haloOp: 0.6 }), a }));
+        const rings = defs.map(([, c], i) => {
+          const m = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.012, 8, 120), new THREE.MeshBasicMaterial({ color: c, transparent: true, toneMapped: false }));
+          m.rotation.set(1.2 + i * 0.5, i * 0.9, 0);
+          scene.add(m);
+          return m;
+        });
+        const core = FX.makeNode(scene, { r: 0.55, color: "#e9c46a", ei: 0.7, haloOp: 0.7, haloScale: 4 });
+        return {
+          scene, camera,
+          update(t) {
+            const conv = FX.ease.io(FX.seg(t, 2.2, 4.4));
+            const rad = FX.lerp(2.5, 0.0, conv);
+            orbs.forEach((o, i) => {
+              const a = o.a + t * 0.25;
+              o.n.g.position.set(Math.cos(a) * rad * 1.3, Math.sin(a) * rad * 0.8, 0);
+              FX.setNode(o.n, FX.seg(t, 0.1 + i * 0.25, 0.7 + i * 0.25) * (1 - FX.seg(t, 4.0, 4.5)));
+              if (o.n.label) o.n.label.material.opacity *= 1 - conv;
+            });
+            FX.setNode(core, FX.seg(t, 4.1, 4.8));
+            rings.forEach((r, i) => {
+              const k = FX.ease.out(FX.seg(t, 4.3 + i * 0.12, 5.0 + i * 0.12));
+              r.scale.setScalar(Math.max(0.001, k));
+              r.material.opacity = k * 0.9;
+              r.rotation.z = t * (0.3 + i * 0.1);
+            });
+            camera.position.z = 7.2 - 0.8 * FX.ease.sine(t / 6);
+          },
+        };
+      }
+      const v = FX.view(document.getElementById("s17-cv"), build);
+
+      DOC.shot(tl, R, "s17a", 0, 9.6, { fadeIn: 0.5, scale: [1.0, 1.08], x: [0, -1] });
+      tl.fromTo("#s17-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s17-scrimt", { opacity: 0, duration: 0.5 }, 4.4);
+      DOC.act(tl, R, "#s17-act", 0.8, 3.5);
+      tl.fromTo("#s17-scrim", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.4);
+      [["#s17-z1", 7.7], ["#s17-d1", 8.1], ["#s17-z2", 8.3], ["#s17-d2", 8.8], ["#s17-z3", 9.0]].forEach(([s, t]) => DOC.show(tl, R, s, t, { y: 14, d: 0.4 }));
+      tl.fromTo("#s17-cv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 9.4);
+      DOC.drive(tl, v, 9.4, 6.0);
+      tl.fromTo("#s17-path", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 15.2);
+      DOC.show(tl, R, "#s17-ptitle", 15.5);
+      tl.fromTo("#s17-c1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 16.8);
+      DOC.show(tl, R, "#s17-w1", 16.9);
+      tl.fromTo("#s17-line1", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 2.6, ease: "power1.inOut" }, 17.0);
+      tl.fromTo("#s17-c2", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 17.9);
+      DOC.show(tl, R, "#s17-w2", 18.0);
+      tl.fromTo("#s17-line2", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 19.6);
+      tl.fromTo("#s17-c3", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 20.1);
+      DOC.show(tl, R, "#s17-w3", 20.2);
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>

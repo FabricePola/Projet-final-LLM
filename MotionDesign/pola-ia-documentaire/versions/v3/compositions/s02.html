@@ -1,0 +1,130 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; --accent: #e8a951; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="16.44">
+    <div id="s02-x" class="fx">
+      <div class="shotwrap" id="s02a-w"><video id="s02a" class="clip" src="assets/shots/s02a.mp4" muted playsinline data-start="0" data-duration="5.6" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s02b-w"><video id="s02b" class="clip" src="assets/shots/s02b.mp4" muted playsinline data-start="5.4" data-duration="4.2" data-track-index="2"></video></div>
+      <canvas id="s02-cv" class="clip fx" width="1920" height="1080" data-start="9.4" data-duration="7.04" data-track-index="1"></canvas>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s02-x");
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- 3D: instructions become an interface ----
+      const BG = "assets/shots/s02b.png";
+      FX.preload(BG);
+      function build() {
+        if (!FX.ready(BG)) return null;
+        const { scene, camera } = FX.stage(38);
+        const back = FX.backdrop(scene, BG, { z: -7, h: 13, dim: "rgba(20,10,4,0.62)" });
+        const G = new THREE.Group();
+        scene.add(G);
+        const r = FX.rng(202);
+        const pal = ["#e8a951", "#7fb2ff", "#9ad1a0", "#c9b8a6", "#e8a951", "#7fb2ff"];
+        // UI slots inside the window (center 1.6,0 ; 3.6 x 2.3)
+        const slots = [];
+        [0.7, 0.5, 0.3, 0.1, -0.1].forEach((y, i) => slots.push({ x: 0.15, y, w: 0.42, h: 0.08, c: i === 0 ? "#7fb2ff" : "#3b4a5f" }));
+        [0.72, 0.46, 0.2].forEach((y) => {
+          slots.push({ x: 0.72, y, w: 0.34, h: 0.05, c: "#8fa3bd" });
+          slots.push({ x: 1.45, y, w: 0.9, h: 0.13, c: "#e9eef5" });
+        });
+        slots.push({ x: 1.12, y: -0.06, w: 0.62, h: 0.14, c: "#e8a951" });
+        for (let i = 0; i < 5; i++) slots.push({ x: 2.66, y: 0.74 - i * 0.12, w: 1.2, h: 0.065, c: i % 2 ? "#8fa3bd" : "#c8d3e0" });
+        const hs = [0.28, 0.42, 0.36, 0.55, 0.48, 0.62, 0.7, 0.58];
+        hs.forEach((h, i) => slots.push({ x: 0.66 + i * 0.33, y: -0.92 + h / 2, w: 0.2, h, c: i === 6 ? "#e8a951" : "#7fb2ff", bar: true }));
+
+        // window panel
+        const win = FX.panel(scene, 3.7, 2.4, (g, w, h) => {
+          FX.rr(g, 4, 4, w - 8, h - 8, 34);
+          g.fillStyle = "rgba(14,22,34,0.97)";
+          g.fill();
+          g.strokeStyle = "rgba(255,255,255,0.16)";
+          g.lineWidth = 4;
+          g.stroke();
+          g.fillStyle = "#18222f";
+          FX.rr(g, 4, 4, w - 8, 92, 34);
+          g.fill();
+          ["#e86a5a", "#e8b84f", "#6cc36f"].forEach((c, i) => {
+            g.fillStyle = c;
+            g.beginPath();
+            g.arc(60 + i * 46, 50, 13, 0, 7);
+            g.fill();
+          });
+          g.fillStyle = "rgba(255,255,255,0.07)";
+          g.fillRect(w * 0.135, 96, 3, h - 110);
+          g.fillRect(w * 0.53, h * 0.68, w * 0.45, 3);
+        }, { pos: [1.6, 0.02, -0.03] });
+        scene.remove(win);
+        G.add(win);
+        win.material.opacity = 0;
+
+        // code lines → bars
+        const bars = [];
+        let si = 0;
+        for (let line = 0; line < 26; line++) {
+          const indent = [0, 0.18, 0.36, 0.18][line % 4] * (r() > 0.25 ? 1 : 0);
+          let x = -3.6 + indent;
+          const y = 1.55 - line * 0.122;
+          const n = 1 + Math.floor(r() * 3.4);
+          for (let k = 0; k < n; k++) {
+            const w = 0.12 + r() * 0.48;
+            const c = new THREE.Color(pal[Math.floor(r() * pal.length)]);
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: c, transparent: true, toneMapped: false }));
+            G.add(m);
+            const s = slots[si++ % slots.length];
+            bars.push({ m, from: [x + w / 2, y, 0], fw: w, fh: 0.062, c0: c.clone(), c1: new THREE.Color(s.c), s, delay: line * 0.055 + k * 0.03, tIn: line * 0.05 + k * 0.04, fly: 2.1 + r() * 1.3 });
+            x += w + 0.07;
+          }
+        }
+        const tmp = new THREE.Color();
+        const cam = [
+          [0, [-2.1, 0.15, 4.5, -2.3, 0.05, 0]],
+          [1.6, [-1.6, 0.1, 4.9, -1.5, 0.02, 0]],
+          [4.9, [1.3, 0.05, 4.6, 1.55, 0, 0]],
+          [7.04, [1.6, 0.02, 2.05, 1.6, 0.02, 0]],
+        ];
+        return {
+          scene,
+          camera,
+          update(t) {
+            const c = FX.keys(cam, t, FX.ease.io);
+            camera.position.set(c[0], c[1], c[2]);
+            camera.lookAt(c[3], c[4], c[5]);
+            G.rotation.y = 0.22 * (1 - FX.ease.io(FX.seg(t, 0, 5.2)));
+            back.position.x = c[0] * 0.35;
+            win.material.opacity = FX.ease.out(FX.seg(t, 1.9, 2.8));
+            for (const b of bars) {
+              const kin = FX.ease.out(FX.seg(t, b.tIn, b.tIn + 0.35));
+              const k = FX.ease.io(FX.seg(t, b.fly + b.delay * 0.4, b.fly + b.delay * 0.4 + 1.0));
+              const s = b.s;
+              let h = FX.lerp(b.fh, s.h, k);
+              let y = FX.lerp(b.from[1], s.y, k);
+              if (s.bar) {
+                const grow = 0.55 + 0.45 * FX.ease.out(FX.seg(t, 4.4, 5.4));
+                h = FX.lerp(b.fh, s.h * grow, k);
+                y = FX.lerp(b.from[1], -0.92 + h / 2, k);
+              }
+              const arc = Math.sin(Math.PI * k) * 0.35;
+              b.m.position.set(FX.lerp(b.from[0], s.x, k), y, arc);
+              b.m.scale.set(Math.max(0.001, FX.lerp(b.fw, s.w, k) * kin), Math.max(0.001, h), 1);
+              tmp.copy(b.c0).lerp(b.c1, k);
+              b.m.material.color.copy(tmp);
+              b.m.material.opacity = kin;
+            }
+          },
+        };
+      }
+      const v = FX.view(document.getElementById("s02-cv"), build);
+
+      DOC.shot(tl, R, "s02a", 0, 5.6, { fadeIn: 0.5, scale: [1.0, 1.06], x: [0, 1] });
+      DOC.shot(tl, R, "s02b", 5.4, 4.2, { fadeIn: 0.5, scale: [1.0, 1.1] });
+      tl.fromTo("#s02-cv", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 9.4);
+      DOC.drive(tl, v, 9.4, 7.04);
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

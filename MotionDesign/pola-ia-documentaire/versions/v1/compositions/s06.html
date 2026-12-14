@@ -1,0 +1,143 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f1d2b; --accent: #6fa8dc; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-duration="16.28">
+    <div id="s06-x" class="fx">
+      <canvas id="s06-map" class="clip fx" width="1920" height="1080" data-start="0" data-duration="7.6" data-track-index="1"></canvas>
+      <div class="shotwrap" id="s06a-w"><video id="s06a" class="clip" src="assets/shots/s06a.mp4" muted playsinline data-start="7.4" data-duration="5.2" data-track-index="2"></video></div>
+      <canvas id="s06-pfn" class="clip fx" width="1920" height="1080" data-start="12.4" data-duration="3.88" data-track-index="1"></canvas>
+
+      <div id="s06-scrimt" class="scrim-tl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.2" data-track-index="3"></div>
+      <div id="s06-act" class="act clip" data-start="0.8" data-duration="4.0" data-track-index="4">
+        <div class="act-num">Acte III</div>
+        <div class="act-rule"></div>
+        <div class="act-title">Renforcer l'expertise technique</div>
+      </div>
+      <div id="s06-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="4.6" data-duration="11.68" data-track-index="3"></div>
+      <div id="s06-co" class="info clip" data-start="4.8" data-duration="5.4" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-name reveal">Interface SA</div>
+        <div class="info-line reveal">Douala, Cameroun · 2019–2021</div>
+      </div>
+      <div id="s06-tags" class="info clip" data-start="12.8" data-duration="3.48" data-track-index="5">
+        <div class="info-bar"></div>
+        <div class="info-tech reveal">CIMA • API REST • Excel vers PFN</div>
+        <div class="info-line reveal">Rapports réglementaires des compagnies d'assurances</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s06-x");
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- 3D map: Yaoundé → Douala ----
+      const map = FX.view(document.getElementById("s06-map"), () =>
+        FX.regionMap({
+          bbox: [7.5, 1.0, 16.8, 13.5],
+          highlight: ["120"],
+          pal: { sea: "#0f1d2b", land: "#2b2620", border: "#6b5a46", hi: "#9b6a35" },
+          cities: [
+            { city: "yaounde", label: "Yaoundé", t: 0.9 },
+            { city: "douala", label: "Douala", t: 5.9, side: "left" },
+          ],
+          route: { from: "yaounde", to: "douala", t0: 3.0, t1: 6.2 },
+          cam: [
+            [0, [0.05, 4.3, 3.2, 0.0, 0, 0.35]],
+            [3.0, [-0.15, 2.3, 2.9, -0.25, 0, 0.9]],
+            [7.6, [-0.55, 1.15, 2.25, -0.5, 0, 1.02]],
+          ],
+        }),
+      );
+
+      // ---- 3D: spreadsheets become PFN files sent to a central reporting platform ----
+      const BG = "assets/shots/s06a.png";
+      FX.preload(BG);
+      function buildPfn() {
+        if (!FX.ready(BG)) return null;
+        const { scene, camera } = FX.stage(40);
+        FX.backdrop(scene, BG, { z: -8, h: 14, dim: "rgba(6,14,26,0.74)" });
+        FX.lights(scene);
+        const sheet = FX.panel(scene, 2.2, 1.5, (g, w, h) => {
+          g.fillStyle = "#f4f6f8"; FX.rr(g, 0, 0, w, h, 26); g.fill();
+          g.fillStyle = "#2e7d5b"; g.fillRect(0, 0, w, 90);
+          g.fillStyle = "#fff"; g.font = "700 46px Montserrat"; g.fillText("rapport_trimestriel.xlsx", 30, 60);
+          g.strokeStyle = "#cfd6de"; g.lineWidth = 2;
+          for (let x = 0; x < w; x += w / 6) { g.beginPath(); g.moveTo(x, 90); g.lineTo(x, h); g.stroke(); }
+          for (let y = 90; y < h; y += 58) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+          g.fillStyle = "#3b4654"; g.font = "400 30px Inter";
+          const r = FX.rng(5);
+          for (let y = 135; y < h; y += 58) for (let c = 1; c < 6; c++) g.fillText(String(Math.floor(r() * 90000) + 1000).replace(/\B(?=(\d{3})+(?!\d))/g, " "), c * (w / 6) + 14, y);
+        }, { pos: [-2.4, 0.1, 0] });
+        sheet.rotation.y = 0.35;
+        const hub = FX.makeNode(scene, { box: [0.9, 0.6, 0.6], color: "#2f6fd6", ei: 0.5, label: "Plateforme de reporting", lh: 0.16, pos: [1.9, 0.1, 0] });
+        const ring = [];
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2 + 0.3;
+          const n = FX.makeNode(scene, { r: 0.07, color: "#6fa8dc", haloScale: 4, pos: [1.9 + Math.cos(a) * 1.25, 0.1 + Math.sin(a) * 0.95, -0.3] });
+          const e = FX.makeEdge(scene, [1.9, 0.1, 0], n.g.position.toArray(), "#6fa8dc", 0.45);
+          ring.push({ n, e, a });
+        }
+        const cima = FX.textSprite("Zone CIMA", { px: 64, h: 0.14, color: "#cfe3ff" });
+        cima.position.set(1.9, 1.35, -0.3);
+        scene.add(cima);
+        const fileTex = FX.canvasTex(220, 280, (g, w, h) => {
+          g.fillStyle = "#e9f1ff"; FX.rr(g, 6, 6, w - 12, h - 12, 18); g.fill();
+          g.fillStyle = "#2f6fd6"; g.fillRect(6, h - 92, w - 12, 86);
+          g.fillStyle = "#fff"; g.font = "800 56px Montserrat"; g.textAlign = "center"; g.fillText("PFN", w / 2, h - 30);
+          g.fillStyle = "#b9c8de"; for (let i = 0; i < 5; i++) g.fillRect(30, 40 + i * 28, w - 60 - (i % 2) * 40, 12);
+        });
+        const files = [];
+        for (let i = 0; i < 9; i++) {
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.28), new THREE.MeshBasicMaterial({ map: fileTex, transparent: true, toneMapped: false }));
+          scene.add(m);
+          const from = new THREE.Vector3(-2.2 + (i % 3) * 0.3, 0.4 - Math.floor(i / 3) * 0.3, 0.2);
+          const curve = new THREE.QuadraticBezierCurve3(from, new THREE.Vector3(-0.2, 0.9 - i * 0.12, 0.8), new THREE.Vector3(1.9, 0.1, 0.3));
+          files.push({ m, curve, t0: 0.5 + i * 0.16 });
+        }
+        const pulses = ring.map(() => FX.pulse(scene, "#cfe3ff", 0.12));
+        return {
+          scene, camera,
+          update(t) {
+            camera.position.set(FX.lerp(-0.5, 0.3, FX.ease.sine(t / 3.88)), 0.25, FX.lerp(5.0, 4.5, FX.ease.sine(t / 3.88)));
+            camera.lookAt(0, 0.1, 0);
+            FX.setNode(hub, FX.seg(t, 0.2, 0.8));
+            ring.forEach((r, i) => {
+              FX.setNode(r.n, FX.seg(t, 0.5 + i * 0.07, 1.0 + i * 0.07));
+              FX.setEdge(r.e, FX.ease.out(FX.seg(t, 0.6 + i * 0.07, 1.3 + i * 0.07)));
+              const ph = ((t * 0.9 + i * 0.37) % 1);
+              const on = t > 2.0 ? 1 : 0;
+              pulses[i].position.copy(new THREE.Vector3(1.9, 0.1, 0).lerp(r.n.g.position, ph));
+              pulses[i].material.opacity = on * Math.sin(Math.PI * ph);
+            });
+            cima.material.opacity = FX.ease.out(FX.seg(t, 1.2, 1.8));
+            for (const f of files) {
+              const k = FX.ease.io(FX.seg(t, f.t0, f.t0 + 1.1));
+              f.m.position.copy(f.curve.getPoint(k));
+              f.m.material.opacity = t < f.t0 ? 0 : 1 - FX.seg(k, 0.85, 1);
+              f.m.rotation.y = 0.35 * (1 - k);
+              const s = 1 - 0.5 * FX.seg(k, 0.7, 1);
+              f.m.scale.set(s, s, 1);
+            }
+            sheet.material.opacity = 1;
+          },
+        };
+      }
+      const pfn = FX.view(document.getElementById("s06-pfn"), buildPfn);
+
+      tl.fromTo("#s06-map", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0);
+      DOC.drive(tl, map, 0, 7.6);
+      DOC.shot(tl, R, "s06a", 7.4, 5.2, { fadeIn: 0.5, scale: [1.0, 1.06], x: [0, -1.5] });
+      tl.fromTo("#s06-pfn", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 12.4);
+      DOC.drive(tl, pfn, 12.4, 3.88);
+      tl.fromTo("#s06-scrimt", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+      tl.to("#s06-scrimt", { opacity: 0, duration: 0.5 }, 4.2);
+      DOC.act(tl, R, "#s06-act", 0.8, 3.3);
+      tl.fromTo("#s06-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 4.6);
+      DOC.info(tl, R, "#s06-co", 4.9, 5.0);
+      DOC.info(tl, R, "#s06-tags", 12.9, 0);
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

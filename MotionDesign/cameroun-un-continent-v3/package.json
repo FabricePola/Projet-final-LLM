@@ -1,0 +1,17 @@
+{
+  "name": "cameroun-un-continent-v3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "normalise": "node scripts/normaliser.mjs",
+    "mix": "node scripts/mix-audio.mjs",
+    "parole": "python scripts/parole.py",
+    "build": "node scripts/build.mjs",
+    "manifeste": "node scripts/manifeste.mjs",
+    "tout": "npm run normalise && npm run parole && npm run mix && npm run build && npm run manifeste",
+    "dev": "npx --yes hyperframes@0.10.4 preview",
+    "check": "npx --yes hyperframes@0.10.4 check",
+    "render:preview": "npx --yes hyperframes@0.10.4 render --fps 30 --quality draft -o output/Cameroun_Un_Continent_Dans_Un_Pays_V3_Preview.mp4",
+    "render": "npx --yes hyperframes@0.10.4 render --fps 30 --resolution 4k --quality delivery -o output/Cameroun_Un_Continent_Dans_Un_Pays_V3.mp4"
+  }
+}

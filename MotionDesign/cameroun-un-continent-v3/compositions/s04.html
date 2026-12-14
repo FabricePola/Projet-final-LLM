@@ -1,0 +1,52 @@
+<!--
+  S04 — Foumban · 28–40 s (hôte à 27.7 s, durée 12.3 s)
+  Généré par scripts/build.mjs depuis production.json : modifier production.json puis relancer.
+-->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080" data-duration="12.3">
+    <div id="s04-x" class="fx">
+      <!-- P10 · L'avatar présente Foumban devant le palais · 27.7–31.1 s · assets/kling/scene-04-foumban/Founbam-Part3.mp4 -->
+      <div id="p10-w" class="shotwrap">
+        <video id="p10" class="clip" src="assets/kling-parole/p10.mp4" data-start="0" data-duration="3.4" data-media-start="0" data-playback-rate="1" data-track-index="1" muted playsinline></video>
+      </div>
+      <!-- P11 · Les artisans au travail (« Chaque sculpture, chaque tradition… ») · 31.1–34 s · assets/kling/scene-04-foumban/Founbam-Part2.mp4 -->
+      <div id="p11-w" class="shotwrap">
+        <video id="p11" class="clip" src="assets/kling-normalises/foumban2.mp4" data-start="3.4" data-duration="2.9" data-media-start="0.2" data-playback-rate="0.96" data-track-index="2" muted playsinline></video>
+      </div>
+      <!-- P12 · En tenue bamoun, il parle du patrimoine · 34–39 s · assets/kling/scene-04-foumban/Founbam-Part1.mp4 -->
+      <div id="p12-w" class="shotwrap">
+        <video id="p12" class="clip" src="assets/kling-parole/p12.mp4" data-start="6.3" data-duration="5" data-media-start="0" data-playback-rate="1" data-track-index="1" muted playsinline></video>
+      </div>
+      <div id="s04-scrim" class="scrim-bl clip" data-layout-allow-occlusion data-start="0.6" data-duration="4.5" data-track-index="3"></div>
+      <div id="s04-t" class="info clip" data-start="0.9" data-duration="3.75" data-track-index="4">
+        <div class="info-bar tri"></div>
+        <div class="info-name up reveal">Foumban</div>
+        <div class="info-line reveal"><span class="dot"></span>Ouest</div>
+      </div>
+      <!-- carte animée : foumban → ekom · 38.75–40 s -->
+      <div id="s04-m" class="carte clip" data-start="11.05" data-duration="1.25" data-track-index="5" data-layout-allow-overflow>
+        <div class="in" id="s04-m-i">
+          <div class="tilt"><canvas id="s04-m-cv" width="2" height="2"></canvas></div>
+          <div class="halo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s04-x");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p10-w", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 0);
+      // p11 : coupe franche
+      // p12 : coupe franche
+      tl.fromTo("#s04-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.6);
+      tl.to("#s04-scrim", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4);
+      DOC.info(tl, R, "#s04-t", 0.9, 3);
+      CINE.carte(tl, "s04-m", 11.05, 1.25, {"from":"foumban","to":"ekom","visited":["rhumsiki","waza"],"label":"Chutes d'Ekom-Nkam","region":"Littoral"});
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

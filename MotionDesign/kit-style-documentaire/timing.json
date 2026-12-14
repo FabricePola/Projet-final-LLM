@@ -1,0 +1,36 @@
+{
+ "total": 69.6,
+ "scenes": [
+  {
+   "id": "s01",
+   "start": 0,
+   "dur": 12,
+   "lines": {}
+  },
+  {
+   "id": "s02",
+   "start": 12,
+   "dur": 12,
+   "lines": {}
+  },
+  {
+   "id": "s03",
+   "start": 24,
+   "dur": 11,
+   "lines": {}
+  },
+  {
+   "id": "s04",
+   "start": 35,
+   "dur": 10,
+   "lines": {}
+  },
+  {
+   "id": "s05",
+   "start": 45,
+   "dur": 24,
+   "lines": {}
+  }
+ ],
+ "d": {}
+}

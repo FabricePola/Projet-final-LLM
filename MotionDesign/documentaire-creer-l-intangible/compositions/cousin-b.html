@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam > img, .cam > video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .cb-tp { position: absolute; left: 0; top: 0; width: 856px; height: 620px; transform-origin: 0 0; background: #0a1480; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 29px; line-height: 43px; color: #ffe95c; white-space: pre; overflow: hidden; }
+    .cb-tp .menu { position: absolute; left: 0; top: 0; width: 100%; height: 44px; background: #c4c4c4; color: #101010; padding-left: 18px; font-size: 26px; line-height: 44px; }
+    .cb-tp .menu i { font-style: normal; padding: 0 9px; display: inline-block; height: 44px; }
+    .cb-tp .nom { position: absolute; left: 0; top: 48px; width: 100%; text-align: center; color: #fff; font-size: 24px; line-height: 34px; }
+    .cb-tp .code { position: absolute; left: 22px; top: 88px; }
+    .cb-tp b { color: #fff; font-weight: 700; } .cb-tp u { color: #7fe3ff; text-decoration: none; }
+    .cb-tp .sortie { position: absolute; inset: 0; background: #060606; color: #d6d6d6; padding: 56px 46px; font-size: 44px; line-height: 92px; }
+    .cb-tp .reste { color: #fff; font-weight: 700; }
+    .cb-tp .verre { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,240,210,.10), rgba(255,240,210,0) 34%), radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(0,0,0,.34)); }
+  </style>
+  <div id="root" data-composition-id="cousin-b" data-width="1920" data-height="1080">
+<div class="cam" id="cousin-b-cam" data-layout-allow-overflow><video id="cousin-b-video" class="clip" data-start="0" data-duration="3" data-track-index="0" src="assets/film/cousin-b.mp4" muted playsinline></video>
+      <div class="cb-tp" id="cb-ecran" data-layout-ignore style="transform:matrix3d(-0.106887414,-0.0850447065,0,-0.000196616354,-0.0355752849,0.451829195,0,0.0000123670971,0,0,1,0,1486.5,368.3,0,1)">
+        <div class="menu"> File  Edit <i id="cb-run">Run</i> Compile  Debug</div><div class="nom">INVENTAIRE.PAS</div>
+        <div class="code" id="cb-code" style="display:none"><b>program</b> Inventaire;
+<b>var</b>
+  stock, sortie: integer;
+<b>begin</b>
+  write(<u>'Cartons en stock : '</u>);
+  readln(stock);
+  write(<u>'Cartons sortis   : '</u>);
+  readln(sortie);
+  writeln(<u>'Il en reste : '</u>, stock - sortie);
+  readln;
+<b>end</b>.</div>
+        <div class="sortie"><div>Cartons en stock : 40</div><div>Cartons sortis   : 15</div><div class="reste">Il en reste : <span style="color:#E8A951">25</span></div></div>
+        <div class="verre"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cousin-b-cam", { x: -130.8, y: -21.6, scale: 1.08 }, { ...{ x: -193.6, y: -36.8, scale: 1.12 }, duration: 3, ease: "sine.inOut" }, 0);
+      window.__timelines["cousin-b"] = tl;
+    })();
+  </script>
+</template>

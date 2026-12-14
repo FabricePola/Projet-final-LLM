@@ -1,0 +1,96 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; --accent: #e9c46a; }
+    #s18-navy { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, #0c2350 0%, #06122b 55%, #030916 100%); }
+    #s18-logo { position: absolute; left: 800px; top: 150px; width: 320px; height: 320px; border-radius: 72px; background: #ffffff; box-shadow: 0 18px 48px rgba(0,0,0,.35), 0 0 90px rgba(127,178,255,.22); }
+    #s18-brand { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 170px; letter-spacing: 0.08em; color: #ffffff; line-height: 1; }
+    #s18-brand span { color: #e9c46a; }
+    #s18-tag { position: absolute; left: 0; right: 0; top: 738px; display: flex; justify-content: center; gap: 34px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 52px; color: #ffffff; }
+    #s18-dom { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-family: "Inter", sans-serif; font-size: 32px; letter-spacing: 0.06em; color: #9fc2ff; }
+    #s18-rule { position: absolute; left: 860px; width: 200px; top: 708px; height: 3px; background: #e9c46a; transform-origin: 50% 50%; }
+    #s18-black { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1920" data-height="1080" data-duration="40.02">
+    <div id="s18-x" class="fx">
+      <div class="shotwrap" id="s18m1-w"><video id="s18m1" class="clip" src="assets/shots/s01b.mp4" data-media-start="2" muted playsinline data-start="0" data-duration="1.5" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s18m2-w"><video id="s18m2" class="clip" src="assets/shots/s02a.mp4" data-media-start="2" muted playsinline data-start="1.2" data-duration="1.5" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s18m3-w"><video id="s18m3" class="clip" src="assets/shots/s03b.mp4" data-media-start="2.5" muted playsinline data-start="2.4" data-duration="1.5" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s18m4-w"><video id="s18m4" class="clip" src="assets/shots/s05b.mp4" data-media-start="2" muted playsinline data-start="3.6" data-duration="1.5" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s18m5-w"><video id="s18m5" class="clip" src="assets/shots/s07a.mp4" data-media-start="2" muted playsinline data-start="4.8" data-duration="1.5" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s18m6-w"><video id="s18m6" class="clip" src="assets/shots/s09a.mp4" data-media-start="2" muted playsinline data-start="6.0" data-duration="1.5" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s18m7-w"><video id="s18m7" class="clip" src="assets/shots/s11a.mp4" data-media-start="3" muted playsinline data-start="7.2" data-duration="1.5" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s18m8-w"><video id="s18m8" class="clip" src="assets/shots/s12a.mp4" data-media-start="2" muted playsinline data-start="8.4" data-duration="1.5" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s18m9-w"><video id="s18m9" class="clip" src="assets/shots/s16b.mp4" data-media-start="2" muted playsinline data-start="9.6" data-duration="1.5" data-track-index="1"></video></div>
+      <div class="shotwrap" id="s18m10-w"><video id="s18m10" class="clip" src="assets/shots/s17a.mp4" data-media-start="2.5" muted playsinline data-start="10.8" data-duration="1.5" data-track-index="2"></video></div>
+      <div class="shotwrap" id="s18a-w"><video id="s18a" class="clip" src="assets/shots/s18a.mp4" muted playsinline data-start="11.8" data-duration="7.0" data-track-index="1"></video></div>
+
+      <div id="s18-navy" class="clip" data-start="18.2" data-duration="21.82" data-track-index="3"></div>
+      <canvas id="s18-cv" class="clip fx" width="1920" height="1080" data-start="17.0" data-duration="23.02" data-track-index="4"></canvas>
+      <img id="s18-logo" class="clip" src="assets/brand/pola-ia-logo.png" alt="Logo Pola IA" data-start="23.4" data-duration="16.62" data-track-index="5" />
+      <div id="s18-brand" class="clip" data-start="23.6" data-duration="16.42" data-track-index="5">POLA <span>IA</span></div>
+      <div id="s18-rule" class="clip" data-start="25.6" data-duration="14.42" data-track-index="5"></div>
+      <div id="s18-tag" class="clip" data-start="26.0" data-duration="14.02" data-track-index="6">
+        <span id="s18-t1">Créer l'intangible.</span><span id="s18-t2">Transformer le réel.</span>
+      </div>
+      <div id="s18-dom" class="clip" data-start="29.8" data-duration="10.22" data-track-index="7">Génie logiciel · Intelligence artificielle · Automatisation</div>
+      <div id="s18-black" class="clip" data-start="36.0" data-duration="4.02" data-track-index="8"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = document.getElementById("s18-x");
+      const tl = gsap.timeline({ paused: true });
+      // retrospective montage
+      for (let i = 1; i <= 10; i++) {
+        const st = (i - 1) * 1.2;
+        DOC.shot(tl, R, "s18m" + i, st, 1.5, { fadeIn: i === 1 ? 0.5 : 0.3, scale: [1.0, 1.05] });
+      }
+      DOC.shot(tl, R, "s18a", 11.8, 7.0, { fadeIn: 0.5, scale: [1.0, 1.1] });
+
+      // particles converge into the logo mark and the name, exactly where the HTML shows them
+      // (canvas local time starts at 17.0)
+      const LOGO = "assets/brand/pola-ia-logo.png";
+      FX.preload(LOGO);
+      const FONT = "800 170px Montserrat";
+      if (document.fonts) {
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["font:s18"] = document.fonts.load(FONT).catch(() => {});
+      }
+      const pv = FX.view(document.getElementById("s18-cv"), () => {
+        if (!FX.ready(LOGO) || (document.fonts && !document.fonts.check(FONT))) return null;
+        return FX.particleLayout({
+          step: 4, size: 0.045, extra: 3200, t0: 2.4, t1: 6.6, zEnd: 9, zStart: 9.8, fade: [7.4, 9.0],
+          colorA: "#7fb2ff", colorB: "#e9c46a",
+          paint(g) {
+            g.drawImage(FX.preload(LOGO).im, 800, 150, 320, 320);
+            g.font = FONT;
+            g.letterSpacing = "13.6px";
+            g.textBaseline = "alphabetic";
+            g.textAlign = "left";
+            const x0 = 960 - g.measureText("POLA IA").width / 2;
+            g.fillStyle = "#ffffff";
+            g.fillText("POLA ", x0, 646);
+            g.fillStyle = "#e9c46a";
+            g.fillText("IA", x0 + g.measureText("POLA ").width, 646);
+          },
+          // logo: its coloured mark only (not the white tile); name: every glyph pixel
+          keep: (r, gg, b, a, x, y) => a > 128 && (y > 480 || Math.min(r, gg, b) < 215),
+        });
+      });
+      tl.fromTo("#s18-cv", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "none" }, 17.0);
+      DOC.drive(tl, pv, 17.0, 23.02);
+      tl.fromTo("#s18-navy", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "sine.inOut" }, 18.2);
+      // the name, crisp, as the particles settle
+      tl.fromTo("#s18-logo", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }, 23.4);
+      tl.fromTo("#s18-brand", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }, 23.6);
+      tl.to("#s18-cv", { opacity: 0, duration: 1.6, ease: "sine.inOut" }, 24.2);
+      tl.fromTo("#s18-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 25.6);
+      tl.fromTo("#s18-t1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 26.1);
+      tl.fromTo("#s18-t2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 28.1);
+      tl.fromTo("#s18-dom", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "sine.out" }, 29.8);
+      tl.fromTo("#s18-black", { opacity: 0 }, { opacity: 1, duration: 2.6, ease: "sine.inOut" }, 36.0);
+      window.__timelines["s18"] = tl;
+    })();
+  </script>
+</template>
